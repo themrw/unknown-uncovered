@@ -341,6 +341,7 @@ if theme in ("orbit", "ocean", "forensic", "gold"):   # cinematic space thriller
             for f_ in sc.get("f_at", []): add(music, boom(0.5, 70, 5, 2), ST[i] + f_, 0.45)
         if ty == "bm_report":
             for c_ in sc.get("c_at", []): add(music, boom(0.5, 70, 5, 2), ST[i] + c_, 0.4)
+            if sc.get("flag_at") is not None: hit(sc["flag_at"], 0.85)
         if ty == "bm_specs": hit(sc.get("n_at", 1.5) + 0.9, 0.7)
         if ty == "bm_map": hit(sc.get("dispute_at", 5), 0.8)
         if ty == "bm_money": hit(sc.get("t_at", 6), 0.8)
