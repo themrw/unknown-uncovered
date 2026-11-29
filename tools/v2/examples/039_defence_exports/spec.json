@@ -1,0 +1,155 @@
+{
+ "format": "story",
+ "theme": "orbit",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: Ministry of Defence (PIB) · ThePrint · AFP · PTI",
+ "ticker": "INDIA'S DEFENCE EXPORTS",
+ "voice_job": "039_v2",
+ "credits_from": [
+  "media/039_defexp/credits.json"
+ ],
+ "scenes": [
+  {
+   "type": "bm_hook",
+   "instant": true,
+   "bg": "media/039_defexp/tejas_0.jpg",
+   "top": "RS 38,424 CR",
+   "top2": "INDIA'S DEFENCE EXPORTS · RECORD",
+   "facts": [
+    [
+     "+63%",
+     "in one year"
+    ],
+    [
+     "80+",
+     "countries buy"
+    ],
+    [
+     "#1 BUYER",
+     "WHO?"
+    ]
+   ],
+   "vo": "भारत के हथियारों का एक्सपोर्ट, रिकॉर्ड रफ़्तार से बढ़ा है। आइए जानते हैं, भारत से कौन-कौन ख़रीदता है, और सबसे बड़ा ख़रीदार कौन है?",
+   "f_at": [
+    1.87,
+    4.85,
+    6.34
+   ]
+  },
+  {
+   "type": "bm_report",
+   "flag": "IN",
+   "bg": "media/039_defexp/pinaka_2.jpg",
+   "kicker": "MINISTRY OF DEFENCE · DEFENCE EXPORTS",
+   "cards": [
+    [
+     "2013-14",
+     "RS 686 CR",
+     "bad"
+    ],
+    [
+     "2024-25",
+     "RS 23,622 CR",
+     "accent"
+    ],
+    [
+     "2025-26",
+     "RS 38,424 CR",
+     "good"
+    ]
+   ],
+   "why": "About 56x in 12 years · +62.66% in one year",
+   "vo": "रक्षा मंत्रालय के मुताबिक़, दो हज़ार तेरह-चौदह में ये सिर्फ़ छह सौ छियासी करोड़ था। यानी बारह साल में करीब छप्पन गुना, और सिर्फ़ एक साल में तिरसठ प्रतिशत की छलांग।",
+   "c_at": [
+    3.55,
+    5.37,
+    8.4
+   ],
+   "why_at": 6.57
+  },
+  {
+   "type": "mdp_why",
+   "bg": "media/039_defexp/brahmos_1.jpg",
+   "kicker": "WHAT INDIA SELLS",
+   "l1": [
+    "GOVT COMPANIES",
+    "MUNITIONS · FUSES · TORPEDOES"
+   ],
+   "l2": [
+    "PRIVATE FIRMS",
+    "ARMOURED VEHICLES · JACKETS · DRONES"
+   ],
+   "l3": [
+    "IN ALL",
+    "80+ COUNTRIES"
+   ],
+   "vo": "सरकारी कंपनियाँ गोला-बारूद, फ़्यूज़ और हल्के टॉरपीडो बेचती हैं, तो प्राइवेट कंपनियाँ बख़्तरबंद गाड़ियाँ, बुलेटप्रूफ़ जैकेट और ड्रोन। ख़रीदार हैं अस्सी से ज़्यादा देश। पर इनमें सबसे बड़ा ख़रीदार कौन है?",
+   "l_at": [
+    0.2,
+    4.12,
+    8.27
+   ],
+   "q": "WHO IS THE #1 BUYER?",
+   "q_at": 10.61
+  },
+  {
+   "type": "bm_report",
+   "flag": "US",
+   "bg": "media/039_defexp/tejas_2.jpg",
+   "kicker": "WHO BUYS? · THEPRINT · AFP",
+   "cards": [
+    [
+     "AMONG TOP BUYERS",
+     "FRANCE",
+     "accent"
+    ],
+    [
+     "AMONG TOP BUYERS",
+     "ARMENIA",
+     "accent"
+    ],
+    [
+     "#1 · TOP DESTINATION",
+     "USA",
+     "good"
+    ]
+   ],
+   "why": "USA buys fuselages & sub-systems from India",
+   "vo": "फ़्रांस और आर्मेनिया, भारत के टॉप ख़रीदारों में हैं। पर नंबर वन है, अमेरिका! रिपोर्ट्स के मुताबिक़, अमेरिका भारत से विमानों के ढाँचे यानी फ़्यूज़लाज, और कई सब-सिस्टम ख़रीदता है।",
+   "c_at": [
+    0.1,
+    1.0,
+    4.5
+   ],
+   "why_at": 7.05,
+   "flag_at": 4.5
+  },
+  {
+   "type": "or_outro",
+   "bg": "media/039_defexp/lch_2.jpg",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "Next target 2029-30",
+     "WHITE"
+    ],
+    [
+     "RS 50,000 CRORE",
+     "accent"
+    ]
+   ],
+   "vo": "और अगला लक्ष्य, दो हज़ार उनतीस-तीस तक, पचास हज़ार करोड़। क्या भारत ये लक्ष्य पा लेगा? कमेंट करें, और Unknown Uncovered को सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ]
+}
