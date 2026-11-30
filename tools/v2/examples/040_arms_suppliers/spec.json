@@ -1,0 +1,153 @@
+{
+ "format": "story",
+ "theme": "orbit",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Source: SIPRI Trends in International Arms Transfers, March 2026",
+ "ticker": "WHO ARMS INDIA? · SIPRI DATA",
+ "credits_from": [
+  "media/040_suppliers/credits.json"
+ ],
+ "scenes": [
+  {
+   "type": "bm_hook",
+   "instant": true,
+   "bg": "media/040_suppliers/su30_3.jpg",
+   "top": "WORLD #2",
+   "top2": "ARMS IMPORTER · INDIA · SIPRI",
+   "facts": [
+    [
+     "10 YEARS",
+     "one big shift"
+    ],
+    [
+     "WHERE FROM?",
+     "india's arms"
+    ],
+    [
+     "WHAT CHANGED?",
+     "find out"
+    ]
+   ],
+   "vo": "भारत दुनिया का दूसरा सबसे बड़ा हथियार ख़रीदार है। पर पिछले दस साल में, भारत ने चुपचाप एक बड़ा बदलाव किया है। आइए जानते हैं, भारत के हथियार अब कहाँ से आते हैं।",
+   "f_at": [
+    3.3,
+    6.79,
+    8.85
+   ]
+  },
+  {
+   "type": "bm_report",
+   "flag": "RU",
+   "bg": "media/040_suppliers/t90_0.jpg",
+   "kicker": "RUSSIA'S SHARE OF INDIA'S ARMS IMPORTS · SIPRI",
+   "cards": [
+    [
+     "2011-15",
+     "70%",
+     "bad"
+    ],
+    [
+     "2016-20",
+     "51%",
+     "accent"
+    ],
+    [
+     "2021-25",
+     "40%",
+     "good"
+    ]
+   ],
+   "why": "Russia is still India's largest supplier",
+   "vo": "सिपरी के मुताबिक़, दो हज़ार ग्यारह से पंद्रह में, भारत के सत्तर प्रतिशत हथियार रूस से आते थे। अब ये घटकर सिर्फ़ चालीस प्रतिशत रह गया है, हालाँकि रूस अब भी सबसे बड़ा सप्लायर है।",
+   "c_at": [
+    3.61,
+    6.02,
+    7.07
+   ],
+   "why_at": 8.77
+  },
+  {
+   "type": "bm_twist",
+   "bg": "media/040_suppliers/rafale_0.jpg",
+   "kicker": "INDIA'S SUPPLIERS 2021-25 · SIPRI",
+   "l1": [
+    "FRANCE",
+    "29%"
+   ],
+   "l2": [
+    "ISRAEL",
+    "15%"
+   ],
+   "l3": [
+    "SIPRI: PARTLY BECAUSE",
+    "INDIA MAKES ITS OWN WEAPONS"
+   ],
+   "vo": "अब फ़्रांस से उनतीस प्रतिशत, और इज़राइल से पंद्रह प्रतिशत हथियार आते हैं। और सिपरी कहता है, ये गिरावट कुछ हद तक इसलिए भी है, क्योंकि भारत अब ख़ुद अपने हथियार बना रहा है।",
+   "l_at": [
+    0.18,
+    1.86,
+    7.57
+   ]
+  },
+  {
+   "type": "bm_report",
+   "flag": "PK",
+   "flag_at": 1.49,
+   "bg": "media/040_suppliers/jf17_2.jpg",
+   "kicker": "PAKISTAN'S ARMS IMPORTS · SIPRI",
+   "cards": [
+    [
+     "2016-20 · FROM CHINA",
+     "73%",
+     "accent"
+    ],
+    [
+     "2021-25 · FROM CHINA",
+     "80%",
+     "bad"
+    ],
+    [
+     "TOTAL ARMS IMPORTS",
+     "+66%",
+     "bad"
+    ]
+   ],
+   "why": "About 4 in every 5 of Pakistan's imported arms come from China",
+   "vo": "दूसरी तरफ़, पड़ोसी देश पाकिस्तान में ठीक उल्टा हुआ है। उसके हथियारों में चीन का हिस्सा, तिहत्तर से बढ़कर अस्सी प्रतिशत हो गया, और कुल हथियार आयात छियासठ प्रतिशत बढ़ गया। यानी पाकिस्तान के करीब हर पाँच में से चार हथियार, चीन से आते हैं।",
+   "c_at": [
+    5.22,
+    6.25,
+    8.73
+   ],
+   "why_at": 10.28
+  },
+  {
+   "type": "or_outro",
+   "bg": "media/040_suppliers/arjun_0.jpg",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "RIGHT MOVE, INDIA?",
+     "WHITE"
+    ],
+    [
+     "RUSSIA 70% → 40%",
+     "accent"
+    ]
+   ],
+   "vo": "तो आपको क्या लगता है, क्या भारत सही कर रहा है, किसी एक देश पर निर्भर रहने के बजाय, कई देशों से ख़रीदना और ख़ुद हथियार बनाना? कमेंट करें, और Unknown Uncovered को सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ],
+ "voice_job": "040_v2"
+}
