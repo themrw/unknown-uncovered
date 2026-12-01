@@ -3736,5 +3736,218 @@ def sc_ln_map(img, sc, t, D, tg, k):
 R.SCENE_FN.update({"ln_map": sc_ln_map})
 
 
+
+# ---------------------------------------------------------------- reel 037: space junk + India's space watchmen (animated space scenes)
+_SJ = {}
+def sj_stars(img, t, seed=7):
+    if "stars" not in _SJ:
+        r = np.random.default_rng(seed); n = 520
+        _SJ["stars"] = np.stack([r.uniform(0, W, n), r.uniform(0, H, n), r.uniform(0.3, 1, n) ** 3, r.uniform(0, 6.28, n)], 1)
+        neb = Image.new("RGBA", (W, H), (3, 5, 12, 255)); d = ImageDraw.Draw(neb)
+        d.ellipse([-300, 200, 700, 900], fill=(30, 40, 90, 120)); d.ellipse([500, 1100, 1400, 1900], fill=(70, 30, 80, 90))
+        _SJ["neb"] = neb.filter(ImageFilter.GaussianBlur(140))
+    img.alpha_composite(_SJ["neb"]); d = ImageDraw.Draw(img)
+    for x, y, b, ph in _SJ["stars"]:
+        tw = 0.6 + 0.4 * math.sin(t * 2 + ph); v = int(110 + 145 * b * tw); r_ = 1 + 1.6 * b
+        d.ellipse([x - r_, y - r_, x + r_, y + r_], fill=(v, v, min(255, v + 20), 255))
+
+SJ_COL = {"US": (110, 170, 255), "RU": (255, 110, 90), "CN": (255, 205, 80), "IN": (120, 235, 150), "XX": (190, 190, 200)}
+def sj_cloud(n=1600, seed=11):
+    key = ("cloud", n)
+    if key not in _SJ:
+        r = np.random.default_rng(seed)
+        share = [("US", 14536), ("RU", 6631), ("CN", 5446), ("XX", 3029), ("IN", 195)]
+        tot = sum(v for _, v in share); who = []
+        for c, v in share: who += [c] * max(1, round(n * v / tot))
+        who = who[:n]; r.shuffle(who)
+        rad = np.where(r.random(n) < 0.85, r.uniform(1.06, 1.35, n), r.uniform(1.5, 2.1, n))
+        _SJ[key] = dict(who=who, rad=rad, inc=r.uniform(0, math.pi, n), raan=r.uniform(0, 2 * math.pi, n), ph=r.uniform(0, 2 * math.pi, n))
+    return _SJ[key]
+
+def sj_draw_cloud(lay, cx, cy, gr, t, frac=1.0, tilt=0.35, spin=0.0, only=None, dim=1.0, n=1600):
+    c = sj_cloud(n); d = ImageDraw.Draw(lay); m = int(len(c["who"]) * frac)
+    w = 0.55 * c["rad"] ** -1.5
+    u = c["ph"][:m] + w[:m] * t
+    x = np.cos(u); y = np.sin(u) * np.cos(c["inc"][:m]); z = np.sin(u) * np.sin(c["inc"][:m])
+    ca, sa = np.cos(c["raan"][:m] + spin), np.sin(c["raan"][:m] + spin)
+    X = x * ca - y * sa; Y = x * sa + y * ca; Z = z
+    ct, st = math.cos(tilt), math.sin(tilt)
+    Yv = Y * ct - Z * st; Zv = Y * st + Z * ct
+    rr = c["rad"][:m]; px = cx + X * rr * gr; py = cy - Zv * rr * gr; depth = Yv
+    for j in np.argsort(-depth):
+        behind = depth[j] > 0 and (X[j] ** 2 + Zv[j] ** 2) * rr[j] ** 2 < 1.0
+        if behind: continue
+        cc = c["who"][j]; col = SJ_COL[cc]
+        a = dim if (only is None or cc in only) else 0.12
+        r_ = 2.2 if cc != "IN" else 3.2
+        d.ellipse([px[j] - r_, py[j] - r_, px[j] + r_, py[j] + r_], fill=col + (int(235 * a),))
+
+def sj_globe(img, cx, cy, gr, t, lon_rate=4.0, hl=None, a=1.0):
+    G = R.GLOBE; g = G.render(15.0, 70.0 + lon_rate * t, highlight=hl, hl_alpha=0.8, dim_others=0.0)
+    s_ = gr / G.R; gs = g.resize((int(g.width * s_), int(g.height * s_)), Image.LANCZOS)
+    glow = Image.new("RGBA", (int(gr * 2.8), int(gr * 2.8)), (0, 0, 0, 0)); c_ = gr * 1.4
+    ImageDraw.Draw(glow).ellipse([c_ - gr * 1.06, c_ - gr * 1.06, c_ + gr * 1.06, c_ + gr * 1.06], fill=(80, 150, 255, int(110 * a)))
+    img.alpha_composite(glow.filter(ImageFilter.GaussianBlur(gr * 0.08)), (int(cx - c_), int(cy - c_)))
+    paste_a(img, gs, (cx - gs.width / 2, cy - gs.height / 2), a)
+
+def sc_sj_hook(img, sc, t, D, tg, k):
+    sj_stars(img, t); gr = 300; cx, cy = W / 2, 930
+    sj_globe(img, cx, cy, gr, t)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sj_draw_cloud(lay, cx, cy, gr, t + 3, frac=min(1, 0.25 + t / 3), spin=0.05 * t)
+    img.alpha_composite(lay)
+    g = ease(clamp(t / 2.4)); n = int(round(sc.get("n", 30000) * g))
+    text_a(img, (W / 2, 300), f"{n:,}{sc.get('plus', '+')}", F("anton", 190), WHITE, 1.0, "mm", shadow=16)
+    text_a(img, (W / 2, 430), sc.get("lbl", ""), fit_font("anton", 62, sc.get("lbl", ""), W - 140), (150, 200, 255), 1.0, "mm", shadow=8)
+    qa = sc.get("q_at", 5.0)
+    if t > qa:
+        b = ease(clamp((t - qa) / 0.4)); s_ = 1.25 - 0.25 * b
+        text_a(img, (W / 2, 1330), sc.get("q", ""), F("anton", int(120 * s_)), T["accent"], b, "mm", shadow=14)
+    text_a(img, (W / 2, 1430), sc.get("src", ""), F("mono", 24), (190, 200, 215), 0.85, "mm", shadow=4)
+    chrome(img, tg)
+
+def sc_sj_rank(img, sc, t, D, tg, k):
+    sj_stars(img, t); gr = 190; cx, cy = W / 2, 560
+    items = sc["items"]; ats = sc["i_at"]; shown = [it[0] for it, a_ in zip(items, ats) if t > a_]
+    sj_globe(img, cx, cy, gr, t, a=1.0)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sj_draw_cloud(lay, cx, cy, gr, t + 3, spin=0.05 * t, only=set(shown[-1:]) if shown else set(["none"]))
+    img.alpha_composite(lay)
+    text_a(img, (W / 2, 250), sc.get("kicker", ""), F("mono", 30), (190, 210, 235), 0.95, "mm", shadow=4)
+    mx = max(v for _, _, v in items); y0 = 820
+    for i, (cc, name, v) in enumerate(items):
+        y = y0 + i * 140; at_ = ats[i]; col = SJ_COL[cc]
+        rect_a(img, (80, y - 58, W - 80, y + 58), (8, 12, 22), 0.75, 16)
+        if t <= at_:
+            text_a(img, (120, y), "?", F("anton", 76), (120, 130, 150), 1.0, "lm")
+            text_a(img, (190, y), "? ? ?", F("anton", 56), (90, 100, 120), 1.0, "lm"); continue
+        b = ease(clamp((t - at_) / 0.6)); fl = R.flag(cc, 84); paste_a(img, fl, (110, y - fl.height / 2), b)
+        text_a(img, (215, y - 22), name, F("anton", 46), WHITE, b, "lm")
+        bw = (W - 520) * (v / mx) * b
+        rect_a(img, (215, y + 14, 215 + max(bw, 6), y + 36), col, b, 8)
+        text_a(img, (W - 110, y - 8), f"{int(v * b):,}", F("anton", 70), col, b, "rm", shadow=6)
+        if cc == "IN" and t > at_ + 0.8:
+            text_a(img, (215 + max(bw, 6) + 20, y + 25), sc.get("in_note", ""), F("mono", 26), col, clamp((t - at_ - 0.8) / 0.4), "lm")
+    na = sc.get("note_at", 99)
+    if t > na: text_a(img, (W / 2, y0 + len(items) * 140 - 30), sc.get("note", ""), fit_font("disp", 40, sc.get("note", ""), W - 160, "Bold"), (210, 215, 225), clamp((t - na) / 0.4), "mm")
+    text_a(img, (W / 2, 1410), sc.get("src", ""), F("mono", 22), (170, 180, 200), 0.8, "mm")
+    chrome(img, tg)
+
+def _sj_sat(d, x, y, s=1.0, ang=0.0, a=1.0, col=(230, 235, 245)):
+    ca, sa = math.cos(ang), math.sin(ang)
+    def P(u, v): return (x + (u * ca - v * sa) * s, y + (u * sa + v * ca) * s)
+    body = [P(-16, -12), P(16, -12), P(16, 12), P(-16, 12)]
+    for sx in (-1, 1):
+        pan = [P(sx * 22, -9), P(sx * 66, -9), P(sx * 66, 9), P(sx * 22, 9)]
+        d.polygon(pan, fill=(60, 110, 210, int(255 * a)), outline=(170, 200, 255, int(255 * a)))
+        d.line([P(sx * 16, 0), P(sx * 22, 0)], fill=col + (int(255 * a),), width=3)
+    d.polygon(body, fill=(200, 170, 90, int(255 * a)), outline=col + (int(255 * a),))
+
+def sc_sj_dodge(img, sc, t, D, tg, k):
+    sj_stars(img, t)
+    # big Earth limb at the bottom
+    G = R.GLOBE; gr = 900; cx, cy = W / 2, 1980
+    g = G.render(10.0, 78.0 + 2 * t, highlight=["IN"], hl_alpha=0.6, dim_others=0.0); s_ = gr / G.R
+    gs = g.resize((int(g.width * s_), int(g.height * s_)), Image.BILINEAR); img.alpha_composite(gs, (int(cx - gs.width / 2), int(cy - gs.height / 2)))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    l1, l2 = gr + 330, gr + 470
+    for rr, a_ in ((l1, 90), (l2, 60)):
+        for m in range(0, 70, 2):
+            a0 = 230 + m * 1.2; d.arc([cx - rr, cy - rr, cx + rr, cy + rr], a0, a0 + 1.2, fill=(150, 190, 255, a_), width=3)
+    ma = sc.get("move_at", 6.0); ex = max(0.0, D - 0.5)
+    # satellite moves left->right along lane; lane changes at ma
+    f = clamp(t / ex); ang = math.radians(235 + 70 * f)
+    lane = l1 + (l2 - l1) * ease_io(clamp((t - ma) / 1.4))
+    sx, sy = cx + lane * math.cos(ang), cy + lane * math.sin(ang)
+    # debris on lane 1 coming the other way
+    da = math.radians(305 - 70 * clamp((t - (ma - 2.2)) / 3.6)) if t > ma - 2.2 else None
+    if da is not None:
+        dx_, dy_ = cx + l1 * math.cos(da), cy + l1 * math.sin(da)
+        for q in range(14): d.ellipse([dx_ + q * 7 - 3, dy_ - q * 1.5 - 3, dx_ + q * 7 + 3, dy_ - q * 1.5 + 3], fill=(255, 120, 80, int(160 * (1 - q / 14))))
+        glow_dot(lay, dx_, dy_, 7, (255, 110, 70))
+        if t < ma + 0.3:
+            text_a(lay, (dx_, dy_ - 46), "DEBRIS", F("mono", 26), (255, 140, 100), 1.0, "mm")
+    if ma - 0.2 < t < ma + 1.3:
+        for q in range(6): d.ellipse([sx - 8 - q * 2, sy + 22 + q * 10, sx + 8 + q * 2, sy + 40 + q * 10], fill=(255, 170, 60, int(200 * (1 - q / 6))))
+    _sj_sat(d, sx, sy, 1.2, ang + math.pi / 2)
+    if t < ma + 0.3: text_a(lay, (sx, sy - 70), "ISRO SATELLITE", F("mono", 26), (190, 220, 255), 1.0, "mm")
+    if t > ma + 1.4:
+        b = clamp((t - ma - 1.4) / 0.4); text_a(lay, (sx, sy - 74), "SAFE ✓".replace(" ✓", ""), F("anton", 46), (130, 240, 150), b, "mm")
+    img.alpha_composite(lay)
+    # alert counter + manoeuvre tally on top
+    g_ = ease(clamp((t - 0.3) / 2.6)); n = int(round(150000 * g_))
+    text_a(img, (W / 2, 290), f"{n:,}+", F("anton", 150), WHITE, 1.0, "mm", shadow=14)
+    text_a(img, (W / 2, 395), sc.get("alert_lbl", ""), fit_font("anton", 52, sc.get("alert_lbl", ""), W - 140), (255, 150, 110), 1.0, "mm", shadow=6)
+    ta = sc.get("tally_at", 4.0)
+    if t > ta:
+        b = ease(clamp((t - ta) / 0.5)); m = int(round(18 * clamp((t - ta) / 1.6)))
+        rect_a(img, (110, 470, W - 110, 640), (6, 10, 20), 0.7 * b, 18)
+        text_a(img, (150, 515), f"ONLY {m}", F("anton", 62), (130, 240, 150), b, "lm")
+        text_a(img, (150, 590), sc.get("tally_lbl", ""), fit_font("disp", 36, sc.get("tally_lbl", ""), W - 320, "Bold"), WHITE, b, "lm")
+        dd = ImageDraw.Draw(img)
+        for j in range(m): dd.rounded_rectangle([W - 140 - (17 - j) * 22 - 10, 500, W - 140 - (17 - j) * 22, 540], 3, fill=(130, 240, 150, int(255 * b)))
+    la = sc.get("lane_at", 99)
+    if t > la:
+        b = ease(clamp((t - la) / 0.5))
+        rect_a(img, (110, 700, W - 110, 790), (6, 10, 20), 0.65 * b, 16)
+        text_a(img, (W / 2, 745), sc.get("lane", ""), fit_font("anton", 54, sc.get("lane", ""), W - 280), T["accent"], b, "mm")
+    text_a(img, (W / 2, 830), sc.get("src", ""), F("mono", 22), (210, 215, 225), 0.85, "mm", shadow=4)
+    chrome(img, tg)
+
+def sc_sj_scan(img, sc, t, D, tg, k):
+    sj_stars(img, t)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    sx, sy = W / 2 + 60 * math.sin(t * 0.4), 640
+    sw = math.radians(90 + 32 * math.sin(t * 0.9)); spread = math.radians(17); L = 1000
+    cone = [(sx, sy), (sx + L * math.cos(sw - spread), sy + L * math.sin(sw - spread)), (sx + L * math.cos(sw + spread), sy + L * math.sin(sw + spread))]
+    d.polygon(cone, fill=(120, 235, 150, 38)); d.line([cone[0], cone[1]], fill=(120, 235, 150, 110), width=2); d.line([cone[0], cone[2]], fill=(120, 235, 150, 110), width=2)
+    r = np.random.default_rng(5); pts = np.stack([r.uniform(80, W - 80, 70), r.uniform(760, 1560, 70), r.uniform(0, 6.28, 70), r.uniform(0.6, 1.6, 70)], 1)
+    hits = 0
+    for x0, y0, ph, sp in pts:
+        x = (x0 + 26 * sp * t) % (W - 160) + 80; y = y0 + 10 * math.sin(t + ph)
+        a_ = math.atan2(y - sy, x - sx); inside = abs((a_ - sw + math.pi) % (2 * math.pi) - math.pi) < spread
+        r_ = 2.5 + 2.5 * sp; d.ellipse([x - r_, y - r_, x + r_, y + r_], fill=(220, 220, 230, 230))
+        if inside and t > 0.6:
+            hits += 1; d.rectangle([x - 18, y - 18, x + 18, y + 18], outline=(120, 235, 150, 255), width=3)
+            if hits <= 3: d.text((x + 24, y - 12), "5 cm", font=F("mono", 24), fill=(120, 235, 150, 255))
+    _sj_sat(d, sx, sy, 1.6, 0.0)
+    img.alpha_composite(lay)
+    title_block(img, t, sc.get("kicker", ""), sc.get("big", ""), sc.get("sub", ""), y=200, t0=0.1, big_size=110)
+    ca = sc.get("c_at", [99, 99]); y = 1250
+    for i, (big, lbl) in enumerate(sc.get("cards", [])):
+        if t > ca[i]:
+            b = ease(clamp((t - ca[i]) / 0.4)); yy = 1170 + i * 140
+            rect_a(img, (90, yy - 62, W - 90, yy + 62), (6, 10, 20), 0.75 * b, 16); rect_a(img, (90, yy - 62, 97, yy + 62), (120, 235, 150), b)
+            text_a(img, (130, yy), big, fit_font("anton", 62, big, 330), (120, 235, 150), b, "lm")
+            text_a(img, (480, yy), lbl, fit_font("disp", 36, lbl, W - 600, "Bold"), WHITE, b, "lm")
+    text_a(img, (W / 2, 1420), sc.get("src", ""), F("mono", 22), (190, 200, 215), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_sj_startups(img, sc, t, D, tg, k):
+    sj_stars(img, t)
+    g = ease(clamp((t - sc.get("count_at", 0.8)) / 3.0)); n = 1 + int(round(439 * g))
+    text_a(img, (W / 2, 250), sc.get("kicker", ""), F("mono", 30), (190, 210, 235), 0.95, "mm", shadow=4)
+    yr = 2014 + int(round(12 * g))
+    text_a(img, (W / 2, 440), str(n), F("anton", 240), (120, 235, 150), 1.0, "mm", shadow=16)
+    text_a(img, (W / 2, 590), sc.get("lbl", ""), fit_font("anton", 60, sc.get("lbl", ""), W - 140), WHITE, 1.0, "mm", shadow=8)
+    text_a(img, (W / 2, 670), str(yr), F("mono", 40), (190, 210, 235), 1.0, "mm")
+    d = ImageDraw.Draw(img); cols = 26
+    for j in range(n):
+        x = 115 + (j % cols) * 34; y = 750 + (j // cols) * 34
+        d.ellipse([x - 11, y - 11, x + 11, y + 11], fill=(120, 235, 150, 225) if j else (255, 205, 80, 255))
+    ia = sc.get("inv_at", 99)
+    if t > ia:
+        b = ease(clamp((t - ia) / 0.5))
+        rect_a(img, (90, 1415 - 70, W - 90, 1415 + 70), (6, 10, 20), 0.8 * b, 16)
+        text_a(img, (W / 2, 1415), sc.get("inv", ""), fit_font("anton", 54, sc.get("inv", ""), W - 240), T["accent"], b, "mm")
+    text_a(img, (W / 2, 310), sc.get("src", ""), F("mono", 22), (190, 200, 215), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_sj_outro(img, sc, t, D, tg, k):
+    sj_stars(img, t); gr = 230; cx, cy = W / 2, 760
+    sj_globe(img, cx, cy, gr, t, hl=["IN"])
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sj_draw_cloud(lay, cx, cy, gr, t + 3, spin=0.05 * t, dim=0.5, n=900); img.alpha_composite(lay)
+    _outro(img, sc, t, D, tg, k)
+
+R.SCENE_FN.update({"sj_hook": sc_sj_hook, "sj_rank": sc_sj_rank, "sj_dodge": sc_sj_dodge, "sj_scan": sc_sj_scan, "sj_startups": sc_sj_startups, "sj_outro": sc_sj_outro})
+
 if __name__ == "__main__":
     R.main()
