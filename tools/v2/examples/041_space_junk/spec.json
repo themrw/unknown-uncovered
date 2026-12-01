@@ -1,0 +1,127 @@
+{
+ "format": "story",
+ "theme": "orbit",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: NASA ODPO · ISRO ISSAR 2025 · Govt of India",
+ "ticker": "WHO FILLS EARTH'S ORBIT? · NASA · ISRO DATA",
+ "scenes": [
+  {
+   "type": "sj_hook",
+   "n": 29837,
+   "plus": "",
+   "lbl": "TRACKED OBJECTS IN EARTH ORBIT",
+   "q": "WHOSE?",
+   "src": "NASA ORBITAL DEBRIS PROGRAM · JUNE 2025",
+   "vo": "धरती के चारों ओर, करीब तीस हज़ार चीज़ें घूम रही हैं, और आधे से ज़्यादा तो रॉकेट के टुकड़े और कचरा हैं। पर अंतरिक्ष में सबसे ज़्यादा चीज़ें किसकी हैं?",
+   "q_at": 7.93
+  },
+  {
+   "type": "sj_rank",
+   "kicker": "OBJECTS IN ORBIT · SATELLITES + DEBRIS",
+   "items": [
+    [
+     "CN",
+     "CHINA",
+     5446
+    ],
+    [
+     "RU",
+     "RUSSIA (CIS)",
+     6631
+    ],
+    [
+     "US",
+     "USA",
+     14536
+    ],
+    [
+     "IN",
+     "INDIA",
+     195
+    ]
+   ],
+   "in_note": "≈0.65% of all",
+   "note": "DEBRIS ONLY: USA 4,757 · RUSSIA 5,056 · CHINA 4,557 · INDIA 83",
+   "src": "NASA ODQN SEPT 2025 · DATA AS OF 4 JUNE 2025",
+   "vo": "नासा के मुताबिक़, चीन की पाँच हज़ार से ज़्यादा, रूस की छह हज़ार से ज़्यादा, और अमेरिका की, साढ़े चौदह हज़ार से ज़्यादा। और भारत की? सिर्फ़ एक सौ पचानवे। इनमें भारत का कचरा, बस तिरासी टुकड़े।",
+   "i_at": [
+    1.24,
+    3.13,
+    5.09,
+    8.44
+   ],
+   "note_at": 9.66
+  },
+  {
+   "type": "sj_dodge",
+   "alert_lbl": "COLLISION ALERTS CHECKED BY ISRO · 2025",
+   "tally_lbl": "TIMES ISRO MOVED A SATELLITE",
+   "lane": "LIKE CHANGING LANES ON A HIGHWAY",
+   "src": "ISRO · INDIAN SPACE SITUATIONAL ASSESSMENT REPORT 2025",
+   "vo": "पर ये कचरा, चाहे किसी भी देश का हो, भारत के सैटेलाइट्स के लिए ख़तरा है। दो हज़ार पच्चीस में इसरो ने, टक्कर की डेढ़ लाख से ज़्यादा चेतावनियाँ जाँचीं, और अठारह बार इंजन चलाकर सैटेलाइट का रास्ता बदलना पड़ा। ठीक वैसे, जैसे हाईवे पर सामने से कुछ आए, तो गाड़ी लेन बदल लेती है।",
+   "tally_at": 9.34,
+   "move_at": 11.29,
+   "lane_at": 12.67,
+   "deb_lbl": "DEBRIS · ANY COUNTRY"
+  },
+  {
+   "type": "sj_scan",
+   "kicker": "BENGALURU STARTUP · DIGANTARA",
+   "big": "SPACE WATCHMAN",
+   "sub": "SCOT satellite · launched Jan 2025",
+   "cards": [
+    [
+     "5 CM",
+     "smallest junk it can track*"
+    ],
+    [
+     "+15",
+     "more satellites planned"
+    ]
+   ],
+   "src": "*COMPANY CLAIM · BUSINESS STANDARD · PTI",
+   "vo": "अब इस कचरे पर नज़र रखने, भारत की प्राइवेट कंपनियाँ भी उतरी हैं। बेंगलुरु की दिगंतारा का स्कॉट सैटेलाइट, कंपनी के मुताबिक़, पाँच सेंटीमीटर तक के टुकड़े पकड़ सकता है, और ऐसे पंद्रह और भेजने की योजना है।",
+   "c_at": [
+    7.59,
+    10.66
+   ]
+  },
+  {
+   "type": "sj_startups",
+   "kicker": "INDIA'S SPACE STARTUPS",
+   "lbl": "REGISTERED SPACE STARTUPS",
+   "inv": "2014: JUST 1  →  2026: ~440",
+   "src": "GOVT OF INDIA · DPIIT / DEPT OF SPACE",
+   "vo": "और ये अकेली नहीं है। सरकार के मुताबिक़, दो हज़ार चौदह में भारत में सिर्फ़ एक स्पेस स्टार्टअप था, और आज करीब चार सौ चालीस हैं।",
+   "inv_at": 6.57,
+   "count_at": 2.75
+  },
+  {
+   "type": "sj_outro",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "SPACE TRAFFIC POLICE?",
+     "WHITE"
+    ],
+    [
+     "INDIA: 195 OF 29,837",
+     "accent"
+    ]
+   ],
+   "vo": "तो क्या भारत, अंतरिक्ष का ट्रैफ़िक पुलिस बन सकता है? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ],
+ "voice_job": "041_v2"
+}
