@@ -3793,9 +3793,9 @@ def sj_globe(img, cx, cy, gr, t, lon_rate=4.0, hl=None, a=1.0):
 def sc_sj_hook(img, sc, t, D, tg, k):
     sj_stars(img, t); gr = 300; cx, cy = W / 2, 930
     sj_globe(img, cx, cy, gr, t)
-    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sj_draw_cloud(lay, cx, cy, gr, t + 3, frac=min(1, 0.25 + t / 3), spin=0.05 * t)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sj_draw_cloud(lay, cx, cy, gr, t + 3, frac=min(1, 0.7 + t / 4), spin=0.05 * t)
     img.alpha_composite(lay)
-    g = ease(clamp(t / 2.4)); n = int(round(sc.get("n", 30000) * g))
+    g = 0.62 + 0.38 * ease(clamp(t / 2.0)); n = int(round(sc.get("n", 30000) * g))
     text_a(img, (W / 2, 300), f"{n:,}{sc.get('plus', '+')}", F("anton", 190), WHITE, 1.0, "mm", shadow=16)
     text_a(img, (W / 2, 430), sc.get("lbl", ""), fit_font("anton", 62, sc.get("lbl", ""), W - 140), (150, 200, 255), 1.0, "mm", shadow=8)
     qa = sc.get("q_at", 5.0)
@@ -3844,27 +3844,28 @@ def _sj_sat(d, x, y, s=1.0, ang=0.0, a=1.0, col=(230, 235, 245)):
 def sc_sj_dodge(img, sc, t, D, tg, k):
     sj_stars(img, t)
     # big Earth limb at the bottom
-    G = R.GLOBE; gr = 900; cx, cy = W / 2, 1980
+    G = R.GLOBE; gr = 900; cx, cy = W / 2, 2150
     g = G.render(10.0, 78.0 + 2 * t, highlight=["IN"], hl_alpha=0.6, dim_others=0.0); s_ = gr / G.R
     gs = g.resize((int(g.width * s_), int(g.height * s_)), Image.BILINEAR); img.alpha_composite(gs, (int(cx - gs.width / 2), int(cy - gs.height / 2)))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    l1, l2 = gr + 330, gr + 470
+    l1, l2 = gr + 220, gr + 340
     for rr, a_ in ((l1, 90), (l2, 60)):
         for m in range(0, 70, 2):
-            a0 = 230 + m * 1.2; d.arc([cx - rr, cy - rr, cx + rr, cy + rr], a0, a0 + 1.2, fill=(150, 190, 255, a_), width=3)
+            a0 = 236 + m * 1.0; d.arc([cx - rr, cy - rr, cx + rr, cy + rr], a0, a0 + 1.0, fill=(150, 190, 255, a_), width=3)
     ma = sc.get("move_at", 6.0); ex = max(0.0, D - 0.5)
     # satellite moves left->right along lane; lane changes at ma
-    f = clamp(t / ex); ang = math.radians(235 + 70 * f)
+    f = clamp(t / ex); ang = math.radians(252 + 36 * f)
     lane = l1 + (l2 - l1) * ease_io(clamp((t - ma) / 1.4))
     sx, sy = cx + lane * math.cos(ang), cy + lane * math.sin(ang)
     # debris on lane 1 coming the other way
-    da = math.radians(305 - 70 * clamp((t - (ma - 2.2)) / 3.6)) if t > ma - 2.2 else None
+    tx_ = ma + 0.9; tgt = 252 + 36 * clamp(tx_ / ex); dg = tgt + 12 * (tx_ - t)
+    da = math.radians(dg) if 238 < dg < 300 else None
     if da is not None:
         dx_, dy_ = cx + l1 * math.cos(da), cy + l1 * math.sin(da)
         for q in range(14): d.ellipse([dx_ + q * 7 - 3, dy_ - q * 1.5 - 3, dx_ + q * 7 + 3, dy_ - q * 1.5 + 3], fill=(255, 120, 80, int(160 * (1 - q / 14))))
         glow_dot(lay, dx_, dy_, 7, (255, 110, 70))
         if t < ma + 0.3:
-            text_a(lay, (dx_, dy_ - 46), "DEBRIS", F("mono", 26), (255, 140, 100), 1.0, "mm")
+            text_a(lay, (dx_, dy_ - 46), sc.get("deb_lbl", "DEBRIS"), F("mono", 26), (255, 140, 100), 1.0, "mm")
     if ma - 0.2 < t < ma + 1.3:
         for q in range(6): d.ellipse([sx - 8 - q * 2, sy + 22 + q * 10, sx + 8 + q * 2, sy + 40 + q * 10], fill=(255, 170, 60, int(200 * (1 - q / 6))))
     _sj_sat(d, sx, sy, 1.2, ang + math.pi / 2)
@@ -3887,9 +3888,9 @@ def sc_sj_dodge(img, sc, t, D, tg, k):
     la = sc.get("lane_at", 99)
     if t > la:
         b = ease(clamp((t - la) / 0.5))
-        rect_a(img, (110, 700, W - 110, 790), (6, 10, 20), 0.65 * b, 16)
-        text_a(img, (W / 2, 745), sc.get("lane", ""), fit_font("anton", 54, sc.get("lane", ""), W - 280), T["accent"], b, "mm")
-    text_a(img, (W / 2, 830), sc.get("src", ""), F("mono", 22), (210, 215, 225), 0.85, "mm", shadow=4)
+        rect_a(img, (110, 1330, W - 110, 1420), (6, 10, 20), 0.65 * b, 16)
+        text_a(img, (W / 2, 1375), sc.get("lane", ""), fit_font("anton", 54, sc.get("lane", ""), W - 280), T["accent"], b, "mm")
+    text_a(img, (W / 2, 668), sc.get("src", ""), F("mono", 22), (210, 215, 225), 0.85, "mm", shadow=4)
     chrome(img, tg)
 
 def sc_sj_scan(img, sc, t, D, tg, k):
@@ -3916,8 +3917,8 @@ def sc_sj_scan(img, sc, t, D, tg, k):
         if t > ca[i]:
             b = ease(clamp((t - ca[i]) / 0.4)); yy = 1170 + i * 140
             rect_a(img, (90, yy - 62, W - 90, yy + 62), (6, 10, 20), 0.75 * b, 16); rect_a(img, (90, yy - 62, 97, yy + 62), (120, 235, 150), b)
-            text_a(img, (130, yy), big, fit_font("anton", 62, big, 330), (120, 235, 150), b, "lm")
-            text_a(img, (480, yy), lbl, fit_font("disp", 36, lbl, W - 600, "Bold"), WHITE, b, "lm")
+            text_a(img, (130, yy), big, fit_font("anton", 66, big, 210), (120, 235, 150), b, "lm")
+            text_a(img, (360, yy), lbl, fit_font("disp", 44, lbl, W - 480, "Bold"), WHITE, b, "lm")
     text_a(img, (W / 2, 1420), sc.get("src", ""), F("mono", 22), (190, 200, 215), 0.85, "mm")
     chrome(img, tg)
 

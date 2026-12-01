@@ -319,6 +319,15 @@ if theme in ("orbit", "ocean", "forensic", "gold"):   # cinematic space thriller
             for j_, a_ in enumerate(sc.get("i_at", [])): add(music, boom(0.5, 60, 5, 2), ST[i] + a_ + 0.8, 0.45 if j_ < len(sc.get("i_at", [])) - 1 else 0.0)
             if sc.get("i_at"): hit(sc["i_at"][-1] + 0.8, 0.8)
         if ty == "mdp_why": hit(sc.get("q_at", 6) + 0.1, 0.6)
+        if ty == "sj_hook": hit(sc.get("q_at", 6), 0.7)
+        if ty == "sj_rank":
+            ia = sc.get("i_at", [])
+            for a_ in ia[:-1]: add(music, boom(0.5, 60, 5, 2), ST[i] + a_, 0.45)
+            if ia: hit(ia[-1], 0.85)
+        if ty == "sj_dodge": add(music, boom(0.5, 70, 5, 2), ST[i] + sc.get("tally_at", 5), 0.4); hit(sc.get("move_at", 8), 0.7)
+        if ty == "sj_scan":
+            for a_ in sc.get("c_at", []): add(music, boom(0.5, 70, 5, 2), ST[i] + a_, 0.4)
+        if ty == "sj_startups": hit(sc.get("inv_at", 5), 0.6)
         if ty == "mdp_siren": add(music, boom(0.5, 70, 5, 2), ST[i] + sc.get("w_at", 1.0), 0.4); add(music, boom(0.5, 70, 5, 2), ST[i] + sc.get("c_at", 4.0), 0.4)
         if ty == "md_siren": add(music, boom(0.5, 70, 5, 2), ST[i] + sc.get("w_at", 1.5), 0.4); add(music, boom(0.5, 70, 5, 2), ST[i] + sc.get("c_at", 5), 0.4)
         if ty == "gc_hook": add(music, boom(0.8, 50, 3, 2.5), ST[i] + 0.05, 0.8); add(music, chime(2.4, 1318.5), ST[i] + 1.6, 0.04)
