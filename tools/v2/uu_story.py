@@ -3950,5 +3950,133 @@ def sc_sj_outro(img, sc, t, D, tg, k):
 
 R.SCENE_FN.update({"sj_hook": sc_sj_hook, "sj_rank": sc_sj_rank, "sj_dodge": sc_sj_dodge, "sj_scan": sc_sj_scan, "sj_startups": sc_sj_startups, "sj_outro": sc_sj_outro})
 
+
+# ---------------------------------------------------------------- reel 038: AI race (neural-network look, cyan/violet)
+_AI = {}
+AI_C1, AI_C2, AI_OR = (80, 220, 255), (170, 110, 255), (255, 160, 60)
+def ai_bg(img, t, dim=1.0):
+    if "net" not in _AI:
+        r = np.random.default_rng(3); n = 60
+        P = np.stack([r.uniform(-60, W + 60, n), r.uniform(-60, H + 60, n), r.uniform(0, 6.28, n)], 1)
+        E = [(i, j) for i in range(n) for j in range(i + 1, n) if (P[i, 0] - P[j, 0]) ** 2 + (P[i, 1] - P[j, 1]) ** 2 < 290 ** 2]
+        base = Image.new("RGBA", (W, H), (5, 6, 18, 255)); d = ImageDraw.Draw(base)
+        d.ellipse([-400, -200, 800, 900], fill=(30, 20, 80, 255)); d.ellipse([400, 1000, 1500, 2100], fill=(10, 50, 80, 255))
+        _AI["net"] = (P, E, base.filter(ImageFilter.GaussianBlur(220)))
+    P, E, base = _AI["net"]; img.alpha_composite(base)
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    Q = [(x + 14 * math.sin(t * 0.5 + ph), y + 14 * math.cos(t * 0.4 + ph)) for x, y, ph in P]
+    for k, (i, j) in enumerate(E):
+        d.line([Q[i], Q[j]], fill=AI_C1 + (int(45 * dim),), width=2)
+        f = (t * 0.6 + k * 0.137) % 1.0
+        if k % 3 == 0:
+            x = Q[i][0] + (Q[j][0] - Q[i][0]) * f; y = Q[i][1] + (Q[j][1] - Q[i][1]) * f
+            d.ellipse([x - 4, y - 4, x + 4, y + 4], fill=AI_C1 + (int(200 * dim),))
+    for k, (x, y) in enumerate(Q):
+        pu = 0.5 + 0.5 * math.sin(t * 2 + k); r_ = 5 + 3 * pu; c = AI_C2 if k % 2 else AI_C1
+        d.ellipse([x - r_ * 2.2, y - r_ * 2.2, x + r_ * 2.2, y + r_ * 2.2], fill=c + (int(40 * dim),))
+        d.ellipse([x - r_, y - r_, x + r_, y + r_], fill=c + (int(220 * dim),))
+    img.alpha_composite(lay)
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 90)); img.alpha_composite(sh)
+
+def _ai_box(img, box, a, col=AI_C1, fill=(8, 10, 28)):
+    rect_a(img, box, fill, 0.82 * a, 22); x0, y0, x1, y1 = box
+    d = ImageDraw.Draw(img); d.rounded_rectangle(box, 22, outline=col + (int(200 * a),), width=3)
+
+def sc_ai_hook(img, sc, t, D, tg, k):
+    ai_bg(img, t)
+    s_ = 1.0 + 0.03 * math.sin(t * 3)
+    text_a(img, (W / 2, 520), sc.get("big", ""), F("anton", int(230 * s_)), WHITE, 1.0, "mm", shadow=18)
+    text_a(img, (W / 2, 690), sc.get("sub", ""), F("anton", 70), AI_C1, 1.0, "mm", shadow=8)
+    # question card always visible from frame 0, pulsing "?"
+    _ai_box(img, (170, 840, W - 170, 1100), 1.0, AI_C2)
+    q = sc.get("q", ""); text_a(img, (W / 2, 970), q, fit_font("anton", 150, q, W - 420), AI_OR, 0.75 + 0.25 * math.sin(t * 5), "mm", shadow=10)
+    fl = R.flag("IN", 110); paste_a(img, fl, (W / 2 - fl.width / 2, 1160), 1.0)
+    chrome(img, tg)
+
+def sc_ai_rank(img, sc, t, D, tg, k):
+    ai_bg(img, t, 0.7)
+    text_a(img, (W / 2, 230), sc.get("kicker", ""), F("mono", 30), (200, 215, 240), 0.95, "mm", shadow=4)
+    beh = sc.get("behind", []); ba = sc.get("b_at", [0.5 + 0.6 * i for i in range(len(beh))])
+    # top-4 ladder
+    top = sc.get("top", []); ta = sc.get("t_at", [99] * len(top)); ra = sc.get("reveal_at", 99)
+    for i, (cc, name) in enumerate(top):
+        y = 360 + i * 165; isin = cc == "IN"; shown = t > ta[i] and (not isin or t > ra)
+        col = AI_OR if isin else AI_C1
+        a = 1.0 if t > ta[i] else 0.35
+        _ai_box(img, (90, y - 65, W - 90, y + 65), a, col if shown else (90, 100, 130))
+        text_a(img, (150, y), f"#{i + 1}", F("anton", 84), col if shown else (120, 130, 160), a, "lm")
+        if shown:
+            b = ease(clamp((t - (ra if isin else ta[i])) / 0.5)); sz = int(96 * (1.3 - 0.3 * b)) if isin else 96
+            fl = R.flag(cc, sz); paste_a(img, fl, (320, y - fl.height / 2), b)
+            text_a(img, (470, y), name, F("anton", 76 if not isin else int(84 * (1.2 - 0.2 * b))), WHITE, b, "lm", shadow=6)
+        else:
+            text_a(img, (330, y), "?", F("anton", 90), (150, 160, 190), a, "lm")
+    if t > ra:
+        b = ease(clamp((t - ra) / 0.6)); d = ImageDraw.Draw(img); y = 360 + 3 * 165
+        d.rounded_rectangle((84 - 8 * b, y - 71 - 8 * b, W - 84 + 8 * b, y + 71 + 8 * b), 26, outline=AI_OR + (int(255 * b),), width=6)
+    # "behind India" row
+    text_a(img, (W / 2, 1050), sc.get("behind_lbl", "BEHIND INDIA"), F("anton", 54), (200, 210, 230), 1.0 if t > ba[0] else 0.0, "mm")
+    n = len(beh); gap = (W - 160) / n
+    for i, cc in enumerate(beh):
+        if t <= ba[i]: continue
+        b = ease(clamp((t - ba[i]) / 0.4)); fl = R.flag(cc, 96); x = 80 + gap * (i + 0.5)
+        paste_a(img, fl, (x - fl.width / 2, 1130 + 30 * (1 - b)), b)
+        text_a(img, (x, 1130 + fl.height + 34), cc, F("mono", 28), (200, 210, 230), b, "mm")
+    chrome(img, tg)
+
+def _ai_person(d, x, y, s, col, a=1.0):
+    c = col + (int(255 * a),)
+    d.ellipse([x - 20 * s, y - 70 * s, x + 20 * s, y - 30 * s], fill=c)
+    d.rounded_rectangle([x - 34 * s, y - 24 * s, x + 34 * s, y + 50 * s], int(22 * s), fill=c)
+
+def sc_ai_users(img, sc, t, D, tg, k):
+    ai_bg(img, t, 0.6)
+    text_a(img, (W / 2, 230), sc.get("kicker", ""), F("mono", 30), (200, 215, 240), 0.95, "mm", shadow=4)
+    d = ImageDraw.Draw(img); ua = sc.get("u_at", 0.5)
+    for i in range(5):
+        a_ = ease(clamp((t - ua - i * 0.15) / 0.3)); isin = i == 2
+        hi = isin and t > ua + 1.0
+        col = AI_OR if hi else (150, 170, 210); s = 1.6 if hi else 1.3
+        _ai_person(d, 150 + i * 195, 560, s, col, a_)
+    if t > ua + 1.0:
+        b = ease(clamp((t - ua - 1.0) / 0.4)); fl = R.flag("IN", 70); paste_a(img, fl, (540 - fl.width / 2, 680), b)
+    text_a(img, (W / 2, 860), sc.get("big", ""), F("anton", 180), AI_OR, 1.0 if t > ua + 1.0 else 0.0, "mm", shadow=14)
+    text_a(img, (W / 2, 980), sc.get("lbl", ""), fit_font("anton", 50, sc.get("lbl", ""), W - 140), WHITE, 1.0 if t > ua + 1.0 else 0.0, "mm", shadow=6)
+    ca = sc.get("c_at", 99)
+    if t > ca:
+        b = ease(clamp((t - ca) / 0.45)); big, lbl = sc["card"]
+        _ai_box(img, (110, 1110, W - 110, 1300), b, AI_C1)
+        text_a(img, (170, 1205), big, F("anton", 120), AI_C1, b, "lm", shadow=8)
+        text_a(img, (380, 1205), lbl, fit_font("anton", 46, lbl, W - 540), WHITE, b, "lm")
+    chrome(img, tg)
+
+def sc_ai_money(img, sc, t, D, tg, k):
+    ai_bg(img, t, 0.45)
+    text_a(img, (W / 2, 230), sc.get("kicker", ""), F("mono", 28), (200, 215, 240), 0.95, "mm", shadow=4)
+    d = ImageDraw.Draw(img); ga = sc.get("g_at", 0.6); ha = sc.get("h_at", 99)
+    for j in range(100):
+        a_ = clamp((t - ga - j * 0.012) / 0.2); x = 150 + (j % 10) * 87; y = 330 + (j // 10) * 70
+        isin = j == 99; on = isin and t > ha
+        col = AI_OR if on else (70, 90, 130)
+        r_ = 27 if not on else 27 + 6 * math.sin(t * 6) ** 2
+        d.ellipse([x - r_, y - r_, x + r_, y + r_], fill=col + (int(255 * a_),))
+        d.text((x, y), "$", font=F("anton", 34), fill=(255, 255, 255, int(255 * a_ * (1 if on else 0.35))), anchor="mm")
+    if t > ha:
+        b = ease(clamp((t - ha) / 0.5))
+        text_a(img, (W / 2, 1110), sc.get("big", ""), F("anton", int(200 * (1.2 - 0.2 * b))), AI_OR, b, "mm", shadow=14)
+        text_a(img, (W / 2, 1240), sc.get("lbl", ""), fit_font("anton", 46, sc.get("lbl", ""), W - 140), WHITE, b, "mm", shadow=6)
+    na = sc.get("note_at", 99)
+    if t > na:
+        b = ease(clamp((t - na) / 0.45)); _ai_box(img, (110, 1320, W - 110, 1420), b, AI_OR)
+        text_a(img, (W / 2, 1370), sc.get("note", ""), fit_font("anton", 44, sc.get("note", ""), W - 280), WHITE, b, "mm")
+    chrome(img, tg)
+
+def sc_ai_outro(img, sc, t, D, tg, k):
+    ai_bg(img, t, 0.6); gr = 230; cx, cy = W / 2, 760
+    sj_globe(img, cx, cy, gr, t, hl=["IN"])
+    _outro(img, sc, t, D, tg, k)
+
+R.SCENE_FN.update({"ai_hook": sc_ai_hook, "ai_rank": sc_ai_rank, "ai_users": sc_ai_users, "ai_money": sc_ai_money, "ai_outro": sc_ai_outro})
+
 if __name__ == "__main__":
     R.main()

@@ -1,0 +1,111 @@
+{
+ "format": "story",
+ "theme": "orbit",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Source: ICRIER-Prosus, State of India's Digital Economy 2026",
+ "ticker": "AI RACE · WHERE IS INDIA? · SIDE 2026",
+ "scenes": [
+  {
+   "type": "ai_hook",
+   "big": "AI RACE",
+   "sub": "71 COUNTRIES RANKED",
+   "q": "INDIA = #?",
+   "vo": "आर्टिफ़िशियल इंटेलिजेंस, यानी एआई की रेस में, दुनिया के इकहत्तर देशों को परखा गया है। सवाल ये है, कि इस रेस में भारत किस नंबर पर खड़ा है?"
+  },
+  {
+   "type": "ai_rank",
+   "kicker": "STANDALONE AI INDEX · SIDE 2026",
+   "behind": [
+    "DE",
+    "FR",
+    "JP",
+    "CA",
+    "KR"
+   ],
+   "top": [
+    [
+     "US",
+     "USA"
+    ],
+    [
+     "CN",
+     "CHINA"
+    ],
+    [
+     "SG",
+     "SINGAPORE"
+    ],
+    [
+     "IN",
+     "INDIA"
+    ]
+   ],
+   "vo": "इक्रियर और प्रोसस की दो हज़ार छब्बीस की रिपोर्ट के मुताबिक़, जर्मनी, फ़्रांस, जापान, कनाडा और कोरिया, ये सभी भारत से पीछे हैं। भारत से आगे सिर्फ़ तीन देश हैं, अमेरिका, चीन और सिंगापुर। यानी एआई में भारत, दुनिया में चौथे नंबर पर है।",
+   "b_at": [
+    4.23,
+    4.77,
+    5.38,
+    5.85,
+    6.46
+   ],
+   "t_at": [
+    10.86,
+    11.47,
+    11.94,
+    12.72
+   ],
+   "reveal_at": 14.54
+  },
+  {
+   "type": "ai_users",
+   "kicker": "WHY INDIA RANKS HIGH · SIDE 2026",
+   "big": "1 IN 5",
+   "lbl": "OF THE WORLD'S AI USERS ARE IN INDIA (~19.9%)",
+   "card": [
+    "#2",
+    "AI TALENT POOL · AFTER THE USA"
+   ],
+   "vo": "ऐसा इसलिए, क्योंकि दुनिया के करीब बीस प्रतिशत एआई यूज़र्स भारत में हैं, यानी हर पाँच में से एक। और एआई टैलेंट में भी, भारत अमेरिका के बाद दूसरे नंबर पर है।",
+   "u_at": 0.2,
+   "c_at": 6.64
+  },
+  {
+   "type": "ai_money",
+   "kicker": "THE TWIST · PRIVATE AI INVESTMENT (G20)",
+   "big": "ONLY 1%",
+   "lbl": "INDIA'S SHARE OF PRIVATE AI INVESTMENT IN THE G20",
+   "note": "REPORT: INDIA LACKS PATIENT CAPITAL & COMPUTE",
+   "vo": "पर इसमें एक बड़ा ट्विस्ट है। जी-बीस देशों में, एआई पर जितना प्राइवेट पैसा लगता है, उसमें भारत का हिस्सा सिर्फ़ एक प्रतिशत है। रिपोर्ट कहती है, कि भारत के पास लंबे समय तक लगने वाली पूँजी और कंप्यूटिंग ताक़त की कमी है।",
+   "g_at": 0.2,
+   "h_at": 6.73,
+   "note_at": 8.28
+  },
+  {
+   "type": "ai_outro",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "AI: INDIA #4",
+     "WHITE"
+    ],
+    [
+     "CAN INDIA BE #1?",
+     "accent"
+    ]
+   ],
+   "vo": "तो आपको क्या लगता है, क्या भारत एआई में नंबर वन बन सकता है? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ],
+ "voice_job": "042_main"
+}

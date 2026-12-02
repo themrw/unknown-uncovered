@@ -320,6 +320,11 @@ if theme in ("orbit", "ocean", "forensic", "gold"):   # cinematic space thriller
             if sc.get("i_at"): hit(sc["i_at"][-1] + 0.8, 0.8)
         if ty == "mdp_why": hit(sc.get("q_at", 6) + 0.1, 0.6)
         if ty == "sj_hook": hit(sc.get("q_at", 6), 0.7)
+        if ty == "ai_rank":
+            for a_ in sc.get("t_at", [])[:3]: add(music, boom(0.5, 60, 5, 2), ST[i] + a_, 0.45)
+            hit(sc.get("reveal_at", 12), 0.9)
+        if ty == "ai_users": hit(0.2 + 1.0, 0.6); add(music, boom(0.5, 70, 5, 2), ST[i] + sc.get("c_at", 6), 0.4)
+        if ty == "ai_money": hit(sc.get("h_at", 5), 0.85)
         if ty == "sj_rank":
             ia = sc.get("i_at", [])
             for a_ in ia[:-1]: add(music, boom(0.5, 60, 5, 2), ST[i] + a_, 0.45)
