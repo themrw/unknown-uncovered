@@ -69,6 +69,21 @@ causes are hypotheses; the fixes are standing practice until the numbers say oth
 - **Vary the look** between reels (photos/footage, palette, scene types) so the channel doesn't read as mass-produced templates.
 - Ask the user for Studio's "Viewed vs swiped away" and "Average % viewed" when judging a reel; we can't read them ourselves.
 
+## Lessons from the user's corrections (Nov–Dec 2026): check every draft against these before sending
+The user asked (3 Dec 2026) that past mistakes never need a remake again. Go through this list for every Short and long video.
+- **Suspense, never spoil.** Don't reveal the answer (the #1 buyer, India's rank, the twist country) in the hook, title, thumbnail, description's first line or Instagram caption. Open with the question ("सबसे बड़ा ख़रीदार कौन?"), build with data, reveal near the end (reels 035, 038).
+- **Curiosity-first opening.** The first Hindi lines must make the viewer want to stay ("भारत जब भी… उससे पहले… पर ऐसा क्यों होता है?"). Big readable text at frame 0; a counter must not start at 0 (reel 037).
+- **Full sentences only.** Every voice line is a complete spoken sentence, never a clipped fragment ("पाँच में से चार हथियार, चीन से आते हैं", not "…चीन से"; reel 036).
+- **One story at a time.** Don't mix a second country/twist into the opening; bring it in later with a clear bridge ("दूसरी तरफ़, पड़ोसी देश…"; reel 036).
+- **Explain abstract numbers.** Turn bare figures into something visual and relatable ("18 बार सैटेलाइट हटाया" became 1.5 lakh alerts checked → 18 real dodges, "like changing lanes on a highway", with an animation; reel 037).
+- **Say exactly what the data measures.** Objects vs debris, users vs investment, share by volume vs money. Say "चीज़ें" if the number counts satellites + junk; when asked "is only India's junk dangerous?", state that the risk is from any country's debris (reel 037).
+- **Dates and specifics.** Never "कल" or "8 बजे" without the date; give the full date and time (reel 032). Add the time angle that makes it new (e.g. "54 years since the last such drill").
+- **Ending question.** Natural and easy to answer: "क्या ये बात आपको पहले से पता थी?", "क्या भारत सही कर रहा है…?" Then the CTA with "सब्सक्राइब और फ़ॉलो".
+- **Visuals.** No flat PIL "3D" (old-styled), no night-map-only reels. Prefer real photos (BrahMos-style cards) or rich animations (space debris, AI network, military map). Vary the look reel to reel. Keep on-screen text clear of the caption band (y≈1450–1600) and never clipped; check stills.
+- **Thumbnails.** Must keep the suspense (no flags or names that answer the question), be themed to the topic (e.g. AI chip for AI), and use the same "चीज़ें/कचरा" precision as the script.
+- **Voice.** Parler default Aman, speed 1.08, `"squeeze": false` (BrahMos-reel style). The user rejected the Divya/Rohit "natural" voices.
+- **Novelty.** Check several Hindi + English queries, and say which COVERED hits are off-topic.
+
 ## What the audience likes (user's observation, Nov 2026: pick and pitch topics with this in mind)
 Two kinds of reels do well. Prefer topics that fit one of them, and say which one in every pitch:
 1. **India's pride on the world stage**: India beating, surprising or outsmarting the world, told positively and with sourced facts (e.g. reel 016 refinery superpowers, reel 010 how India fooled the CIA at Pokhran, 017 UPI, 018 Haque & Bose).

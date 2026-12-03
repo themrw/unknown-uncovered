@@ -4078,5 +4078,207 @@ def sc_ai_outro(img, sc, t, D, tg, k):
 
 R.SCENE_FN.update({"ai_hook": sc_ai_hook, "ai_rank": sc_ai_rank, "ai_users": sc_ai_users, "ai_money": sc_ai_money, "ai_outro": sc_ai_outro})
 
+
+# ---------------------------------------------------------------- reel 039: India-Pakistan missile pre-notification & airspace rules (map scenes)
+_MN = {}
+MN_KX, MN_KY = 111.32 * math.cos(math.radians(26)), 110.57
+def _mn_geo():
+    if "geo" not in _MN:
+        import json as _j
+        from shapely.geometry import shape, box as sbox
+        from shapely.affinity import scale as sscale
+        g = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "countries.geojson")))
+        polys = {}
+        for f in g["features"]:
+            a3 = f["properties"]["ADM0_A3"]
+            try:
+                sh = shape(f["geometry"])
+            except Exception:
+                continue
+            if sh.intersects(sbox(55, 0, 105, 45)): polys[a3] = sh
+        IN, PK = polys["IND"], polys["PAK"]
+        border = IN.boundary.intersection(PK.buffer(0.06)).intersection(sbox(60, 20, 80, 32.6))
+        km = lambda gg: sscale(gg, MN_KX, MN_KY, origin=(0, 0))
+        INk, PKk, Bk = km(IN), km(PK), km(border)
+        bands = {}
+        for d in (10, 40, 75):
+            bands[("IN", d)] = INk.intersection(Bk.buffer(d)); bands[("PK", d)] = PKk.intersection(Bk.buffer(d))
+        _MN["geo"] = (polys, border, bands)
+    return _MN["geo"]
+
+def mn_view(clon, clat, span):
+    k = W / span
+    def P(lon, lat): return (W / 2 + (lon - clon) * k * math.cos(math.radians(26)) / math.cos(math.radians(26)) , H / 2 - (lat - clat) * k)
+    return P, k
+
+def _mn_draw_geom(d, geom, P, fill=None, outline=None, width=2, km=False):
+    gs = getattr(geom, "geoms", [geom])
+    for g in gs:
+        if g.is_empty: continue
+        if g.geom_type == "Polygon":
+            rings = [g.exterior] + list(g.interiors)
+            for ri, r in enumerate(rings):
+                pts = [P(x / MN_KX, y / MN_KY) if km else P(x, y) for x, y in r.coords]
+                if len(pts) > 2:
+                    if ri == 0: d.polygon(pts, fill=fill, outline=outline)
+                    else: d.polygon(pts, fill=(0, 0, 0, 0) if fill else None)
+                    if outline and width > 1: d.line(pts + [pts[0]], fill=outline, width=width)
+        elif g.geom_type in ("LineString", "LinearRing"):
+            pts = [P(x / MN_KX, y / MN_KY) if km else P(x, y) for x, y in g.coords]
+            if len(pts) > 1: d.line(pts, fill=outline, width=width)
+        elif hasattr(g, "geoms"): _mn_draw_geom(d, g, P, fill, outline, width, km)
+
+def mn_map(img, view, cache_key, dim=0.0):
+    key = ("map", cache_key)
+    if key not in _MN:
+        polys, border, bands = _mn_geo(); P, k = view
+        lay = Image.new("RGBA", (W, H), (7, 11, 14, 255)); d = ImageDraw.Draw(lay)
+        for i in range(0, W, 60): d.line([(i, 0), (i, H)], fill=(20, 32, 36, 255), width=1)
+        for j in range(0, H, 60): d.line([(0, j), (W, j)], fill=(20, 32, 36, 255), width=1)
+        for a3, g in polys.items():
+            if a3 in ("IND", "PAK"): continue
+            _mn_draw_geom(d, g, P, fill=(22, 30, 34, 255), outline=(45, 60, 66, 255), width=2)
+        _mn_draw_geom(d, polys["PAK"], P, fill=(44, 40, 38, 255), outline=(120, 110, 100, 255), width=3)
+        _mn_draw_geom(d, polys["IND"], P, fill=(18, 62, 60, 255), outline=(110, 210, 150, 255), width=4)
+        _MN[key] = lay
+    img.alpha_composite(_MN[key])
+    if dim: img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, int(255 * dim))))
+
+def _mn_label(img, xy, txt, col, a=1.0, size=34, anc="mm"):
+    text_a(img, xy, txt, F("anton", size), col, a, anc, shadow=6)
+
+def _mn_cards(img, t, cards, ats, y0=1060, step=150):
+    for i, (big, lbl, tone) in enumerate(cards):
+        if t <= ats[i]: continue
+        b = ease(clamp((t - ats[i]) / 0.4)); y = y0 + i * step; col = T.get(tone, T["accent"]) if isinstance(T, dict) else T["accent"]
+        rect_a(img, (90, y - 62, W - 90, y + 62), (8, 12, 14), 0.86 * b, 18); rect_a(img, (90, y - 62, 98, y + 62), col, b)
+        text_a(img, (130, y), big, fit_font("anton", 66, big, 380), col, b, "lm", shadow=4)
+        text_a(img, (540, y), lbl, fit_font("anton", 40, lbl, W - 650), WHITE, b, "lm")
+
+def sc_mn_hook(img, sc, t, D, tg, k):
+    V = mn_view(78.5, 24.5, 34.0); P, kk = V; mn_map(img, V, "wide")
+    d = ImageDraw.Draw(img)
+    _mn_label(img, P(79.0, 22.5), "INDIA", (130, 230, 170), 0.9, 54); _mn_label(img, P(69.0, 29.2), "PAKISTAN", (200, 190, 175), 0.9, 44)
+    # missile from Odisha coast arcing into the Bay of Bengal
+    L0 = P(87.07, 20.76); L1 = P(91.5, 15.0); f = clamp((t - 0.2) / 2.6)
+    pts = [(L0[0] + (L1[0] - L0[0]) * u, L0[1] + (L1[1] - L0[1]) * u - 260 * math.sin(math.pi * u)) for u in [j / 40 * f for j in range(41)]]
+    if len(pts) > 1: d.line(pts, fill=(255, 190, 80, 255), width=6)
+    if 0 < f < 1: glow_dot(img, pts[-1][0], pts[-1][1], 12, (255, 220, 120))
+    # notice "envelope" flies Delhi -> Islamabad, repeating
+    A_ = P(77.2, 28.6); B_ = P(73.05, 33.7); u = (t * 0.45) % 1.0
+    ex, ey = A_[0] + (B_[0] - A_[0]) * ease_io(u), A_[1] + (B_[1] - A_[1]) * ease_io(u) - 60 * math.sin(math.pi * u)
+    d.line([A_, B_], fill=(240, 170, 50, 120), width=3)
+    rect_a(img, (ex - 34, ey - 22, ex + 34, ey + 22), (250, 240, 220), 1.0, 4)
+    d.line([(ex - 34, ey - 22), (ex, ey + 4), (ex + 34, ey - 22)], fill=(150, 60, 50, 255), width=3)
+    glow_dot(img, A_[0], A_[1], 8, (130, 230, 170)); glow_dot(img, B_[0], B_[1], 8, (232, 64, 70))
+    _mn_label(img, (A_[0] + 70, A_[1] + 10), "NEW DELHI", (200, 230, 210), 0.9, 30); _mn_label(img, (B_[0] + 40, B_[1] - 30), "ISLAMABAD", (230, 200, 190), 0.9, 30)
+    rect_a(img, (60, 230, W - 60, 560), (5, 8, 10), 0.72, 24)
+    text_a(img, (W / 2, 320), sc.get("top", ""), fit_font("anton", 74, sc.get("top", ""), W - 180), WHITE, 1.0, "mm", shadow=8)
+    q = sc.get("q", ""); s_ = 1.0 + 0.04 * math.sin(t * 4)
+    text_a(img, (W / 2, 460), q, fit_font("anton", int(110 * s_), q, W - 160), T["accent"], 1.0, "mm", shadow=10)
+    chrome(img, tg)
+
+def sc_mn_rules(img, sc, t, D, tg, k):
+    V = mn_view(78.5, 24.5, 34.0); mn_map(img, V, "wide", dim=0.45)
+    text_a(img, (W / 2, 250), sc.get("kicker", ""), fit_font("mono", 32, sc.get("kicker", ""), W - 120), (230, 220, 200), 1.0, "mm", shadow=6)
+    # document card
+    b = ease(clamp(t / 0.5)); rect_a(img, (250, 330, W - 250, 860), (240, 236, 226), 0.96 * b, 10)
+    d = ImageDraw.Draw(img)
+    text_a(img, (W / 2, 400), "AGREEMENT", F("anton", 50), (40, 40, 40), b, "mm"); text_a(img, (W / 2, 455), "PRE-NOTIFICATION OF FLIGHT", F("anton", 32), (60, 60, 60), b, "mm")
+    text_a(img, (W / 2, 495), "TESTING OF BALLISTIC MISSILES", F("anton", 32), (60, 60, 60), b, "mm")
+    for j in range(6): rect_a(img, (300, 560 + j * 40, W - 300 - (j % 3) * 60, 572 + j * 40), (150, 150, 150), 0.8 * b, 3)
+    if t > 1.2:
+        sb = ease(clamp((t - 1.2) / 0.3)); st = Image.new("RGBA", (360, 110), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+        sd.rounded_rectangle([4, 4, 356, 106], 12, outline=(200, 40, 40, 255), width=7); sd.text((180, 56), "CONFIDENTIAL", font=F("anton", 52), fill=(200, 40, 40, 255), anchor="mm")
+        st = st.rotate(-12, expand=True, resample=Image.BICUBIC); paste_a(img, st, (W / 2 - st.width / 2, 700 - st.height / 2), sb)
+    _mn_cards(img, t, sc.get("cards", []), sc.get("c_at", [99] * 3), y0=1000, step=145)
+    text_a(img, (W / 2, 1460), sc.get("src", ""), F("mono", 22), (200, 200, 200), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_mn_zones(img, sc, t, D, tg, k):
+    zf = ease_io(clamp(t / 1.6)); span = 34.0 + (13.0 - 34.0) * zf; clon = 78.5 + (72.2 - 78.5) * zf; clat = 24.5 + (27.6 - 24.5) * zf
+    V = mn_view(clon, clat, span); P, kk = V
+    key = "zones" if zf >= 1 else None
+    if key: mn_map(img, V, key)
+    else:
+        _MN.pop(("map", "tmp"), None); mn_map(img, V, "tmp")
+    polys, border, bands = _mn_geo()
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    a75 = clamp((t - sc.get("z75_at", 99)) / 0.6); a40 = clamp((t - sc.get("z40_at", 99)) / 0.6)
+    if a75: _mn_draw_geom(d, bands[("IN", 75)], P, fill=(240, 170, 50, int(110 * a75)), km=True); _mn_draw_geom(d, bands[("PK", 75)], P, fill=(240, 170, 50, int(55 * a75)), km=True)
+    if a40: _mn_draw_geom(d, bands[("IN", 40)], P, fill=(232, 64, 70, int(170 * a40)), km=True); _mn_draw_geom(d, bands[("PK", 40)], P, fill=(232, 64, 70, int(85 * a40)), km=True)
+    _mn_draw_geom(d, border, P, outline=(255, 255, 255, 255), width=4)
+    img.alpha_composite(lay)
+    text_a(img, (W / 2, 250), sc.get("kicker", ""), fit_font("mono", 32, sc.get("kicker", ""), W - 120), (230, 220, 200), 1.0, "mm", shadow=6)
+    if zf > 0.9:
+        _mn_label(img, P(76.2, 26.0), "INDIA", (130, 230, 170), 1.0, 60); _mn_label(img, P(68.6, 28.6), "PAKISTAN", (210, 200, 185), 1.0, 46)
+        _mn_label(img, P(71.6, 30.9), "INTERNATIONAL BORDER", WHITE, 0.9, 30)
+    yb = 1170
+    if a40:
+        rect_a(img, (80, yb - 60, W - 80, yb + 60), (8, 12, 14), 0.85 * a40, 16); rect_a(img, (110, yb - 25, 160, yb + 25), (232, 64, 70), a40, 6)
+        text_a(img, (190, yb), "40 KM · NO LAUNCH SITE", F("anton", 52), WHITE, a40, "lm")
+    if a75:
+        y2 = yb + 135; rect_a(img, (80, y2 - 60, W - 80, y2 + 60), (8, 12, 14), 0.85 * a75, 16); rect_a(img, (110, y2 - 25, 160, y2 + 25), (240, 170, 50), a75, 6)
+        text_a(img, (190, y2), "75 KM · NO IMPACT AREA", F("anton", 52), WHITE, a75, "lm")
+    text_a(img, (W / 2, 1610), sc.get("src", ""), F("mono", 22), (200, 200, 200), 0.85, "mm")
+    chrome(img, tg)
+
+def _mn_jet(d, x, y, ang, s=1.0, col=(235, 240, 245)):
+    ca, sa = math.cos(ang), math.sin(ang)
+    def Q(u, v): return (x + (u * ca - v * sa) * s, y + (u * sa + v * ca) * s)
+    shape_ = [(34, 0), (6, -6), (-4, -30), (-12, -30), (-8, -6), (-24, -4), (-30, -14), (-34, -14), (-30, 0), (-34, 14), (-30, 14), (-24, 4), (-8, 6), (-12, 30), (-4, 30), (6, 6)]
+    d.polygon([Q(u, v) for u, v in shape_], fill=col + (255,))
+
+def sc_mn_air(img, sc, t, D, tg, k):
+    V = mn_view(72.2, 27.6, 13.0); P, kk = V; mn_map(img, V, "zones")
+    polys, border, bands = _mn_geo()
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    a10 = clamp((t - sc.get("z10_at", 99)) / 0.6)
+    if a10:
+        _mn_draw_geom(d, bands[("IN", 10)], P, fill=(80, 180, 255, int(170 * a10)), km=True); _mn_draw_geom(d, bands[("PK", 10)], P, fill=(80, 180, 255, int(120 * a10)), km=True)
+    _mn_draw_geom(d, border, P, outline=(255, 255, 255, 255), width=4)
+    # jets approach the line and turn back (loop)
+    for j, (lon, lat, dirn) in enumerate([(75.6, 27.2, -1), (68.8, 26.4, 1)]):
+        u = ((t + j * 1.7) % 3.4) / 3.4
+        bx, by = P(lon, lat); tx = bx + dirn * 330
+        if u < 0.55: x = bx + (tx - bx) * (u / 0.55); y = by; ang = math.pi if dirn < 0 else 0
+        else:
+            v = (u - 0.55) / 0.45; ang0 = math.pi if dirn < 0 else 0
+            x = tx - dirn * 80 * math.sin(v * math.pi); y = by - 80 * (1 - math.cos(v * math.pi)); ang = ang0 + dirn * (-v * math.pi)
+        _mn_jet(d, x, y, ang, 1.3, (230, 240, 250) if dirn < 0 else (215, 205, 190))
+    img.alpha_composite(lay)
+    text_a(img, (W / 2, 250), sc.get("kicker", ""), fit_font("mono", 32, sc.get("kicker", ""), W - 120), (230, 220, 200), 1.0, "mm", shadow=6)
+    for nm, lon, lat in (("AMRITSAR", 74.87, 31.63), ("SURATGARH", 73.9, 29.32)):
+        x, y = P(lon, lat); glow_dot(img, x, y, 7, (240, 170, 50)); _mn_label(img, (x + 18, y - 26), nm + " · 5 KM", (240, 200, 120), 0.95, 26, "lm")
+    if a10:
+        yb = 1180; rect_a(img, (80, yb - 62, W - 80, yb + 62), (8, 12, 14), 0.85 * a10, 16); rect_a(img, (110, yb - 25, 160, yb + 25), (80, 180, 255), a10, 6)
+        text_a(img, (190, yb), "10 KM · NO COMBAT JETS", F("anton", 54), WHITE, a10, "lm")
+        text_a(img, (W / 2, yb + 100), "5 KM near Jammu, Pathankot, Amritsar, Suratgarh", fit_font("disp", 34, "5 KM near Jammu, Pathankot, Amritsar, Suratgarh", W - 160, "Bold"), (220, 220, 220), a10, "mm")
+    text_a(img, (W / 2, 1610), sc.get("src", ""), F("mono", 22), (200, 200, 200), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_mn_twist(img, sc, t, D, tg, k):
+    V = mn_view(78.5, 24.5, 34.0); mn_map(img, V, "wide", dim=0.55)
+    text_a(img, (W / 2, 260), sc.get("kicker", ""), F("anton", 84), T["accent"], 1.0, "mm", shadow=10)
+    qa = sc.get("q_at", 1.0)
+    if t > qa:
+        b = ease(clamp((t - qa) / 0.5))
+        rect_a(img, (80, 420, W - 80, 760), (240, 236, 226), 0.96 * b, 14)
+        text_a(img, (W / 2, 560), sc.get("quote", ""), fit_font("disp", 64, sc.get("quote", ""), W - 240, "Bold"), (25, 25, 25), b, "mm")
+        text_a(img, (W / 2, 690), sc.get("who", ""), F("mono", 28), (90, 90, 90), b, "mm")
+    ca = sc.get("claim_at", 99)
+    if t > ca:
+        b = ease(clamp((t - ca) / 0.5)); rect_a(img, (80, 850, W - 80, 1010), (8, 12, 14), 0.88 * b, 16); rect_a(img, (80, 850, 88, 1010), (232, 64, 70), b)
+        cl = sc.get("claim", ""); words = cl.split(); half = len(words) // 2
+        text_a(img, (W / 2, 900), " ".join(words[:half]), fit_font("anton", 40, " ".join(words[:half]), W - 220), WHITE, b, "mm")
+        text_a(img, (W / 2, 960), " ".join(words[half:]), fit_font("anton", 40, " ".join(words[half:]), W - 220), WHITE, b, "mm")
+    chrome(img, tg)
+
+def sc_mn_outro(img, sc, t, D, tg, k):
+    V = mn_view(78.5, 24.5, 34.0); mn_map(img, V, "wide", dim=0.35)
+    _outro(img, sc, t, D, tg, k)
+
+R.SCENE_FN.update({"mn_hook": sc_mn_hook, "mn_rules": sc_mn_rules, "mn_zones": sc_mn_zones, "mn_air": sc_mn_air, "mn_twist": sc_mn_twist, "mn_outro": sc_mn_outro})
+
 if __name__ == "__main__":
     R.main()

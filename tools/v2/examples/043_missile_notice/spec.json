@@ -1,0 +1,92 @@
+{
+ "format": "story",
+ "theme": "war",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: MEA treaty text (2005) · India-Pakistan agreements (1991) · Dawn",
+ "ticker": "INDIA · PAKISTAN · THE SECRET RULEBOOK",
+ "scenes": [
+  {
+   "type": "mn_hook",
+   "top": "BEFORE EVERY MISSILE TEST…",
+   "q": "PAKISTAN GETS TOLD?",
+   "vo": "भारत जब भी कोई बैलिस्टिक मिसाइल टेस्ट करता है, तो उससे पहले एक लिखित सूचना, सीधे पाकिस्तान जाती है। और पाकिस्तान भी, अपने हर ऐसे टेस्ट से पहले, भारत को बताता है। पर ऐसा क्यों होता है?"
+  },
+  {
+   "type": "mn_rules",
+   "kicker": "INDIA-PAKISTAN AGREEMENT · 3 OCT 2005",
+   "cards": [
+    [
+     "3 DAYS",
+     "NOTICE BEFORE EVERY TEST",
+     "accent"
+    ],
+    [
+     "SECRET",
+     "NOTICES KEPT CONFIDENTIAL",
+     "accent"
+    ],
+    [
+     "BALLISTIC: YES",
+     "CRUISE MISSILES: NO",
+     "good"
+    ]
+   ],
+   "src": "MEA · AGREEMENT TEXT, ART. 2 & 7",
+   "vo": "इसकी वजह है, दो हज़ार पाँच का एक समझौता। इसके तहत, टेस्ट से कम से कम तीन दिन पहले सूचना देनी होती है, और ये सूचना गुप्त रखी जाती है। पर ये नियम सिर्फ़ बैलिस्टिक मिसाइल पर लागू है, क्रूज़ मिसाइल पर नहीं।",
+   "c_at": [
+    4.11,
+    6.76,
+    8.22
+   ]
+  },
+  {
+   "type": "mn_zones",
+   "kicker": "NO-GO ZONES FROM THE BORDER · ART. 5",
+   "src": "MEA · AGREEMENT TEXT (2005)",
+   "vo": "समझौते में ये भी लिखा है, कि टेस्ट की जगह अंतरराष्ट्रीय सीमा या एलओसी से चालीस किलोमीटर के अंदर नहीं होगी, और मिसाइल गिरने की जगह पचहत्तर किलोमीटर के अंदर नहीं होगी।",
+   "z40_at": 4.5,
+   "z75_at": 8.1
+  },
+  {
+   "type": "mn_air",
+   "kicker": "1991 AGREEMENT · COMBAT AIRCRAFT",
+   "src": "INDIA-PAKISTAN AIRSPACE AGREEMENT, 6 APRIL 1991",
+   "vo": "ऐसा ही एक नियम आसमान के लिए भी है। उन्नीस सौ इक्यानवे के समझौते के मुताबिक़, दोनों देशों के लड़ाकू विमान, एक-दूसरे के एयरस्पेस से दस किलोमीटर के अंदर नहीं उड़ते।",
+   "z10_at": 8.24
+  },
+  {
+   "type": "mn_twist",
+   "kicker": "STILL RUNNING?",
+   "quote": "“The agreement remains operational.”",
+   "who": "DAWN (PAKISTAN) · 24 APRIL 2025",
+   "claim": "PAKISTAN CLAIMED (2024): INDIA DIDN'T FOLLOW THE 3-DAY TIMELINE IN ONE TEST",
+   "vo": "और हैरानी की बात ये है, कि इतने तनाव के बीच भी, पाकिस्तान के अख़बार डॉन ने दो हज़ार पच्चीस में लिखा, कि मिसाइल वाला ये समझौता आज भी चालू है।",
+   "q_at": 4.15,
+   "claim_at": 5.95
+  },
+  {
+   "type": "mn_outro",
+   "lines": [
+    [
+     "DID YOU KNOW THIS?",
+     "WHITE"
+    ],
+    [
+     "COMMENT YES / NO",
+     "accent"
+    ]
+   ],
+   "vo": "तो सच बताइए, क्या ये बात आपको पहले से पता थी? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ],
+ "voice_job": "043_main"
+}
