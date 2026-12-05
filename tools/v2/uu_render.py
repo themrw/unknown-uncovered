@@ -691,7 +691,7 @@ def frame(k, t, t0):
             arr[y:y + h] = np.roll(arr[y:y + h], sh, axis=1)
         arr[..., 0] = np.roll(arr[..., 0], int(12 * g), axis=1); arr[..., 2] = np.roll(arr[..., 2], -int(12 * g), axis=1)
         if t < 2 / FPS: arr = arr + 90
-    if k == 0 and t < 0.6 and not PUNCH: arr = (255 - (255 - arr) * (t / 0.6)) if LIGHT else arr * (t / 0.6)
+    if k == 0 and t < 0.6 and not PUNCH and not SPEC.get("no_fade_in"): arr = (255 - (255 - arr) * (t / 0.6)) if LIGHT else arr * (t / 0.6)
     if k == len(SCENES) - 1 and D - t < 0.5: arr = arr * ((D - t) / 0.5)
     return np.clip(arr, 0, 255).astype(np.uint8)
 
@@ -699,6 +699,7 @@ def render_scene(k):
     sc, D = SCENES[k]; t0 = STARTS[k]
     name = f"{k:02d}_{sc['type']}"
     tmp, final = os.path.join(OUT, name + ".tmp.mp4"), os.path.join(OUT, name + ".mp4")
+    if os.environ.get("UU_RESUME") and os.path.exists(final): return name
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p", tmp],
                          stdin=subprocess.PIPE)

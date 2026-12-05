@@ -367,6 +367,25 @@ def sc_events(img, sc, t, D, tg, k):
         if sub: text_a(img, (x, y - 182 if up else y + 182), sub, fit_font("inter", 22, sub, 300, "Medium"), MUTED, aa, "mm")
     chrome(img, tg, a)
 
+
+def sc_cards_l(img, sc, t, D, tg, k):
+    """kicker + 2-3 wide cards (title, text), over a dark blurred photo or plain theme bg."""
+    if sc.get("img"): kenburns(img, sc["img"], t, D, k, dark=0.62, blur=8)
+    a = clamp(t / 0.4)
+    text_a(img, (120, 200), sc.get("kicker", ""), fit_font("mono", 34, sc.get("kicker", ""), W - 240), T["accent"], a, shadow=4)
+    items = sc.get("items", []); n = len(items); ats = sc.get("c_at") or [0.5 + i * max(1.0, (D - 2.0) / max(1, n)) for i in range(n)]
+    h = 230 if n <= 2 else 190; gap = 40; y0 = 300 + (3 - n) * 60
+    for i, (ttl, txt) in enumerate(items):
+        aa = prog(t, ats[i], 0.45)
+        if aa <= 0: continue
+        y = y0 + i * (h + gap) + 30 * (1 - aa); col = T["alert"] if i == n - 1 and sc.get("last_alert") else T["accent"]
+        rect_a(img, (120, y, W - 120, y + h), (10, 12, 14), 0.9 * aa, 22, T["land_edge"], 2)
+        rect_a(img, (120, y, 132, y + h), col, aa, 4)
+        text_a(img, (170, y + 40), ttl, fit_font("anton", 64, ttl, W - 400), col, aa)
+        text_a(img, (172, y + h - 80), txt, fit_font("disp", 44, txt, W - 400, "Bold"), WHITE, aa)
+    if sc.get("img"): credit(img, sc["img"], a)
+    chrome(img, tg, a)
+
 def sc_bars(img, sc, t, D, tg, k):
     a = clamp(t / 0.4)
     text_a(img, (120, 140), sc.get("title", ""), F("disp", 56, "Black"), WHITE, a)
@@ -459,7 +478,7 @@ def sc_bulb(img, sc, t, D, tg, k):
 R.SCENE_FN.update({"counter": sc_counter, "bulb": sc_bulb})
 R.SCENE_FN.update({"clock": sc_clock, "image": sc_image, "disclaimer": sc_disclaimer, "chapter": sc_chapter, "timeline": sc_timeline,
                    "stat": sc_stat, "club": sc_club, "country": sc_country, "silos": sc_silos, "compare": sc_compare,
-                   "events": sc_events, "bars": sc_bars, "outro": sc_outro})
+                   "events": sc_events, "cards_l": sc_cards_l, "bars": sc_bars, "outro": sc_outro})
 
 # ---------------------------------------------------------------- passport scenes (reel 012), 16:9 versions of uu_story's
 import uu_story as S

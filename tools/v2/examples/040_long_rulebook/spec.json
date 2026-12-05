@@ -1,0 +1,541 @@
+{
+ "format": "long",
+ "theme": "war",
+ "tts": "parler",
+ "speed": 1.08,
+ "squeeze": false,
+ "lead": 0.35,
+ "tail": 0.55,
+ "no_fade_in": true,
+ "voice_job": "040_long",
+ "header": "INDIA · PAKISTAN: ENEMIES WITH A RULEBOOK",
+ "source": "Sources: MEA · Pakistan MOFA · Dawn · PTI · ThePrint · Business Today",
+ "ticker": "  1988 NUCLEAR LIST  ///  1991 EXERCISES & AIRSPACE  ///  2005 MISSILE NOTICE  ///  2007 NUCLEAR ACCIDENTS  ///  2008 PRISONER LISTS  ///  DGMO HOTLINE  ///  1960 INDUS WATERS TREATY  ///",
+ "credits_from": [
+  "media/040_long/credits.json",
+  "media/040_long2/credits.json"
+ ],
+ "scenes": [
+  {
+   "type": "image",
+   "vo": "भारत और पाकिस्तान ने तीन बड़ी जंगें लड़ीं, कारगिल हुआ, और मई दो हज़ार पच्चीस में फिर टकराव हुआ।",
+   "img": "media/040_long/border_0.jpg",
+   "kicker": "1947 · 1965 · 1971 · 1999 · 2025",
+   "lines": [
+    "Enemies for decades…",
+    "…with a secret rulebook?"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "पर क्या आप जानते हैं, कि इतनी दुश्मनी के बावजूद, ये दोनों देश आज भी कुछ नियम चुपचाप निभाते हैं?",
+   "img": "media/040_long/border_1.jpg",
+   "kicker": "INDIA · PAKISTAN",
+   "lines": [
+    "Rules they still follow",
+    "even in the worst years"
+   ]
+  },
+  {
+   "type": "cards_l",
+   "vo": "हर साल पहली जनवरी को, दोनों देश एक-दूसरे को एक गुप्त लिस्ट सौंपते हैं। हर बैलिस्टिक मिसाइल टेस्ट से पहले, एक लिखित सूचना जाती है। और दोनों सेनाओं के बीच, एक सीधी फ़ोन लाइन है।",
+   "img": "media/040_long/border_0.jpg",
+   "kicker": "WHAT THEY STILL DO",
+   "items": [
+    [
+     "1 JAN",
+     "A secret list is handed over"
+    ],
+    [
+     "EVERY MISSILE TEST",
+     "A written notice goes first"
+    ],
+    [
+     "ARMY TO ARMY",
+     "A direct phone line"
+    ]
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "आज की इस वीडियो में, हम ऐसे ही सात समझौतों की पूरी कहानी जानेंगे। और आख़िर में, उस समझौते की बात करेंगे, जिसे भारत ने रोक दिया है।",
+   "img": "media/040_long/border_1.jpg",
+   "kicker": "7 AGREEMENTS · 1 TWIST",
+   "lines": [
+    "The full story",
+    "and the one India paused"
+   ]
+  },
+  {
+   "type": "disclaimer",
+   "vo": "",
+   "min": 7,
+   "lines": [
+    "Educational content only. Politically neutral.",
+    "Facts from official agreement texts, MEA and Pakistan MOFA statements,",
+    "and established media (Dawn, PTI, ThePrint, Business Today).",
+    "Claims by either government are labelled as claims.",
+    "Images: public domain / Creative Commons / GODL-India, credited on screen. Narration: AI voice."
+   ]
+  },
+  {
+   "type": "chapter",
+   "vo": "",
+   "n": 1,
+   "title": "1988 · The Secret List",
+   "img": "media/040_long2/plant_1.jpg",
+   "min": 4
+  },
+  {
+   "type": "image",
+   "vo": "पहला समझौता, इकतीस दिसंबर, उन्नीस सौ अठासी को साइन हुआ था। इसका नाम है, परमाणु ठिकानों पर हमला न करने का समझौता।",
+   "img": "media/040_long2/plant_1.jpg",
+   "kicker": "31 DECEMBER 1988",
+   "lines": [
+    "Agreement on the Prohibition of Attack",
+    "against Nuclear Installations and Facilities"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "ये सत्ताईस जनवरी, उन्नीस सौ इक्यानवे से लागू है। इसके तहत, हर साल पहली जनवरी को, दोनों देश अपने परमाणु ठिकानों की लिस्ट, एक-दूसरे को सौंपते हैं।",
+   "img": "media/040_long2/plant_0.jpg",
+   "kicker": "IN FORCE SINCE 27 JANUARY 1991",
+   "lines": [
+    "Every 1 January:",
+    "both sides exchange lists of nuclear sites"
+   ]
+  },
+  {
+   "type": "stat",
+   "vo": "पहली लिस्ट, पहली जनवरी, उन्नीस सौ बानवे को दी गई थी। और पहली जनवरी, दो हज़ार छब्बीस को, ये लगातार पैंतीसवीं बार हुआ।",
+   "kicker": "1 JANUARY 1992 → 1 JANUARY 2026",
+   "value": 35,
+   "value_label": "35",
+   "label": "CONSECUTIVE EXCHANGES OF THE LIST",
+   "items": [
+    [
+     "1 Jan 1992",
+     "First exchange"
+    ],
+    [
+     "1 Jan 2026",
+     "35th in a row (MEA)"
+    ],
+    [
+     "Lists",
+     "Never made public"
+    ]
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "दिलचस्प बात ये है, कि ये लिस्टें कभी सार्वजनिक नहीं की जातीं। यानी दुनिया को आज तक नहीं पता, कि इनमें कौन-कौन से ठिकाने हैं।",
+   "img": "media/040_long2/fence_0.jpg",
+   "kicker": "CONFIDENTIAL",
+   "lines": [
+    "The lists are never made public"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "और दो हज़ार छब्बीस की ये अदला-बदली, मई दो हज़ार पच्चीस के सैन्य टकराव के बाद, पूरे तनाव के बीच हुई।",
+   "img": "media/040_long2/fence_0.jpg",
+   "kicker": "1 JANUARY 2026",
+   "lines": [
+    "Exchanged even after",
+    "the May 2025 military confrontation"
+   ]
+  },
+  {
+   "type": "chapter",
+   "vo": "",
+   "n": 2,
+   "title": "1991 · One Day, Two Deals",
+   "img": "media/040_long/navy_0.jpg",
+   "min": 4
+  },
+  {
+   "type": "image",
+   "vo": "अगला पड़ाव है, छह अप्रैल, उन्नीस सौ इक्यानवे। इस दिन नई दिल्ली में, एक नहीं, बल्कि दो समझौते साइन हुए।",
+   "img": "media/040_long/jet_1.jpg",
+   "kicker": "6 APRIL 1991 · NEW DELHI",
+   "lines": [
+    "Two agreements",
+    "signed on the same day"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "पहला समझौता, सैन्य अभ्यास की पहले से सूचना देने का है। इसका मक़सद ये था, कि कोई भी देश दूसरे के इरादों को ग़लत न समझे, और अचानक कोई संकट न खड़ा हो।",
+   "img": "media/040_long2/tank_1.jpg",
+   "kicker": "AGREEMENT 1 · MILITARY EXERCISES",
+   "lines": [
+    "Advance notice of exercises",
+    "so no side misreads the other"
+   ]
+  },
+  {
+   "type": "stat",
+   "vo": "इसके तहत, कोर या उससे बड़े स्तर के अभ्यास की सूचना तीस दिन पहले, और डिवीज़न स्तर व नौसेना के अभ्यास की सूचना पंद्रह दिन पहले देनी होती है।",
+   "kicker": "ADVANCE NOTICE",
+   "value": 30,
+   "value_label": "30 DAYS",
+   "label": "NOTICE FOR CORPS-LEVEL EXERCISES AND ABOVE",
+   "items": [
+    [
+     "30 days",
+     "Corps level and above"
+    ],
+    [
+     "15 days",
+     "Division level"
+    ],
+    [
+     "15 days",
+     "Naval exercises"
+    ]
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "इसी समझौते के आर्टिकल दस में लिखा है, कि अंतरराष्ट्रीय समुद्र में, दोनों देशों के युद्धपोत, एक-दूसरे से कम से कम तीन नॉटिकल मील, यानी करीब पाँच दशमलव छह किलोमीटर दूर रहेंगे।",
+   "img": "media/040_long/navy_0.jpg",
+   "kicker": "ARTICLE 10 · AT SEA",
+   "lines": [
+    "Warships keep at least",
+    "3 nautical miles (~5.6 km) apart"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "और ये नियम, अभी सितंबर दो हज़ार छब्बीस में फिर ख़बरों में आया। अरब सागर में, भारत और पाकिस्तान के नौसेना के जहाज़ आपस में टकरा गए।",
+   "img": "media/040_long/navy_1.jpg",
+   "kicker": "15 SEPTEMBER 2026 · ARABIAN SEA",
+   "lines": [
+    "Indian and Pakistani naval vessels",
+    "collided (MEA)"
+   ]
+  },
+  {
+   "type": "cards_l",
+   "vo": "भारत के विदेश मंत्रालय ने, पाकिस्तानी जहाज़ के रवैये को अस्वीकार्य और ग़ैर-पेशेवर बताया, और कहा कि ये आर्टिकल दस का सीधा उल्लंघन है। वहीं पाकिस्तान ने, उसी समझौते का हवाला देकर, भारत के जहाज़ पर आरोप लगाया।",
+   "img": "media/040_long/navy_1.jpg",
+   "kicker": "BOTH SIDES CITED THE SAME 1991 AGREEMENT",
+   "items": [
+    [
+     "INDIA (MEA)",
+     "'Unacceptable and unprofessional', a violation of Article 10"
+    ],
+    [
+     "PAKISTAN",
+     "Accused the Indian ship, citing the same agreement"
+    ]
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "दूसरा समझौता आसमान के लिए है। लड़ाकू विमान, बमवर्षक, जासूसी विमान और हथियारबंद हेलीकॉप्टर, एक-दूसरे के एयरस्पेस से दस किलोमीटर के अंदर नहीं उड़ सकते।",
+   "img": "media/040_long/jet_0.jpg",
+   "kicker": "AGREEMENT 2 · AIRSPACE",
+   "lines": [
+    "Combat aircraft stay",
+    "10 km away from the other's airspace"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "सीमा के पास वाले कुछ एयरबेस के लिए, जैसे जम्मू, पठानकोट, अमृतसर और सूरतगढ़, ये दूरी पाँच किलोमीटर रखी गई है।",
+   "img": "media/040_long/jet_1.jpg",
+   "kicker": "EXCEPTION",
+   "lines": [
+    "5 km for border air bases:",
+    "Jammu, Pathankot, Amritsar, Suratgarh"
+   ]
+  },
+  {
+   "type": "chapter",
+   "vo": "",
+   "n": 3,
+   "title": "2005 · Tell Before You Test",
+   "img": "media/040_long/missile_0.jpg",
+   "min": 4
+  },
+  {
+   "type": "image",
+   "vo": "तीसरा समझौता, तीन अक्टूबर, दो हज़ार पाँच का है, और ये सबसे हैरान करने वाला है।",
+   "img": "media/040_long/missile_0.jpg",
+   "kicker": "3 OCTOBER 2005",
+   "lines": [
+    "Pre-Notification of Flight Testing",
+    "of Ballistic Missiles"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "भारत या पाकिस्तान, जब भी ज़मीन या समुद्र से छोड़ी जाने वाली, सतह से सतह पर मार करने वाली बैलिस्टिक मिसाइल का टेस्ट करते हैं, तो दूसरे देश को कम से कम तीन दिन पहले बताते हैं।",
+   "img": "media/040_long/missile_1.jpg",
+   "kicker": "AT LEAST 3 DAYS BEFORE",
+   "lines": [
+    "Every surface-to-surface",
+    "ballistic missile test is notified"
+   ]
+  },
+  {
+   "type": "stat",
+   "vo": "ये सूचना गुप्त रखी जाती है। और टेस्ट की जगह सीमा या एलओसी से चालीस किलोमीटर के अंदर नहीं हो सकती, जबकि मिसाइल गिरने की जगह पचहत्तर किलोमीटर के अंदर नहीं हो सकती।",
+   "kicker": "ARTICLES 5 & 7",
+   "value": 40,
+   "value_label": "40 KM",
+   "label": "NO LAUNCH SITE THIS CLOSE TO THE BORDER OR LOC",
+   "items": [
+    [
+     "40 km",
+     "No launch site"
+    ],
+    [
+     "75 km",
+     "No impact area"
+    ],
+    [
+     "Secret",
+     "Notices kept confidential"
+    ]
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "पर ध्यान दीजिए, ये नियम क्रूज़ मिसाइल, और ज़मीन से हवा में मार करने वाली मिसाइलों पर लागू नहीं होता।",
+   "img": "media/040_long/missile_2.jpg",
+   "kicker": "NOT COVERED",
+   "lines": [
+    "Cruise missiles: not covered",
+    "Surface-to-air missiles: not covered"
+   ]
+  },
+  {
+   "type": "cards_l",
+   "vo": "मार्च दो हज़ार चौबीस में, अग्नि-पाँच के टेस्ट के बाद, पाकिस्तान के विदेश मंत्रालय ने दावा किया, कि भारत ने सूचना तो दी, पर तीन दिन की समय-सीमा नहीं मानी। फिर भी, अप्रैल दो हज़ार पच्चीस में डॉन अख़बार ने लिखा, कि ये समझौता चालू है।",
+   "img": "media/040_long/missile_1.jpg",
+   "kicker": "CLAIM AND STATUS",
+   "items": [
+    [
+     "MARCH 2024 · PAKISTAN'S CLAIM",
+     "Notice given, but not 3 days ahead (PTI)"
+    ],
+    [
+     "APRIL 2025 · DAWN",
+     "'The agreement remains operational'"
+    ]
+   ]
+  },
+  {
+   "type": "chapter",
+   "vo": "",
+   "n": 4,
+   "title": "2007 · If There Is an Accident",
+   "img": "media/040_long/missile_2.jpg",
+   "min": 4
+  },
+  {
+   "type": "image",
+   "vo": "चौथा समझौता, परमाणु हादसों के बारे में है, और ये इक्कीस फ़रवरी, दो हज़ार सात से लागू है।",
+   "img": "media/040_long/missile_0.jpg",
+   "kicker": "IN FORCE SINCE 21 FEBRUARY 2007",
+   "lines": [
+    "Reducing the Risk from Accidents",
+    "Relating to Nuclear Weapons"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "इसके तहत, अगर किसी देश में परमाणु हथियार से जुड़ा ऐसा कोई हादसा हो, जिससे रेडियोधर्मी असर सीमा पार जा सकता हो, तो उसे तुरंत दूसरे देश को बताना होता है।",
+   "img": "media/040_long/missile_1.jpg",
+   "kicker": "THE RULE",
+   "lines": [
+    "A nuclear-weapon accident with",
+    "cross-border risk must be reported at once"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "ये समझौता हर पाँच साल के लिए बढ़ाया जाता है, और दो हज़ार बारह और दो हज़ार सत्रह में, दोनों देशों ने इसे आगे बढ़ाया।",
+   "img": "media/040_long2/fence_0.jpg",
+   "kicker": "RENEWED EVERY 5 YEARS",
+   "lines": [
+    "Extended in 2012 and 2017"
+   ]
+  },
+  {
+   "type": "chapter",
+   "vo": "",
+   "n": 5,
+   "title": "2008 · The People Behind Bars",
+   "img": "media/040_long2/fence_1.jpg",
+   "min": 4
+  },
+  {
+   "type": "image",
+   "vo": "पाँचवाँ समझौता, इक्कीस मई, दो हज़ार आठ का है, और ये सीधे इंसानों से जुड़ा है।",
+   "img": "media/040_long2/fence_1.jpg",
+   "kicker": "21 MAY 2008",
+   "lines": [
+    "Agreement on Consular Access"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "इसके तहत, हर साल पहली जनवरी और पहली जुलाई को, दोनों देश एक-दूसरे की जेलों में बंद नागरिकों और मछुआरों की लिस्ट देते हैं।",
+   "img": "media/040_long/navy_1.jpg",
+   "kicker": "EVERY 1 JANUARY AND 1 JULY",
+   "lines": [
+    "Lists of each other's",
+    "civil prisoners and fishermen"
+   ]
+  },
+  {
+   "type": "cards_l",
+   "vo": "पहली जुलाई, दो हज़ार छब्बीस को, भारत ने अपनी हिरासत में तीन सौ छियासी नागरिक क़ैदियों और तिरपन मछुआरों की लिस्ट दी। और पाकिस्तान ने, बावन नागरिक क़ैदियों और एक सौ अट्ठानवे मछुआरों की।",
+   "img": "media/040_long2/fence_1.jpg",
+   "kicker": "1 JULY 2026 · LISTS EXCHANGED",
+   "items": [
+    [
+     "INDIA SHARED",
+     "386 civil prisoners + 53 fishermen in its custody"
+    ],
+    [
+     "PAKISTAN SHARED",
+     "52 civil prisoners + 198 fishermen in its custody"
+    ]
+   ]
+  },
+  {
+   "type": "stat",
+   "vo": "भारत सरकार के मुताबिक़, दो हज़ार चौदह से अब तक, दो हज़ार छह सौ इकसठ भारतीय मछुआरे पाकिस्तान से वापस लाए जा चुके हैं।",
+   "kicker": "GOVERNMENT OF INDIA",
+   "value": 2661,
+   "value_label": "2,661",
+   "label": "INDIAN FISHERMEN BROUGHT BACK FROM PAKISTAN SINCE 2014",
+   "items": []
+  },
+  {
+   "type": "chapter",
+   "vo": "",
+   "n": 6,
+   "title": "The Hotline That Kept Ringing",
+   "img": "media/040_long/phone_0.jpg",
+   "min": 4
+  },
+  {
+   "type": "image",
+   "vo": "छठा कोई काग़ज़ नहीं, बल्कि एक फ़ोन लाइन है। उन्नीस सौ इकहत्तर की जंग के बाद, दोनों सेनाओं के डीजीएमओ के बीच, एक सीधी हॉटलाइन बनाई गई।",
+   "img": "media/040_long/phone_0.jpg",
+   "kicker": "AFTER 1971",
+   "lines": [
+    "A direct hotline between",
+    "the two armies' DGMOs"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "ये लाइन दिल्ली के सेना मुख्यालय को, रावलपिंडी के जनरल हेडक्वार्टर से जोड़ती है।",
+   "img": "media/040_long/phone_1.jpg",
+   "kicker": "NEW DELHI ↔ RAWALPINDI",
+   "lines": [
+    "Army HQ New Delhi",
+    "to GHQ Rawalpindi"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "रिपोर्ट्स के मुताबिक़, इस पर हर हफ़्ते मंगलवार को बात होती रही है, और पूर्व सेना प्रमुख जनरल वी पी मलिक जी की किताब के मुताबिक़, ये सिलसिला कारगिल की लड़ाई के दौरान भी नहीं टूटा।",
+   "img": "media/040_long2/fence_0.jpg",
+   "kicker": "REPORTED · EVERY TUESDAY",
+   "lines": [
+    "Weekly calls reported",
+    "continued even during Kargil (Gen V P Malik's book)"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "और दस मई, दो हज़ार पच्चीस को, इसी हॉटलाइन पर दोनों डीजीएमओ की बातचीत के बाद, शाम पाँच बजे से गोलीबारी रोकने पर सहमति बनी थी।",
+   "img": "media/040_long/phone_1.jpg",
+   "kicker": "10 MAY 2025",
+   "lines": [
+    "DGMOs spoke on the hotline",
+    "firing stopped from 5 PM"
+   ]
+  },
+  {
+   "type": "chapter",
+   "vo": "",
+   "n": 7,
+   "title": "The Twist: The Treaty India Paused",
+   "img": "media/040_long/indus_0.jpg",
+   "min": 4
+  },
+  {
+   "type": "image",
+   "vo": "अब आख़िरी, और सबसे बड़ा समझौता। उन्नीस सौ साठ की सिंधु जल संधि, जो छह दशकों से भी ज़्यादा समय तक चलती रही।",
+   "img": "media/040_long/indus_0.jpg",
+   "kicker": "1960 · INDUS WATERS TREATY",
+   "lines": [
+    "In force for",
+    "more than six decades"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "पर तेईस अप्रैल, दो हज़ार पच्चीस को, पहलगाम आतंकी हमले के अगले दिन, भारत ने फ़ैसला किया, कि ये संधि तुरंत प्रभाव से स्थगित रहेगी।",
+   "img": "media/040_long/indus_1.jpg",
+   "kicker": "23 APRIL 2025",
+   "lines": [
+    "India: the treaty is held in abeyance",
+    "with immediate effect (MEA)"
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "विदेश सचिव श्री विक्रम मिस्री जी ने कहा, कि ये तब तक स्थगित रहेगी, जब तक पाकिस्तान, सीमा पार आतंकवाद को समर्थन देना, विश्वसनीय और स्थायी रूप से बंद नहीं करता।",
+   "img": "media/040_long/indus_2.jpg",
+   "kicker": "FOREIGN SECRETARY · MEA BRIEFING",
+   "lines": [
+    "'Until Pakistan credibly and irrevocably",
+    "abjures its support for cross-border terrorism'"
+   ]
+  },
+  {
+   "type": "cards_l",
+   "vo": "पाकिस्तान के विदेश मंत्रालय का कहना है, कि इस संधि में एकतरफ़ा कार्रवाई का कोई प्रावधान नहीं है। और भारत के विदेश मंत्रालय ने, जुलाई दो हज़ार छब्बीस में फिर दोहराया, कि भारत का रुख़ वही है।",
+   "img": "media/040_long/indus_1.jpg",
+   "kicker": "BOTH POSITIONS",
+   "items": [
+    [
+     "PAKISTAN (MOFA)",
+     "No provision for unilateral suspension"
+    ],
+    [
+     "INDIA (MEA, JULY 2026)",
+     "Position unchanged"
+    ]
+   ]
+  },
+  {
+   "type": "image",
+   "vo": "तो एक तरफ़ दुश्मनी, और दूसरी तरफ़ ये नियम, जिनमें से ज़्यादातर आज भी चल रहे हैं।",
+   "img": "media/040_long/border_0.jpg",
+   "kicker": "7 AGREEMENTS",
+   "lines": [
+    "Enemies, with a rulebook"
+   ]
+  },
+  {
+   "type": "outro",
+   "vo": "तो सच बताइए, इनमें से कौन सी बात आपको पहले से पता थी? कमेंट में उसका नंबर लिखिए। और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।",
+   "lines": [
+    "WHICH ONE DID YOU KNOW?",
+    "COMMENT THE NUMBER 1–7"
+   ]
+  }
+ ]
+}
