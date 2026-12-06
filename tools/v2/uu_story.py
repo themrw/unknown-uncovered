@@ -4280,5 +4280,165 @@ def sc_mn_outro(img, sc, t, D, tg, k):
 
 R.SCENE_FN.update({"mn_hook": sc_mn_hook, "mn_rules": sc_mn_rules, "mn_zones": sc_mn_zones, "mn_air": sc_mn_air, "mn_twist": sc_mn_twist, "mn_outro": sc_mn_outro})
 
+# ---------------------------------------------------------------- reel 041b: India-China, first shots in 45 years (7 Sep 2020)
+def _lf_flash(img, t, at, dur=0.35):
+    if at is None or not (at <= t < at + dur): return
+    f = 1 - (t - at) / dur
+    img.alpha_composite(Image.new("RGBA", (W, H), (255, 236, 200, int(200 * f ** 2))))
+
+def _lf_crack(img, cx, cy, a, seed=7):
+    if a <= 0: return
+    rng = np.random.default_rng(seed); d = ImageDraw.Draw(img)
+    for j in range(9):
+        ang = j * 2 * math.pi / 9 + rng.uniform(-0.25, 0.25); x, y = cx, cy; L = 0
+        pts = [(x, y)]
+        while L < 520 * a:
+            st = rng.uniform(30, 70); ang += rng.uniform(-0.35, 0.35)
+            x += math.cos(ang) * st; y += math.sin(ang) * st; L += st; pts.append((x, y))
+        d.line(pts, fill=(255, 255, 255, int(150 * a)), width=3)
+
+def sc_lf_hook(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.55); A = T["accent"]; R_ = T["alert"]
+    ca = sc.get("crack_at", 4.0); qa = sc.get("q_at", 7.0)
+    shake = (8 * math.sin(t * 90) * max(0, 1 - (t - ca) / 0.5)) if ca <= t < ca + 0.5 else 0
+    text_a(img, (W / 2 + shake, 330), sc.get("top", "45 YEARS"), F("anton", 210), A, 1.0, "mm", shadow=16)
+    text_a(img, (W / 2, 490), sc.get("top2", ""), fit_font("anton", 70, sc.get("top2", ""), W - 120), WHITE, 1.0, "mm", shadow=10)
+    # year counter 1975 -> 2020 (never starts at 0)
+    g = ease_io(clamp(t / max(ca - 0.4, 0.5))); yr = int(round(1975 + 45 * g))
+    rect_a(img, (150, 610, W - 150, 900), (6, 8, 12), 0.62, 22)
+    text_a(img, (W / 2, 720), str(yr), F("anton", 190), WHITE if t < ca else R_, 1.0, "mm", shadow=12)
+    lbl = sc.get("silent", "SHOTS REPORTED: 0") if t < ca else sc.get("loud", "SHOTS FIRED")
+    text_a(img, (W / 2, 850), lbl, F("mono", 36), (200, 200, 195) if t < ca else R_, 1.0, "mm")
+    # silence bar
+    rect_a(img, (150, 930, W - 150, 946), (255, 255, 255), 0.18, 8)
+    rect_a(img, (150, 930, 150 + (W - 300) * g, 946), A if t < ca else R_, 0.95, 8)
+    if t >= ca:
+        b = ease(clamp((t - ca) / 0.3))
+        _lf_crack(img, W / 2, 1110, b)
+        text_a(img, (W / 2 + shake, 1110), sc.get("date", "7 SEP 2020"), F("anton", int(150 * (1.3 - 0.3 * b))), R_, b, "mm", shadow=14)
+    if t >= qa:
+        c = ease(clamp((t - qa) / 0.4)); s_ = 1.0 + 0.035 * math.sin(t * 5)
+        rect_a(img, (170, 1250, W - 170, 1390), (40, 8, 6), 0.85 * c, 22, R_, 4)
+        text_a(img, (W / 2, 1320), sc.get("q", "WHO FIRED?"), F("anton", int(92 * s_)), WHITE, c, "mm")
+    _lf_flash(img, t, ca)
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def sc_lf_map(img, sc, t, D, tg, k):
+    V = mn_view(sc.get("clon", 83.0), sc.get("clat", 25.5), sc.get("span", 33.0)); P, kk = V
+    mn_map(img, V, "lf_india")
+    d = ImageDraw.Draw(img); A = T["accent"]; R_ = T["alert"]
+    _mn_label(img, P(78.8, 21.5), "INDIA", (130, 230, 170), 0.85, 64)
+    rect_a(img, (60, 210, W - 60, 420), (5, 8, 10), 0.78, 22)
+    text_a(img, (W / 2, 262), typed(sc.get("kicker", ""), prog(t, 0.1, 0.7)), fit_font("mono", 30, sc.get("kicker", ""), W - 160), A, 0.95, "mm")
+    ra = sc.get("rule_at", 1.0); b = ease(clamp((t - ra) / 0.5))
+    text_a(img, (W / 2, 350), sc.get("rule", ""), fit_font("anton", 70, sc.get("rule", ""), W - 160), WHITE, b, "mm", shadow=6)
+    pts = sc.get("points", [])
+    ats = sc.get("p_at", [3.0, 6.0])
+    for i, (lon, lat, big, lbl, side) in enumerate(pts):
+        if t < ats[i]: continue
+        c = ease(clamp((t - ats[i]) / 0.5)); x, y = P(lon, lat); col = R_ if i == 0 else A
+        rr = 10 + 26 * (1 - c) + 6 * math.sin(t * 6) ** 2
+        d.ellipse([x - rr * 2, y - rr * 2, x + rr * 2, y + rr * 2], outline=col + (int(200 * c),), width=4)
+        glow_dot(img, x, y, 11, col, c)
+        dx = 40 if side > 0 else -40; anc = "lm" if side > 0 else "rm"
+        text_a(img, (x + dx, y - 34), big, F("anton", 62), col, c, anc, shadow=8)
+        text_a(img, (x + dx, y + 26), lbl, F("anton", 34), WHITE, c, anc, shadow=6)
+    if len(pts) > 1 and t > ats[1]:
+        c = clamp((t - ats[1]) / 1.0); x0, y0 = P(pts[0][0], pts[0][1]); x1, y1 = P(pts[1][0], pts[1][1])
+        mx, my = (x0 + x1) / 2, min(y0, y1) - 220
+        arc = [((1 - f) ** 2 * x0 + 2 * (1 - f) * f * mx + f * f * x1, (1 - f) ** 2 * y0 + 2 * (1 - f) * f * my + f * f * y1) for f in np.linspace(0, ease(c), 50)]
+        for j in range(0, len(arc) - 1, 2): d.line([arc[j], arc[j + 1]], fill=(255, 255, 255, 220), width=4)
+        if c >= 1:
+            text_a(img, (mx, my + 60), sc.get("gap", "45 YEARS"), F("anton", 70), WHITE, ease(clamp((t - ats[1] - 1.0) / 0.4)), "mm", shadow=10)
+    cards = sc.get("cards", [])
+    if cards: _mn_cards(img, t, cards, sc.get("c_at", [99] * len(cards)), y0=sc.get("cards_y", 1120), step=150)
+    text_a(img, (W / 2, 1420), "Map: India's official boundary (Survey of India view)", F("mono", 20), (170, 180, 175), 0.8, "mm")
+    chrome(img, tg)
+
+def sc_lf_versus(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.66); A = T["accent"]; R_ = T["alert"]
+    text_a(img, (W / 2, 260), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 30, sc.get("kicker", ""), W - 120), A, 0.95, "mm", shadow=4)
+    ats = sc.get("s_at", [1.0, 6.0])
+    for i, (cc, who, claim, col) in enumerate(sc.get("sides", [])):
+        if t < ats[i]: continue
+        b = ease(clamp((t - ats[i]) / 0.5)); y0 = 360 + i * 470; dx = (-1 if i == 0 else 1) * 140 * (1 - b)
+        cl = (255, 160, 60) if col == "saffron" else R_
+        rect_a(img, (80 + dx, y0, W - 80 + dx, y0 + 380), (6, 8, 12), 0.74 * b, 22)
+        rect_a(img, (80 + dx, y0, W - 80 + dx, y0 + 10), cl, b, 6)
+        fl = R.flag(cc, 70); paste_a(img, fl, (120 + dx, y0 + 50), b)
+        text_a(img, (240 + dx, y0 + 85), who, fit_font("mono", 30, who, W - 360), cl, b, "lm")
+        text_a(img, (120 + dx, y0 + 170), "CLAIM:", F("mono", 26), (200, 200, 195), b, "lm")
+        lines = claim.split("|")
+        for j, ln in enumerate(lines):
+            text_a(img, (120 + dx, y0 + 235 + j * 72), ln, fit_font("anton", 62, ln, W - 260), WHITE, b, "lm", shadow=4)
+    if len(sc.get("sides", [])) > 1 and t > ats[1]:
+        c = ease(clamp((t - ats[1] - 0.3) / 0.4))
+        glow_dot(img, W / 2, 790, 30, R_, c); text_a(img, (W / 2, 790), "VS", F("anton", 60), WHITE, c, "mm", shadow=6)
+    na = sc.get("note_at")
+    if na is not None and t > na:
+        c = ease(clamp((t - na) / 0.4))
+        text_a(img, (W / 2, 1300), sc.get("note", ""), fit_font("disp", 44, sc.get("note", ""), W - 140, "Bold"), GOOD, c, "mm", shadow=8)
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def _lf_bullet(sz, col, a):
+    im = Image.new("RGBA", (sz, sz * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(im); w = sz * 0.5; x0 = (sz - w) / 2
+    d.rectangle([x0, sz * 0.75, x0 + w, sz * 1.9], fill=(200, 150, 60, int(255 * a)))
+    d.pieslice([x0, sz * 0.15, x0 + w, sz * 1.35], 180, 360, fill=col + (int(255 * a),))
+    d.rectangle([x0, sz * 0.74, x0 + w, sz * 0.9], fill=col + (int(255 * a),))
+    return im
+
+def sc_lf_rounds(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.7); A = T["accent"]; R_ = T["alert"]
+    text_a(img, (W / 2, 260), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 30, sc.get("kicker", ""), W - 120), A, 0.95, "mm", shadow=4)
+    fa = sc.get("fill_at", 1.5); fd = sc.get("fill_dur", 3.5)
+    n = int(200 * ease(clamp((t - fa) / fd)))
+    cols, sz = 20, 34; x0 = (W - cols * 44) / 2 + 5; y0 = 340
+    for j in range(200):
+        x = x0 + (j % cols) * 44; y = y0 + (j // cols) * 56
+        if j < n:
+            col = (240, 200, 90) if j < 100 else (255, 140, 60)
+            a = 1.0 if j < 100 else 0.55 + 0.45 * abs(math.sin(t * 3 + j))
+        else: col, a = (90, 90, 90), 0.25
+        img.alpha_composite(_lf_bullet(sz, col, a), (int(x), int(y)))
+    if t > fa:
+        b = ease(clamp((t - fa) / 0.5))
+        rect_a(img, (150, 940, W - 150, 1130), (6, 8, 12), 0.8 * b, 22)
+        text_a(img, (W / 2, 1010), sc.get("big", "100–200"), F("anton", 120), WHITE, b, "mm", shadow=10)
+        text_a(img, (W / 2, 1092), sc.get("lbl", "ROUNDS"), fit_font("anton", 44, sc.get("lbl", ""), W - 360), A, b, "mm")
+    sa = sc.get("stamp_at", 6.0)
+    if t > sa:
+        c = ease(clamp((t - sa) / 0.3)); st = Image.new("RGBA", (760, 170), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+        sd.rounded_rectangle([5, 5, 755, 165], 16, outline=R_ + (255,), width=8, fill=(30, 6, 6, 200))
+        sd.text((380, 60), sc.get("stamp", "REPORTED"), font=F("anton", 64), fill=R_ + (255,), anchor="mm")
+        sd.text((380, 125), sc.get("stamp2", "NOT OFFICIALLY CONFIRMED"), font=F("anton", 40), fill=(255, 255, 255, 255), anchor="mm")
+        st = st.rotate(-8, expand=True, resample=Image.BICUBIC); s_ = 1.25 - 0.25 * c
+        st = st.resize((int(st.width * s_), int(st.height * s_)), Image.LANCZOS)
+        paste_a(img, st, (W / 2 - st.width / 2, 1250 - st.height / 2), c)
+    text_a(img, (W / 2, 1425), sc.get("src", ""), F("mono", 22), (200, 200, 200), 0.85, "mm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def sc_lf_timeline(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.68); A = T["accent"]; R_ = T["alert"]
+    text_a(img, (W / 2, 260), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 30, sc.get("kicker", ""), W - 120), A, 0.95, "mm", shadow=4)
+    ev = sc.get("events", []); ats = sc.get("e_at", [0.5 + 3 * i for i in range(len(ev))])
+    x = 190; ytop, step = 400, 250
+    last = max([i for i in range(len(ev)) if t >= ats[i]] + [-1])
+    if last >= 0:
+        yl = ytop + step * last * 1.0 + step * 0 
+        g = ease(clamp((t - ats[last]) / 0.6)); yend = ytop + step * (last - 1 + g) if last > 0 else ytop
+        rect_a(img, (x - 4, ytop, x + 4, yend), A, 0.9, 4)
+    for i, (date, what, sub, kind) in enumerate(ev):
+        if t < ats[i]: continue
+        b = ease(clamp((t - ats[i]) / 0.5)); y = ytop + step * i
+        col = R_ if kind == "bad" else (GOOD if kind == "good" else A)
+        glow_dot(img, x, y, 13, col, b)
+        text_a(img, (x + 60 + 40 * (1 - b), y - 50), date, F("mono", 32), col, b, "lm")
+        text_a(img, (x + 60 + 40 * (1 - b), y + 10), what, fit_font("anton", 66, what, W - x - 120), WHITE, b, "lm", shadow=6)
+        text_a(img, (x + 60 + 40 * (1 - b), y + 70), sub, fit_font("disp", 34, sub, W - x - 120, "Bold"), (210, 210, 205), b, "lm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+R.SCENE_FN.update({"lf_hook": sc_lf_hook, "lf_map": sc_lf_map, "lf_versus": sc_lf_versus, "lf_rounds": sc_lf_rounds, "lf_timeline": sc_lf_timeline})
+
+
 if __name__ == "__main__":
     R.main()

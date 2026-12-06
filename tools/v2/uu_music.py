@@ -320,6 +320,20 @@ if theme in ("orbit", "ocean", "forensic", "gold"):   # cinematic space thriller
             if sc.get("i_at"): hit(sc["i_at"][-1] + 0.8, 0.8)
         if ty == "mdp_why": hit(sc.get("q_at", 6) + 0.1, 0.6)
         if ty == "sj_hook": hit(sc.get("q_at", 6), 0.7)
+        if ty == "lf_hook":
+            add(music, boom(0.8, 50, 3, 2.5), ST[i] + 0.05, 0.7); hit(sc.get("crack_at", 4), 1.0)
+            for j_ in range(3): add(music, boom(0.25, 140, 12, 1.5), ST[i] + sc.get("crack_at", 4) + 0.25 + j_ * 0.22, 0.35)
+            hit(sc.get("q_at", 7), 0.6)
+        if ty == "lf_map":
+            for a_ in sc.get("p_at", []): add(music, boom(0.5, 60, 5, 2), ST[i] + a_, 0.5)
+        if ty == "lf_versus":
+            for a_ in sc.get("s_at", []): add(music, boom(0.6, 60, 4, 2), ST[i] + a_, 0.5)
+        if ty == "lf_rounds":
+            fa_, fd_ = sc.get("fill_at", 1.5), sc.get("fill_dur", 3.5)
+            for j_ in range(14): add(music, boom(0.18, 160, 14, 1.5), ST[i] + fa_ + j_ * fd_ / 14, 0.18)
+            hit(sc.get("stamp_at", 6), 0.85)
+        if ty == "lf_timeline":
+            for a_ in sc.get("e_at", []): add(music, boom(0.5, 60, 5, 2), ST[i] + a_ + 0.1, 0.45)
         if ty == "mn_hook": hit(0.2, 0.6)
         if ty == "mn_rules":
             for a_ in sc.get("c_at", []): add(music, boom(0.5, 70, 5, 2), ST[i] + a_, 0.4)
