@@ -4292,7 +4292,7 @@ def _lf_crack(img, cx, cy, a, seed=7):
     for j in range(9):
         ang = j * 2 * math.pi / 9 + rng.uniform(-0.25, 0.25); x, y = cx, cy; L = 0
         pts = [(x, y)]
-        while L < 520 * a:
+        while L < 300 * a:
             st = rng.uniform(30, 70); ang += rng.uniform(-0.35, 0.35)
             x += math.cos(ang) * st; y += math.sin(ang) * st; L += st; pts.append((x, y))
         d.line(pts, fill=(255, 255, 255, int(150 * a)), width=3)
@@ -4327,7 +4327,7 @@ def sc_lf_map(img, sc, t, D, tg, k):
     V = mn_view(sc.get("clon", 83.0), sc.get("clat", 25.5), sc.get("span", 33.0)); P, kk = V
     mn_map(img, V, "lf_india")
     d = ImageDraw.Draw(img); A = T["accent"]; R_ = T["alert"]
-    _mn_label(img, P(78.8, 21.5), "INDIA", (130, 230, 170), 0.85, 64)
+    _mn_label(img, P(78.5, 24.0), "INDIA", (130, 230, 170), 0.85, 64)
     rect_a(img, (60, 210, W - 60, 420), (5, 8, 10), 0.78, 22)
     text_a(img, (W / 2, 262), typed(sc.get("kicker", ""), prog(t, 0.1, 0.7)), fit_font("mono", 30, sc.get("kicker", ""), W - 160), A, 0.95, "mm")
     ra = sc.get("rule_at", 1.0); b = ease(clamp((t - ra) / 0.5))

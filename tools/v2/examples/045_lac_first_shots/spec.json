@@ -1,0 +1,218 @@
+{
+ "format": "story",
+ "theme": "war",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: Indian Army / MoD statement 8 Sep 2020 · China MFA 8 Sep 2020 · PIB · MEA · Indian Express · Hindustan Times",
+ "ticker": "INDIA · CHINA · 45 YEARS OF SILENCE",
+ "credits_from": [
+  "media/044_lac/credits.json"
+ ],
+ "scenes": [
+  {
+   "type": "lf_hook",
+   "bg": "media/044_lac/pangong_2.jpg",
+   "top": "45 YEARS",
+   "top2": "INDIA-CHINA BORDER · NO GUNFIRE",
+   "silent": "SHOTS REPORTED: NONE",
+   "loud": "SHOTS FIRED",
+   "date": "7 SEP 2020",
+   "q": "WHO FIRED?",
+   "crack_at": 4.36,
+   "q_at": 9.39,
+   "vo": "पैंतालीस साल तक, भारत-चीन सीमा पर गोली चलने की कोई ख़बर नहीं आई। फिर सात सितंबर दो हज़ार बीस की शाम, लद्दाख की पहाड़ियों में अचानक गोलियाँ गूँजीं। पर सवाल ये है, कि गोली चलाई किसने?"
+  },
+  {
+   "type": "lf_map",
+   "kicker": "INDIA-CHINA AGREEMENT · 29 NOV 1996 · ARTICLE VI",
+   "rule": "NO FIRING WITHIN 2 KM OF THE LAC",
+   "rule_at": 1.95,
+   "points": [
+    [
+     78.7,
+     33.55,
+     "2020",
+     "PANGONG TSO, LADAKH",
+     1
+    ],
+    [
+     91.87,
+     27.92,
+     "1975",
+     "TULUNG LA, ARUNACHAL",
+     -1
+    ]
+   ],
+   "p_at": [
+    3.15,
+    8.93
+   ],
+   "gap": "45 YEARS",
+   "cards": [
+    [
+     "20 OCT 1975",
+     "4 ASSAM RIFLES JAWANS KILLED",
+     "alert"
+    ]
+   ],
+   "c_at": [
+    13.15
+   ],
+   "cards_y": 1300,
+   "vo": "ये ख़ामोशी इत्तेफ़ाक़ नहीं थी। उन्नीस सौ छियानवे के समझौते के तहत, एलएसी के दो किलोमीटर के अंदर गोली चलाना मना है। इससे पहले आख़िरी बार गोली, बीस अक्टूबर उन्नीस सौ पचहत्तर को, अरुणाचल के तुलुंग ला में चली थी, जहाँ असम राइफ़ल्स के चार जवान शहीद हुए।",
+   "clat": 30.5,
+   "span": 30.0
+  },
+  {
+   "type": "bm_report",
+   "flag": null,
+   "bg": "media/044_lac/pangong_0.jpg",
+   "kicker": "15 JUNE 2020 · GALWAN VALLEY",
+   "cards": [
+    [
+     "GALWAN",
+     "20 INDIAN SOLDIERS KILLED",
+     "bad"
+    ],
+    [
+     "SOLDIERS",
+     "CARRIED ARMS",
+     "accent"
+    ],
+    [
+     "SHOTS FIRED",
+     "NONE",
+     "good"
+    ]
+   ],
+   "why": "EAM S. Jaishankar, 18 Jun 2020: no firearms in face-offs (1996 & 2005 pacts)",
+   "c_at": [
+    2.08,
+    5.56,
+    6.67
+   ],
+   "why_at": 7.57,
+   "vo": "यहाँ तक कि जून दो हज़ार बीस में गलवान में, बीस भारतीय जवान शहीद हुए, और सैनिकों के पास हथियार भी थे, फिर भी गोली नहीं चली।"
+  },
+  {
+   "type": "lf_versus",
+   "bg": "media/044_lac/pangong_1.jpg",
+   "kicker": "7 SEP 2020 · SOUTH BANK OF PANGONG TSO",
+   "sides": [
+    [
+     "IN",
+     "INDIAN ARMY · 8 SEP 2020",
+     "PLA TROOPS CLOSED IN|AND FIRED IN THE AIR",
+     "saffron"
+    ],
+    [
+     "CN",
+     "PLA WESTERN THEATER · 8 SEP 2020",
+     "INDIAN TROOPS FIRED|WARNING SHOTS",
+     "red"
+    ]
+   ],
+   "s_at": [
+    3.37,
+    10.55
+   ],
+   "note_at": null,
+   "vo": "सात सितंबर की शाम, पैंगोंग झील के दक्षिणी किनारे पर, भारतीय सेना के मुताबिक़, चीनी सैनिक एक भारतीय चौकी की तरफ़ बढ़े, और रोके जाने पर उन्होंने हवा में गोलियाँ चलाईं। पर चीन की सेना ने उलटा आरोप लगाया, कि गोली भारतीय सैनिकों ने चलाई।"
+  },
+  {
+   "type": "bm_twist",
+   "bg": "media/044_lac/tawang_2.jpg",
+   "kicker": "CHINA'S FOREIGN MINISTRY · 8 SEP 2020",
+   "l1": [
+    "ON RECORD",
+    "FIRST GUNFIRE SINCE 1975"
+   ],
+   "l2": [
+    "WHO FIRED FIRST?",
+    "DISPUTED"
+   ],
+   "l3": [
+    "THE 45-YEAR RECORD",
+    "BROKEN"
+   ],
+   "l_at": [
+    4.0,
+    8.31,
+    10.91
+   ],
+   "vo": "पर हैरानी की बात ये है, कि चीन के विदेश मंत्रालय ने भी माना, कि उन्नीस सौ पचहत्तर के बाद पहली बार, सीमा की शांति गोलियों से टूटी है। यानी विवाद सिर्फ़ इस बात पर था, कि गोली चलाई किसने।"
+  },
+  {
+   "type": "lf_rounds",
+   "bg": "media/044_lac/pangong_2.jpg",
+   "kicker": "PANGONG NORTH BANK · FINGER 3–4 · EARLY SEP 2020",
+   "big": "100–200",
+   "lbl": "ROUNDS FIRED IN THE AIR, BY BOTH SIDES",
+   "fill_at": 6.95,
+   "fill_dur": 2.5,
+   "stamp_at": 9.31,
+   "stamp": "REPORTED",
+   "stamp2": "NOT OFFICIALLY CONFIRMED",
+   "src": "Source: Indian Express, citing a government official (Sep 2020)",
+   "vo": "और फिर मीडिया रिपोर्ट्स में, सरकारी सूत्रों के हवाले से दावा हुआ, कि उसी हफ़्ते पैंगोंग के उत्तरी किनारे पर, दोनों तरफ़ से सौ से दो सौ राउंड हवा में चले। इसकी आधिकारिक पुष्टि कभी नहीं हुई।"
+  },
+  {
+   "type": "lf_timeline",
+   "bg": "media/044_lac/tawang_1.jpg",
+   "kicker": "WHAT HAPPENED NEXT",
+   "events": [
+    [
+     "10 SEP 2020",
+     "MOSCOW: 5-POINT CONSENSUS",
+     "Foreign Ministers of India & China",
+     "accent"
+    ],
+    [
+     "FEB 2021",
+     "PANGONG DISENGAGEMENT",
+     "Raksha Mantri in Rajya Sabha, 11 Feb 2021",
+     "good"
+    ],
+    [
+     "21 OCT 2024",
+     "DEPSANG & DEMCHOK DEAL",
+     "Patrolling arrangements agreed (MEA)",
+     "good"
+    ]
+   ],
+   "e_at": [
+    0.56,
+    4.81,
+    8.43
+   ],
+   "vo": "तीन दिन बाद मॉस्को में, दोनों देशों के विदेश मंत्री पाँच बातों पर सहमत हुए। फ़रवरी दो हज़ार इक्कीस में पैंगोंग से सैनिक पीछे हटे, और अक्टूबर दो हज़ार चौबीस में, देपसांग और डेमचोक पर भी समझौता हो गया।"
+  },
+  {
+   "type": "or_outro",
+   "bg": "media/044_lac/tawang_0.jpg",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "DID YOU KNOW THIS?",
+     "WHITE"
+    ],
+    [
+     "COMMENT YES / NO",
+     "accent"
+    ]
+   ],
+   "vo": "क्या पैंतालीस साल बाद चली इस गोली की कहानी, आपको पहले से पता थी? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ],
+ "voice_job": "045_main"
+}
