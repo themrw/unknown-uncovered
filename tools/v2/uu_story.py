@@ -4440,5 +4440,187 @@ def sc_lf_timeline(img, sc, t, D, tg, k):
 R.SCENE_FN.update({"lf_hook": sc_lf_hook, "lf_map": sc_lf_map, "lf_versus": sc_lf_versus, "lf_rounds": sc_lf_rounds, "lf_timeline": sc_lf_timeline})
 
 
+# ---------------------------------------------------------------- reel 043: railway electrification (rl_*)
+_RL = {}
+def _rl_deu():
+    if "deu" not in _RL:
+        import json as _j
+        from shapely.geometry import shape
+        g = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "countries.geojson")))
+        for f in g["features"]:
+            if f["properties"]["ADM0_A3"] == "DEU": _RL["deu"] = shape(f["geometry"])
+        # illustrative network: random city graph inside Germany
+        from shapely.geometry import Point, LineString
+        rng = np.random.default_rng(3); G = _RL["deu"]; minx, miny, maxx, maxy = G.bounds; pts = []
+        while len(pts) < 34:
+            x, y = rng.uniform(minx, maxx), rng.uniform(miny, maxy)
+            if G.contains(Point(x, y)): pts.append((x, y))
+        segs = []
+        for i, a in enumerate(pts):
+            ds = sorted(((math.hypot(a[0] - b[0], a[1] - b[1]), j) for j, b in enumerate(pts) if j != i))[:3]
+            for _, j in ds:
+                if i < j: segs.append((a, pts[j]))
+        segs.sort(key=lambda sg: (sg[0][1] + sg[1][1]) / 2, reverse=True)
+        _RL["segs"] = segs; _RL["pts"] = pts
+    return _RL["deu"], _RL["segs"], _RL["pts"]
+
+def _rl_spark(img, x, y, r, col, a=1.0):
+    glow_dot(img, x, y, r, col, a)
+    glow_dot(img, x, y, r * 0.45, (255, 255, 255), a)
+
+def _rl_track(img, t, a=1.0, speed=1.0):
+    """perspective track with catenary and a travelling current pulse"""
+    d = ImageDraw.Draw(img); A = T["accent"]; vx, vy = W / 2, 900
+    for side in (-1, 1):
+        d.line([(W / 2 + side * 470, H), (vx + side * 14, vy)], fill=(190, 195, 205, int(230 * a)), width=10)
+    for j in range(26):
+        f = ((j + t * 2.2 * speed) % 26) / 26; z = f ** 2.2; y = vy + (H - vy) * z; hw = 14 + 456 * z
+        d.line([(W / 2 - hw * 1.12, y), (W / 2 + hw * 1.12, y)], fill=(110, 90, 70, int(220 * a * min(1, z * 4))), width=max(2, int(16 * z)))
+    wy = lambda z: vy - 40 - 640 * z
+    for j in range(8):
+        f = ((j + t * 0.62 * speed) % 8) / 8; z = f ** 2.2; x = W / 2 + 560 * z; y0 = vy + (H - vy) * z
+        d.line([(x, y0), (x, wy(z) - 40 * z)], fill=(150, 160, 175, int(210 * a)), width=max(2, int(14 * z)))
+        d.line([(x, wy(z)), (W / 2 + 40 * z, wy(z))], fill=(150, 160, 175, int(210 * a)), width=max(2, int(8 * z)))
+    d.line([(W / 2 + 40, wy(1.0)), (W / 2, wy(0.0))], fill=A + (int(255 * a),), width=6)
+    for k in range(3):
+        z = ((t * 0.7 * speed + k / 3) % 1.0) ** 2
+        _rl_spark(img, W / 2 + 40 * z, wy(z), 10 + 26 * z, A, a)
+
+def sc_rl_hook(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.62); A = T["accent"]; A2 = T["accent2"]
+    _rl_track(img, t, 0.95, 1.2)
+    rect_a(img, (0, 0, W, 760), (2, 6, 14), 0.45, 0)
+    text_a(img, (W / 2, 250), sc.get("top", "6 YEARS"), F("anton", 150), A2, 1.0, "mm", shadow=16)
+    g = ease_io(clamp(t / sc.get("count_dur", 3.5))); v = int(33000 * (0.62 + 0.38 * g))
+    text_a(img, (W / 2, 440), f"{v:,} KM", F("anton", 190), WHITE, 1.0, "mm", shadow=16)
+    text_a(img, (W / 2, 580), sc.get("sub", "OF RAIL LINES ELECTRIFIED"), fit_font("anton", 64, sc.get("sub", ""), W - 140), A, 1.0, "mm", shadow=10)
+    qa = sc.get("q_at", 99)
+    for i, q in enumerate(sc.get("qs", ["WHICH COUNTRY?", "WORLD RANK?"])):
+        if t < qa + i * 0.6: continue
+        c = ease(clamp((t - qa - i * 0.6) / 0.4)); y = 1130 + i * 150; s_ = 1 + 0.03 * math.sin(t * 5 + i)
+        rect_a(img, (190, y - 62, W - 190, y + 62), (6, 10, 20), 0.85 * c, 26, A, 4)
+        text_a(img, (W / 2, y), q, F("anton", int(78 * s_)), WHITE, c, "mm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def sc_rl_germany(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.78); A = T["accent"]; A2 = T["accent2"]; d = ImageDraw.Draw(img)
+    G, segs, pts = _rl_deu(); minx, miny, maxx, maxy = G.bounds
+    sc_ = 600 / (maxy - miny); cx0 = W / 2 - (minx + maxx) / 2 * sc_ * 0.64; cy0 = 470
+    P = lambda lon, lat: (cx0 + lon * sc_ * 0.64, cy0 + (maxy - lat) * sc_)
+    ga = ease(clamp((t - sc.get("de_at", 0.3)) / 0.6))
+    for poly in getattr(G, "geoms", [G]):
+        xy = [P(*c) for c in poly.exterior.coords]
+        if len(xy) > 2:
+            d.polygon(xy, fill=(18, 30, 48, int(220 * ga)))
+            d.line(xy + [xy[0]], fill=(200, 215, 235, int(255 * ga)), width=4)
+    if ga > 0.5:
+        text_a(img, (W / 2, 400), sc.get("de", "GERMANY"), F("anton", 70), WHITE, ga, "mm", shadow=8)
+    na = sc.get("net_at", 1.5); g = clamp((t - na) / sc.get("net_dur", 5.0)); n = int(len(segs) * g)
+    for i, (a_, b_) in enumerate(segs[:n + 1]):
+        f = 1.0 if i < n else (len(segs) * g - n)
+        x0, y0 = P(*a_); x1, y1 = P(*b_)
+        d.line([(x0, y0), (x0 + (x1 - x0) * f, y0 + (y1 - y0) * f)], fill=A + (255,), width=5)
+    for p_ in pts:
+        if g > 0: glow_dot(img, *P(*p_), 5, A, min(1, g * 2))
+    if 0 < g < 1:
+        a_, b_ = segs[min(n, len(segs) - 1)]; x0, y0 = P(*a_); x1, y1 = P(*b_); f = len(segs) * g - n
+        _rl_spark(img, x0 + (x1 - x0) * f, y0 + (y1 - y0) * f, 16, A)
+    text_a(img, (W / 2, 1105), "Network lines: illustrative", F("mono", 20), (170, 180, 190), 0.8 * ga, "mm")
+    ia = sc.get("in_at", 99)
+    if t > ia:
+        c = ease(clamp((t - ia) / 0.5))
+        rect_a(img, (70, 1150, W - 70, 1420), (4, 8, 16), 0.86 * c, 24, A, 3)
+        fl = R.flag("IN", 96); paste_a(img, fl, (110, 1190), c)
+        text_a(img, (240, 1222), sc.get("k1", "INDIA · 2019–2025"), F("mono", 34), A2, c, "lm")
+        text_a(img, (W / 2, 1310), sc.get("k2", "~33,000 KM ELECTRIFIED"), fit_font("anton", 76, sc.get("k2", ""), W - 180), WHITE, c, "mm", shadow=6)
+        text_a(img, (W / 2, 1385), sc.get("k3", "≈ GERMANY'S ENTIRE RAIL NETWORK (PIB)"), fit_font("anton", 40, sc.get("k3", ""), W - 180), A, c, "mm")
+    text_a(img, (W / 2, 260), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 30, sc.get("kicker", ""), W - 120), A, 0.95, "mm", shadow=4)
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def sc_rl_pace(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.74); A = T["accent"]; A2 = T["accent2"]; R_ = T["alert"]; d = ImageDraw.Draw(img)
+    text_a(img, (W / 2, 260), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 30, sc.get("kicker", ""), W - 120), A, 0.95, "mm", shadow=4)
+    rows = sc.get("rows", [])
+    for i, (lbl, val, unit, at, col) in enumerate(rows):
+        if t < at: continue
+        c = ease(clamp((t - at) / 0.5)); y = 470 + i * 400; cl = (150, 160, 175) if col == "dim" else A
+        rect_a(img, (70, y - 90, W - 70, y + 250), (4, 8, 16), 0.8 * c, 24)
+        text_a(img, (110, y - 40), lbl, F("mono", 34), cl, c, "lm")
+        text_a(img, (110, y + 55), val, F("anton", 120), WHITE, c, "lm", shadow=8)
+        text_a(img, (130 + F("anton", 120).getlength(val), y + 75), unit, F("anton", 46), cl, c, "lm")
+        # wire grows each simulated "day"
+        rate = float(sc.get("rates", [1.42, 15])[i]); x0, x1 = 110, W - 110; yy = y + 180
+        d.line([(x0, yy), (x1, yy)], fill=(80, 90, 105, int(255 * c)), width=6)
+        prog_ = ((t - at) * rate / 15 * 0.45) % 1.0 if rate < 15 else min(1.0, (t - at) * 0.45)
+        xe = x0 + (x1 - x0) * prog_
+        d.line([(x0, yy), (xe, yy)], fill=cl + (int(255 * c),), width=8)
+        _rl_spark(img, xe, yy, 14 if i else 9, cl, c)
+    sa = sc.get("stamp_at", 99)
+    if t > sa:
+        c = ease(clamp((t - sa) / 0.3)); st = Image.new("RGBA", (520, 170), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+        sd.rounded_rectangle([5, 5, 515, 165], 20, outline=A2 + (255,), width=8, fill=(30, 22, 4, 220))
+        sd.text((260, 85), sc.get("stamp", "10× FASTER"), font=F("anton", 92), fill=A2 + (255,), anchor="mm")
+        st = st.rotate(-7, expand=True, resample=Image.BICUBIC); s_ = 1.3 - 0.3 * c
+        st = st.resize((int(st.width * s_), int(st.height * s_)), Image.LANCZOS)
+        paste_a(img, st, (W / 2 - st.width / 2, 1290 - st.height / 2), c)
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def _rl_battery(img, x, y, w, h, frac, col, a=1.0, t=0.0):
+    rect_a(img, (x, y, x + w, y + h), (10, 14, 22), 0.9 * a, 12, (200, 210, 225), 3)
+    rect_a(img, (x + w, y + h * 0.3, x + w + 12, y + h * 0.7), (200, 210, 225), a, 3)
+    if frac > 0:
+        rect_a(img, (x + 6, y + 6, x + 6 + (w - 12) * frac, y + h - 6), col, a, 8)
+        sx = x + 6 + (w - 12) * frac * ((t * 0.8) % 1.0)
+        rect_a(img, (sx - 14, y + 6, sx + 14, y + h - 6), (255, 255, 255), 0.25 * a, 6)
+
+def sc_rl_rank(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.8); A = T["accent"]; A2 = T["accent2"]; R_ = T["alert"]
+    text_a(img, (W / 2, 250), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 30, sc.get("kicker", ""), W - 120), A, 0.95, "mm", shadow=4)
+    items = sorted(sc["items"], key=lambda it: -it[2]); ats = sc.get("r_at", {})
+    y0, step = 340, 175
+    for r_, (cc, name, pct) in enumerate(items):
+        y = y0 + r_ * step; at = ats.get(cc, 99); shown = t >= at; c = ease(clamp((t - at) / 0.5)) if shown else 0
+        hl = cc == "IN"
+        rect_a(img, (50, y, W - 50, y + step - 22), (6, 10, 18) if not hl else (6, 22, 30), 0.8, 20, (A2 if hl and shown else None), 3 if hl and shown else 0)
+        text_a(img, (110, y + 76), f"#{r_ + 1}", F("anton", 64), A2 if hl else A, 1.0, "mm")
+        if shown:
+            fl = R.flag(cc, 92); paste_a(img, fl, (170, y + 40), c)
+            text_a(img, (290, y + 50), name, fit_font("anton", 52, name, 360), WHITE, c, "lm")
+            if hl: text_a(img, (290, y + 105), "BROAD GAUGE · MAR 2026", F("mono", 24), A2, c, "lm")
+            frac = pct / 100 * ease(clamp((t - at) / 1.2))
+            _rl_battery(img, 600, y + 38, 280, 80, frac, A2 if hl else (A if pct >= 80 else (255, 170, 70) if pct >= 50 else R_), c, t)
+            txt = (f"{pct:g}%" if frac >= pct / 100 - 1e-6 else f"{frac * 100:.0f}%")
+            text_a(img, (740, y + 78), txt, F("anton", 50), WHITE, c, "mm", shadow=6)
+        else:
+            rect_a(img, (170, y + 40, 262, y + 102), (40, 46, 58), 0.9, 6)
+            text_a(img, (216, y + 71), "?", F("anton", 52), (200, 205, 215), 1.0, "mm")
+            text_a(img, (290, y + 76), "? ? ?", F("anton", 52), (120, 128, 140), 1.0, "lm")
+            _rl_battery(img, 600, y + 38, 280, 80, 0, A, 0.6, t)
+    text_a(img, (W / 2, 1420), sc.get("src", "Ministry of Railways via PIB / ThePrint, Dec 2025 · India: PIB, Mar 2026"), F("mono", 21), (190, 195, 205), 0.85, "mm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def sc_rl_twist(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.76); A = T["accent"]; A2 = T["accent2"]
+    text_a(img, (W / 2, 250), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 30, sc.get("kicker", ""), W - 120), A, 0.95, "mm", shadow=4)
+    rows = sc.get("rows", []); mx = max(r[1] for r in rows)
+    for i, (lbl, val, sub, at) in enumerate(rows):
+        if t < at: continue
+        c = ease(clamp((t - at) / 0.5)); g = ease_io(clamp((t - at) / 1.6)); y = 420 + i * 430; col = (170, 178, 190) if i == 0 else A2
+        rect_a(img, (70, y - 70, W - 70, y + 300), (4, 8, 16), 0.82 * c, 24)
+        text_a(img, (110, y - 15), lbl, F("mono", 34), col, c, "lm")
+        text_a(img, (110, y + 85), f"{int(val * (0.62 + 0.38 * g)):,} KM", F("anton", 110), WHITE, c, "lm", shadow=8)
+        text_a(img, (110, y + 165), sub, fit_font("anton", 44, sub, W - 240), col, c, "lm")
+        bw = (W - 220) * (val / mx) * g
+        rect_a(img, (110, y + 215, 110 + bw, y + 255), col, c, 10)
+        _rl_spark(img, 110 + bw, y + 235, 14, col, c)
+    sa = sc.get("stamp_at", 99)
+    if t > sa:
+        c = ease(clamp((t - sa) / 0.4))
+        text_a(img, (W / 2, 1330), sc.get("stamp", "MORE THAN DOUBLE, IN ONE-FIFTH THE TIME"), fit_font("anton", 58, sc.get("stamp", ""), W - 120), A, c, "mm", shadow=8)
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+R.SCENE_FN.update({"rl_hook": sc_rl_hook, "rl_germany": sc_rl_germany, "rl_pace": sc_rl_pace, "rl_rank": sc_rl_rank, "rl_twist": sc_rl_twist})
+
+
 if __name__ == "__main__":
     R.main()

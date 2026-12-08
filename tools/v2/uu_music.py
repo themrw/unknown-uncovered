@@ -320,6 +320,16 @@ if theme in ("orbit", "ocean", "forensic", "gold"):   # cinematic space thriller
             if sc.get("i_at"): hit(sc["i_at"][-1] + 0.8, 0.8)
         if ty == "mdp_why": hit(sc.get("q_at", 6) + 0.1, 0.6)
         if ty == "sj_hook": hit(sc.get("q_at", 6), 0.7)
+        if ty == "rl_hook": hit(0.2, 0.6); hit(sc.get("q_at", 6), 0.7)
+        if ty == "rl_germany": hit(sc.get("in_at", 3), 0.8)
+        if ty == "rl_pace":
+            for r_ in sc.get("rows", []): add(music, boom(0.5, 60, 5, 2), ST[i] + r_[3], 0.5)
+            hit(sc.get("stamp_at", 9), 0.8)
+        if ty == "rl_rank":
+            for cc_, a_ in sc.get("r_at", {}).items(): hit(a_, 1.0 if cc_ == "IN" else 0.5)
+        if ty == "rl_twist":
+            for r_ in sc.get("rows", []): add(music, boom(0.5, 60, 5, 2), ST[i] + r_[3], 0.5)
+            hit(sc.get("stamp_at", 9), 0.8)
         if ty == "lf_hook":
             add(music, boom(0.8, 50, 3, 2.5), ST[i] + 0.05, 0.7); hit(sc.get("crack_at", 4), 1.0)
             for j_ in range(3): add(music, boom(0.25, 140, 12, 1.5), ST[i] + sc.get("crack_at", 4) + 0.25 + j_ * 0.22, 0.35)

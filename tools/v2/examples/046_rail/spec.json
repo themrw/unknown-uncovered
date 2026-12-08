@@ -1,0 +1,148 @@
+{
+ "format": "story",
+ "theme": "rail",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Source: Ministry of Railways / PIB (Dec 2025, Jan & Apr 2026)",
+ "ticker": "RAILWAY ELECTRIFICATION · WORLD DATA",
+ "credits_from": [
+  "media/046_rail/credits.json"
+ ],
+ "voice_job": "046_main",
+ "scenes": [
+  {
+   "type": "rl_hook",
+   "bg": "media/046_rail/vande_2.jpg",
+   "vo": "सिर्फ़ छह साल में, एक देश ने तैंतीस हज़ार किलोमीटर रेल लाइनों के ऊपर बिजली के तार बिछा दिए। ये इतना बड़ा काम है, कि इसमें एक पूरे यूरोपीय देश का रेल नेटवर्क समा जाए। वो देश कौन है, और दुनिया में उसकी रैंक क्या है?",
+   "count_dur": 5.28,
+   "q_at": 10.39
+  },
+  {
+   "type": "rl_germany",
+   "bg": "media/046_rail/germany_0.jpg",
+   "vo": "वो देश है भारत, और यूरोपीय देश है जर्मनी। भारत सरकार के मुताबिक़, दो हज़ार उन्नीस से पच्चीस के बीच भारत में जितनी रेल लाइनों पर बिजली पहुँची, वो लगभग जर्मनी के पूरे रेल नेटवर्क के बराबर है।",
+   "kicker": "INDIA vs GERMANY · RAIL ELECTRIFICATION",
+   "de_at": 0.2,
+   "net_at": 2.74,
+   "net_dur": 7.609999999999999,
+   "in_at": 10.05
+  },
+  {
+   "type": "rl_pace",
+   "bg": "media/046_rail/loco_2.jpg",
+   "vo": "अब रफ़्तार देखिए। दो हज़ार चार से चौदह के बीच, रोज़ औसतन क़रीब डेढ़ किलोमीटर लाइन पर बिजली पहुँचती थी। दो हज़ार उन्नीस से पच्चीस के बीच, ये रफ़्तार रोज़ पंद्रह किलोमीटर से भी ज़्यादा हो गई, यानी दस गुना से भी ज़्यादा।",
+   "kicker": "ELECTRIFICATION SPEED · INDIA (PIB)",
+   "rows": [
+    [
+     "2004–2014 · AVERAGE",
+     "1.42",
+     "KM / DAY",
+     1.1,
+     "dim"
+    ],
+    [
+     "2019–2025 · AVERAGE",
+     "15+",
+     "KM / DAY",
+     6.29,
+     "bright"
+    ]
+   ],
+   "stamp_at": 11.71
+  },
+  {
+   "type": "rl_rank",
+   "bg": "media/046_rail/swiss_0.jpg",
+   "items": [
+    [
+     "GB",
+     "UK",
+     39
+    ],
+    [
+     "RU",
+     "RUSSIA",
+     52
+    ],
+    [
+     "JP",
+     "JAPAN",
+     64
+    ],
+    [
+     "CN",
+     "CHINA",
+     82
+    ],
+    [
+     "CH",
+     "SWITZERLAND",
+     100
+    ],
+    [
+     "IN",
+     "INDIA",
+     99.6
+    ]
+   ],
+   "vo": "अब दुनिया से तुलना करते हैं। रेल मंत्रालय के आंकड़ों के मुताबिक़, ब्रिटेन में उनतालीस प्रतिशत, रूस में बावन, जापान में चौंसठ, और चीन में बयासी प्रतिशत रेल नेटवर्क पर बिजली है। सबसे ऊपर है स्विट्ज़रलैंड, पूरे सौ प्रतिशत के साथ। और उसके ठीक पीछे है भारत, जिसके ब्रॉड गेज नेटवर्क का निन्यानवे दशमलव छह प्रतिशत हिस्सा बिजली वाला है।",
+   "kicker": "% OF RAIL NETWORK ELECTRIFIED",
+   "r_at": {
+    "GB": 4.03,
+    "RU": 5.8,
+    "JP": 6.66,
+    "CN": 7.88,
+    "CH": 11.49,
+    "IN": 15.19
+   }
+  },
+  {
+   "type": "rl_twist",
+   "bg": "media/046_rail/loco_3.jpg",
+   "vo": "और सबसे हैरानी की बात ये है, कि दो हज़ार चौदह से पहले, क़रीब छह दशकों में, सिर्फ़ इक्कीस हज़ार किलोमीटर लाइनों पर बिजली पहुँची थी। जबकि दो हज़ार चौदह से पच्चीस के बीच, सिर्फ़ ग्यारह साल में, क़रीब सैंतालीस हज़ार किलोमीटर पर।",
+   "kicker": "INDIA · ROUTE KM ELECTRIFIED (PIB)",
+   "rows": [
+    [
+     "BEFORE 2014 · ~6 DECADES",
+     21801,
+     "IN ABOUT 60 YEARS",
+     2.03
+    ],
+    [
+     "2014–2025 · 11 YEARS",
+     46900,
+     "IN JUST 11 YEARS",
+     8.31
+    ]
+   ],
+   "stamp": "MORE THAN DOUBLE, IN ONE-FIFTH THE TIME",
+   "stamp_at": 10.86
+  },
+  {
+   "type": "or_outro",
+   "bg": "media/046_rail/loco_0.jpg",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "DID YOU KNOW THIS?",
+     "WHITE"
+    ],
+    [
+     "INDIA 99.6% · CHINA 82%",
+     "accent"
+    ]
+   ],
+   "vo": "क्या आपको पता था, कि रेल नेटवर्क के बिजलीकरण में भारत, चीन और जापान से भी आगे है? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ]
+}
