@@ -4679,9 +4679,10 @@ def sc_kp_hook(img, sc, t, D, tg, k):
         for i, cc in enumerate(("US", "CN")):
             x = 250 if i == 0 else W - 250; fl = R.flag(cc, 150)
             paste_a(img, fl, (x - fl.width / 2 + (sh if i else -sh), 620), c)
+            text_a(img, (x, 790), ("US-LED UN" if i == 0 else "CHINA · N. KOREA"), F("anton", 40), WHITE, c, "mm", shadow=6)
         dd = ImageDraw.Draw(img); cx_, cy_ = W / 2, 690
         for sgn in (-1, 1): dd.line([(cx_ - 45, cy_ - 45 * sgn), (cx_ + 45, cy_ + 45 * sgn)], fill=R_ + (int(255 * c),), width=16)
-        text_a(img, (W / 2, 800), sc.get("trust", "ZERO TRUST"), F("anton", 70), R_, c, "mm", shadow=8)
+        text_a(img, (W / 2, 850), sc.get("trust", "ZERO TRUST"), F("anton", 70), R_, c, "mm", shadow=8)
     pa = sc.get("pow_at", 1.5)
     if t > pa:
         g = ease(clamp((t - pa) / 1.5)); n = int(60 * g); rng = np.random.default_rng(5)
@@ -4845,6 +4846,56 @@ def sc_kp_ship(img, sc, t, D, tg, k):
     chrome(img, tg)
 
 R.SCENE_FN.update({"kp_hook": sc_kp_hook, "kp_route": sc_kp_route, "kp_camp": sc_kp_camp, "kp_screen": sc_kp_screen, "kp_quote": sc_kp_quote, "kp_ship": sc_kp_ship})
+
+def sc_kp_sides(img, sc, t, D, tg, k):
+    V = mn_view(127.6, 37.6, 12.0); P, kk = V
+    key = ("map", "kp_korea")
+    if key not in _KP:
+        polys = _kp_polys(); lay = Image.new("RGBA", (W, H), (8, 16, 28, 255)); d0 = ImageDraw.Draw(lay)
+        for i in range(0, W, 60): d0.line([(i, 0), (i, H)], fill=(16, 28, 44, 255), width=1)
+        for j in range(0, H, 60): d0.line([(0, j), (W, j)], fill=(16, 28, 44, 255), width=1)
+        for a3, g in polys.items():
+            if a3 in ("KOR", "PRK"): continue
+            _mn_draw_geom(d0, g, P, fill=(30, 36, 44, 255), outline=(60, 72, 86, 255), width=2)
+        _mn_draw_geom(d0, polys["PRK"], P, fill=(96, 34, 34, 255), outline=(255, 120, 110, 255), width=4)
+        _mn_draw_geom(d0, polys["KOR"], P, fill=(28, 52, 104, 255), outline=(120, 170, 255, 255), width=4)
+        _KP[key] = lay
+    img.alpha_composite(_KP[key]); d = ImageDraw.Draw(img); A = T["accent"]; R_ = (255, 110, 100); B_ = (120, 170, 255)
+    text_a(img, (W / 2, 250), sc.get("top", "KOREAN WAR · 1950–1953"), F("anton", 72), A, 1.0, "mm", shadow=10)
+    for cc, nm, lon, lat, col in (("KP", "NORTH KOREA", 126.6, 40.2, R_), ("KR", "SOUTH KOREA", 128.0, 36.3, B_)):
+        x, y = P(lon, lat); fl = R.flag(cc, 64); paste_a(img, fl, (x - fl.width / 2, y - 70), 1.0)
+        text_a(img, (x, y + 20), nm, F("anton", 46), col, 1.0, "mm", shadow=8)
+    ia = sc.get("inv_at", 2.0)
+    if t > ia:
+        g = ease_io(clamp((t - ia) / 1.2)); x0, y0 = P(126.4, 39.3); x1, y1 = P(127.2, 36.9)
+        xe, ye = x0 + (x1 - x0) * g, y0 + (y1 - y0) * g
+        d.line([(x0, y0), (xe, ye)], fill=(255, 60, 50, 255), width=26)
+        ang = math.atan2(ye - y0, xe - x0); hl = 60
+        d.polygon([(xe + math.cos(ang) * 30, ye + math.sin(ang) * 30), (xe + math.cos(ang + 2.4) * hl, ye + math.sin(ang + 2.4) * hl), (xe + math.cos(ang - 2.4) * hl, ye + math.sin(ang - 2.4) * hl)], fill=(255, 60, 50, 255))
+        c = ease(clamp((t - ia) / 0.4))
+        rect_a(img, (150, 380, W - 150, 480), (40, 8, 6), 0.88 * c, 22, (255, 80, 70), 3)
+        text_a(img, (W / 2, 430), sc.get("inv", "25 JUN 1950 · NORTH INVADES SOUTH"), fit_font("anton", 50, sc.get("inv", ""), W - 360), WHITE, c, "mm")
+    for key2, cc, lbl, y, col in (("un_at", "US", "UN COMMAND (US-LED)", 1180, B_), ("cn_at", "CN", "CHINA", 1300, R_)):
+        a_ = sc.get(key2, 99)
+        if t < a_: continue
+        c = ease(clamp((t - a_) / 0.45)); side = sc.get("side_" + key2, "")
+        rect_a(img, (90 + 80 * (1 - c), y, W - 90, y + 105), (6, 10, 18), 0.9 * c, 22, col, 3)
+        fl = R.flag(cc, 66); paste_a(img, fl, (120 + 80 * (1 - c), y + 20), c)
+        text_a(img, (240 + 80 * (1 - c), y + 35), lbl, fit_font("anton", 48, lbl, W - 360), WHITE, c, "lm")
+        text_a(img, (240 + 80 * (1 - c), y + 80), side, F("mono", 24), col, c, "lm")
+    pa = sc.get("pow_at", 99)
+    if t > pa:
+        c = ease(clamp((t - pa) / 0.5))
+        for j in range(5):
+            f_ = ((t - pa) * 0.35 + j / 5) % 1.0
+            xa, ya = P(126.2, 39.6); xb, yb = P(127.6, 36.6)
+            paste_a(img, _kp_person(46, (255, 150, 140)), (xa + (xb - xa) * f_ - 60, ya + (yb - ya) * f_), c * 0.9)
+            paste_a(img, _kp_person(46, (160, 200, 255)), (xb + (xa - xb) * f_ + 40, yb + (ya - yb) * f_), c * 0.9)
+        text_a(img, (W / 2, 1060), sc.get("pows", "PRISONERS ON BOTH SIDES"), F("anton", 56), WHITE, c, "mm", shadow=10)
+    text_a(img, (W / 2, 1440), "Sources: Britannica · US National Park Service", F("mono", 20), (160, 170, 180), 0.8, "mm")
+    chrome(img, tg)
+
+R.SCENE_FN.update({"kp_sides": sc_kp_sides})
 
 
 if __name__ == "__main__":
