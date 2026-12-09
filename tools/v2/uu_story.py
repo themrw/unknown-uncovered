@@ -4671,7 +4671,7 @@ def _kp_kicker(img, sc, t, y=260):
 
 def sc_kp_hook(img, sc, t, D, tg, k):
     cine_bg(img, sc, t, D, k, dark=0.6); A = T["accent"]; R_ = T["alert"]
-    text_a(img, (W / 2, 300), "1953", F("anton", 230), A, 1.0, "mm", shadow=18)
+    text_a(img, (W / 2, 300), sc.get("top", "1953"), fit_font("anton", 230, sc.get("top", "1953"), W - 100), A, 1.0, "mm", shadow=18)
     text_a(img, (W / 2, 450), sc.get("sub", "KOREAN WAR · CEASEFIRE"), fit_font("anton", 66, sc.get("sub", ""), W - 140), WHITE, 1.0, "mm", shadow=10)
     sa = sc.get("sides_at", 3.0)
     if t > sa:
@@ -4866,7 +4866,11 @@ def sc_kp_sides(img, sc, t, D, tg, k):
         x, y = P(lon, lat); fl = R.flag(cc, 64); paste_a(img, fl, (x - fl.width / 2, y - 70), 1.0)
         text_a(img, (x, y + 20), nm, F("anton", 46), col, 1.0, "mm", shadow=8)
     ia = sc.get("inv_at", 2.0)
-    if t > ia:
+    if t > ia and not sc.get("arrow", True):
+        c = ease(clamp((t - ia) / 0.4)) * (1 - ease(clamp((t - sc.get("pow_at", 99)) / 0.3)))
+        rect_a(img, (150, 380, W - 150, 480), (40, 8, 6), 0.88 * c, 22, (255, 80, 70), 3)
+        text_a(img, (W / 2, 430), sc.get("inv", ""), fit_font("anton", 50, sc.get("inv", ""), W - 360), WHITE, c, "mm")
+    elif t > ia:
         g = ease_io(clamp((t - ia) / 1.2)); x0, y0 = P(126.4, 39.3); x1, y1 = P(127.2, 36.9)
         xe, ye = x0 + (x1 - x0) * g, y0 + (y1 - y0) * g
         d.line([(x0, y0), (xe, ye)], fill=(255, 60, 50, 255), width=26)
@@ -4897,6 +4901,26 @@ def sc_kp_sides(img, sc, t, D, tg, k):
     chrome(img, tg)
 
 R.SCENE_FN.update({"kp_sides": sc_kp_sides})
+
+def sc_kp_open(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.62); A = T["accent"]
+    text_a(img, (W / 2, 300), "1953", F("anton", 240), A, 1.0, "mm", shadow=18)
+    text_a(img, (W / 2, 455), sc.get("sub", "INDIA · INDEPENDENT FOR JUST 6 YEARS"), fit_font("anton", 62, sc.get("sub", ""), W - 140), WHITE, 1.0, "mm", shadow=10)
+    fa = sc.get("flag_at", 1.0)
+    if t > fa:
+        c = ease(clamp((t - fa) / 0.5)); s_ = 1 + 0.03 * math.sin(t * 3)
+        fl = R.flag("IN", int(260 * s_)); paste_a(img, fl, (W / 2 - fl.width / 2, 700 - fl.height / 2), c)
+        text_a(img, (W / 2, 880), "1947 → 1953", F("anton", 70), (255, 200, 120), c, "mm", shadow=8)
+    for key, txt, y in (("trust_at", sc.get("t1", "THE WORLD TRUSTED INDIA"), 1080), ("job_at", sc.get("t2", "WITH A HUGE RESPONSIBILITY"), 1220)):
+        a_ = sc.get(key, 99)
+        if t < a_: continue
+        c = ease(clamp((t - a_) / 0.4))
+        rect_a(img, (110 + 60 * (1 - c), y - 60, W - 110, y + 60), (20, 14, 6), 0.88 * c, 24, A, 3)
+        text_a(img, (W / 2 + 30 * (1 - c), y), txt, fit_font("anton", 62, txt, W - 280), WHITE, c, "mm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+R.SCENE_FN.update({"kp_open": sc_kp_open})
+
 
 
 if __name__ == "__main__":
