@@ -1,5 +1,6 @@
 # Reel 044: Korea 1953, Custodian Force India
 
+- Korean War: North Korea invaded South Korea on 25 Jun 1950; UN forces led by the US fought for the South, China came to North Korea's aid: Britannica https://www.britannica.com/event/Korean-War ; NPS https://home.nps.gov/kowa/learn/historyculture/korean-war-overview.htm
 - ~6,000 troops of Custodian Force India (190 Brigade); India's first overseas mission; no force on POWs (Geneva): IDSA https://idsa.in/?p=94878 ; The Better India (quoting Col DPK Pillay) https://thebetterindia.com/249384/ ; JDS 2022 https://www.idsa.in/system/files/jds/jds-16-3-2022-DPK-Pillay.pdf
 - NNRC chaired by Indian Army's K.S. Thimayya: https://koreanmedals.com/neutral-nations-repatriation-commission/ ; Wikipedia NNRC
 - CFI gathered 22,959 non-repatriated prisoners: https://koreanmedals.com/?p=8364

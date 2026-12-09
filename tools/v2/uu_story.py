@@ -4848,7 +4848,7 @@ def sc_kp_ship(img, sc, t, D, tg, k):
 R.SCENE_FN.update({"kp_hook": sc_kp_hook, "kp_route": sc_kp_route, "kp_camp": sc_kp_camp, "kp_screen": sc_kp_screen, "kp_quote": sc_kp_quote, "kp_ship": sc_kp_ship})
 
 def sc_kp_sides(img, sc, t, D, tg, k):
-    V = mn_view(127.6, 37.6, 12.0); P, kk = V
+    V = mn_view(127.6, 35.9, 14.0); P, kk = V
     key = ("map", "kp_korea")
     if key not in _KP:
         polys = _kp_polys(); lay = Image.new("RGBA", (W, H), (8, 16, 28, 255)); d0 = ImageDraw.Draw(lay)
@@ -4872,7 +4872,7 @@ def sc_kp_sides(img, sc, t, D, tg, k):
         d.line([(x0, y0), (xe, ye)], fill=(255, 60, 50, 255), width=26)
         ang = math.atan2(ye - y0, xe - x0); hl = 60
         d.polygon([(xe + math.cos(ang) * 30, ye + math.sin(ang) * 30), (xe + math.cos(ang + 2.4) * hl, ye + math.sin(ang + 2.4) * hl), (xe + math.cos(ang - 2.4) * hl, ye + math.sin(ang - 2.4) * hl)], fill=(255, 60, 50, 255))
-        c = ease(clamp((t - ia) / 0.4))
+        c = ease(clamp((t - ia) / 0.4)) * (1 - ease(clamp((t - sc.get("pow_at", 99)) / 0.3)))
         rect_a(img, (150, 380, W - 150, 480), (40, 8, 6), 0.88 * c, 22, (255, 80, 70), 3)
         text_a(img, (W / 2, 430), sc.get("inv", "25 JUN 1950 · NORTH INVADES SOUTH"), fit_font("anton", 50, sc.get("inv", ""), W - 360), WHITE, c, "mm")
     for key2, cc, lbl, y, col in (("un_at", "US", "UN COMMAND (US-LED)", 1180, B_), ("cn_at", "CN", "CHINA", 1300, R_)):
@@ -4891,7 +4891,8 @@ def sc_kp_sides(img, sc, t, D, tg, k):
             xa, ya = P(126.2, 39.6); xb, yb = P(127.6, 36.6)
             paste_a(img, _kp_person(46, (255, 150, 140)), (xa + (xb - xa) * f_ - 60, ya + (yb - ya) * f_), c * 0.9)
             paste_a(img, _kp_person(46, (160, 200, 255)), (xb + (xa - xb) * f_ + 40, yb + (ya - yb) * f_), c * 0.9)
-        text_a(img, (W / 2, 1060), sc.get("pows", "PRISONERS ON BOTH SIDES"), F("anton", 56), WHITE, c, "mm", shadow=10)
+        rect_a(img, (150, 380, W - 150, 480), (6, 10, 18), 0.88 * c, 22, A, 3)
+        text_a(img, (W / 2, 430), sc.get("pows", "PRISONERS ON BOTH SIDES"), F("anton", 54), WHITE, c, "mm")
     text_a(img, (W / 2, 1440), "Sources: Britannica · US National Park Service", F("mono", 20), (160, 170, 180), 0.8, "mm")
     chrome(img, tg)
 
