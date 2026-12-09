@@ -88,6 +88,8 @@ The user asked (3 Dec 2026) that past mistakes never need a remake again. Go thr
 - **Thumbnails.** Must keep the suspense (no flags or names that answer the question), be themed to the topic (e.g. AI chip for AI), and use the same "चीज़ें/कचरा" precision as the script.
 - **Voice.** Parler default Aman, speed 1.08, `"squeeze": false` (BrahMos-reel style). The user rejected the Divya/Rohit "natural" voices.
 - **Novelty.** Check several Hindi + English queries, and say which COVERED hits are off-topic.
+- **Context first.** For any war/conflict story, explain in one early scene who fought whom (with date and source) before the main story; viewers found reel 044 confusing without it.
+- **Remotion renders can drop frames** (blank 3D canvas with --gl=swangle, looks like flicker). After every render, extract frames, detect blank ones and re-render them with `tools/anim/remotion/fixframes.mjs` (reel 044: 52 of 520 frames were blank). Use `--concurrency=2` (2 CPU cores).
 
 ## What the audience likes (user's observation, Nov 2026: pick and pitch topics with this in mind)
 Two kinds of reels do well. Prefer topics that fit one of them, and say which one in every pitch:
