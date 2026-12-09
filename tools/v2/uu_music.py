@@ -320,6 +320,12 @@ if theme in ("orbit", "ocean", "forensic", "gold"):   # cinematic space thriller
             if sc.get("i_at"): hit(sc["i_at"][-1] + 0.8, 0.8)
         if ty == "mdp_why": hit(sc.get("q_at", 6) + 0.1, 0.6)
         if ty == "sj_hook": hit(sc.get("q_at", 6), 0.7)
+        if ty == "kp_hook": hit(0.2, 0.7); hit(sc.get("sides_at", 3), 0.6); hit(sc.get("q_at", 8), 0.8)
+        if ty == "kp_route": hit(sc.get("route_at", 1), 0.5)
+        if ty == "kp_camp": hit(sc.get("count_at", 4), 0.7)
+        if ty == "kp_screen": hit(sc.get("rule_at", 0.6), 0.8); hit(sc.get("guard_at", 6), 0.5)
+        if ty == "kp_quote": hit(sc.get("doc_at", 1), 0.5); hit(sc.get("stamp_at", 9), 0.9)
+        if ty == "kp_ship": hit(sc.get("n_at", 1), 0.9)
         if ty == "rl_hook": hit(0.2, 0.6); hit(sc.get("q_at", 6), 0.7)
         if ty == "rl_germany": hit(sc.get("in_at", 3), 0.8)
         if ty == "rl_pace":

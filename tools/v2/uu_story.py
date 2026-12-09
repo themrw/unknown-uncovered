@@ -4622,5 +4622,230 @@ def sc_rl_twist(img, sc, t, D, tg, k):
 R.SCENE_FN.update({"rl_hook": sc_rl_hook, "rl_germany": sc_rl_germany, "rl_pace": sc_rl_pace, "rl_rank": sc_rl_rank, "rl_twist": sc_rl_twist})
 
 
+# ---------------------------------------------------------------- reel 044: Korea 1953, Custodian Force India (kp_*)
+_KP = {}
+def _kp_polys():
+    if "polys" not in _KP:
+        import json as _j
+        from shapely.geometry import shape, box as sbox
+        g = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "countries.geojson")))
+        polys = {}
+        for f in g["features"]:
+            try: sh = shape(f["geometry"])
+            except Exception: continue
+            if sh.intersects(sbox(55, -12, 150, 55)): polys[f["properties"]["ADM0_A3"]] = sh
+        _KP["polys"] = polys
+    return _KP["polys"]
+
+def kp_map(img, view, key):
+    if ("map", key) not in _KP:
+        P, k = view; polys = _kp_polys()
+        lay = Image.new("RGBA", (W, H), (8, 16, 28, 255)); d = ImageDraw.Draw(lay)
+        for i in range(0, W, 60): d.line([(i, 0), (i, H)], fill=(16, 28, 44, 255), width=1)
+        for j in range(0, H, 60): d.line([(0, j), (W, j)], fill=(16, 28, 44, 255), width=1)
+        for a3, g in polys.items():
+            if a3 in ("IND", "KOR", "PRK"): continue
+            _mn_draw_geom(d, g, P, fill=(30, 36, 44, 255), outline=(60, 72, 86, 255), width=2)
+        for a3 in ("KOR", "PRK"):
+            if a3 in polys: _mn_draw_geom(d, polys[a3], P, fill=(80, 62, 30, 255), outline=(240, 190, 90, 255), width=3)
+        _mn_draw_geom(d, polys["IND"], P, fill=(30, 70, 52, 255), outline=(255, 160, 60, 255), width=4)
+        _KP[("map", key)] = lay
+    img.alpha_composite(_KP[("map", key)])
+
+def _kp_key(sz, col):
+    im = Image.new("RGBA", (sz * 2, sz), (0, 0, 0, 0)); d = ImageDraw.Draw(im); r = sz * 0.38
+    d.ellipse([sz * 0.05, sz / 2 - r, sz * 0.05 + 2 * r, sz / 2 + r], outline=col + (255,), width=int(sz * 0.12))
+    d.rectangle([sz * 0.05 + 2 * r - 4, sz * 0.44, sz * 1.9, sz * 0.56], fill=col + (255,))
+    for x in (1.45, 1.7): d.rectangle([sz * x, sz * 0.56, sz * (x + 0.12), sz * 0.78], fill=col + (255,))
+    return im
+
+def _kp_person(h, col, a=1.0):
+    im = Image.new("RGBA", (int(h * 0.55), h), (0, 0, 0, 0)); d = ImageDraw.Draw(im); w = h * 0.55; c = col + (int(255 * a),)
+    d.ellipse([w * 0.3, 0, w * 0.7, h * 0.22], fill=c)
+    d.rounded_rectangle([w * 0.12, h * 0.25, w * 0.88, h * 0.72], int(h * 0.08), fill=c)
+    d.rectangle([w * 0.22, h * 0.7, w * 0.44, h], fill=c); d.rectangle([w * 0.56, h * 0.7, w * 0.78, h], fill=c)
+    return im
+
+def _kp_kicker(img, sc, t, y=260):
+    text_a(img, (W / 2, y), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 30, sc.get("kicker", ""), W - 120), T["accent"], 0.95, "mm", shadow=4)
+
+def sc_kp_hook(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.6); A = T["accent"]; R_ = T["alert"]
+    text_a(img, (W / 2, 300), "1953", F("anton", 230), A, 1.0, "mm", shadow=18)
+    text_a(img, (W / 2, 450), sc.get("sub", "KOREAN WAR · CEASEFIRE"), fit_font("anton", 66, sc.get("sub", ""), W - 140), WHITE, 1.0, "mm", shadow=10)
+    sa = sc.get("sides_at", 3.0)
+    if t > sa:
+        c = ease(clamp((t - sa) / 0.5)); sh = 18 * math.sin(t * 9) * max(0, 1 - (t - sa) / 1.2)
+        for i, cc in enumerate(("US", "CN")):
+            x = 250 if i == 0 else W - 250; fl = R.flag(cc, 150)
+            paste_a(img, fl, (x - fl.width / 2 + (sh if i else -sh), 620), c)
+        dd = ImageDraw.Draw(img); cx_, cy_ = W / 2, 690
+        for sgn in (-1, 1): dd.line([(cx_ - 45, cy_ - 45 * sgn), (cx_ + 45, cy_ + 45 * sgn)], fill=R_ + (int(255 * c),), width=16)
+        text_a(img, (W / 2, 800), sc.get("trust", "ZERO TRUST"), F("anton", 70), R_, c, "mm", shadow=8)
+    pa = sc.get("pow_at", 1.5)
+    if t > pa:
+        g = ease(clamp((t - pa) / 1.5)); n = int(60 * g); rng = np.random.default_rng(5)
+        for j in range(60):
+            x = 140 + (j % 15) * 56 + rng.uniform(-6, 6); y = 900 + (j // 15) * 70
+            paste_a(img, _kp_person(60, (200, 205, 215)), (x, y), (1.0 if j < n else 0.15) * 0.9)
+        text_a(img, (W / 2, 1210), sc.get("pows", "THOUSANDS OF POWs REFUSED TO GO HOME"), fit_font("anton", 50, sc.get("pows", ""), W - 140), WHITE, g, "mm", shadow=8)
+    qa = sc.get("q_at", 8.0)
+    if t > qa:
+        c = ease(clamp((t - qa) / 0.4)); s_ = 1 + 0.04 * math.sin(t * 5)
+        rect_a(img, (120, 1270, W - 120, 1420), (20, 14, 6), 0.9 * c, 26, A, 4)
+        kk = _kp_key(int(90 * s_), A); paste_a(img, kk, (160, 1345 - kk.height / 2), c)
+        text_a(img, (W / 2 + 90, 1345), sc.get("q", "WHO GOT THE KEY?"), F("anton", int(80 * s_)), WHITE, c, "mm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+KP_ROUTE = [(82.0, 16.5), (88.0, 11.0), (95.5, 6.5), (100.5, 3.2), (104.3, 1.4), (108.5, 8.0), (114.5, 15.0), (121.0, 21.5), (124.5, 28.5), (125.6, 34.5), (126.6, 37.45)]
+def _kp_path(P, f):
+    pts = [P(*q) for q in KP_ROUTE]; L = [0.0]
+    for a_, b_ in zip(pts, pts[1:]): L.append(L[-1] + math.hypot(b_[0] - a_[0], b_[1] - a_[1]))
+    tgt = L[-1] * f; out = [pts[0]]
+    for i in range(1, len(pts)):
+        if L[i] <= tgt: out.append(pts[i])
+        else:
+            u = (tgt - L[i - 1]) / max(1e-6, L[i] - L[i - 1]); out.append((pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u)); break
+    return out
+
+def sc_kp_route(img, sc, t, D, tg, k):
+    V = mn_view(sc.get("clon", 100.0), sc.get("clat", 22.0), sc.get("span", 72.0)); P, kk = V
+    kp_map(img, V, "kp_asia"); d = ImageDraw.Draw(img); A = T["accent"]; A2 = (255, 160, 60)
+    _mn_label(img, P(78.5, 22.5), "INDIA", (255, 190, 110), 0.9, 56)
+    _mn_label(img, P(127.5, 40.8), "KOREA", (250, 210, 120), 0.9, 48)
+    ra = sc.get("route_at", 1.0); f = ease_io(clamp((t - ra) / sc.get("route_dur", 4.0)))
+    if f > 0:
+        pth = _kp_path(P, f)
+        for j in range(len(pth) - 1): d.line([pth[j], pth[j + 1]], fill=A2 + (255,), width=6)
+        x, y = pth[-1]; glow_dot(img, x, y, 16, A2, 1.0)
+        if f >= 1: glow_dot(img, *P(126.6, 37.45), 22 + 6 * math.sin(t * 6), (255, 220, 120), 1.0)
+    text_a(img, (W / 2, 250), sc.get("top", "1953 · INDIA → KOREA"), F("anton", 74), A2, 1.0, "mm", shadow=10)
+    cards = sc.get("cards", []); ats = sc.get("c_at", [99] * len(cards))
+    for i, (big, small) in enumerate(cards):
+        if t < ats[i]: continue
+        c = ease(clamp((t - ats[i]) / 0.5)); y = 1110 + i * 160
+        rect_a(img, (70 + 60 * (1 - c), y, W - 70, y + 140), (6, 10, 18), 0.88 * c, 22, A2, 3)
+        text_a(img, (110 + 60 * (1 - c), y + 50), big, fit_font("anton", 58, big, W - 220), WHITE, c, "lm")
+        text_a(img, (110 + 60 * (1 - c), y + 108), small, fit_font("mono", 28, small, W - 220), A2, c, "lm")
+    text_a(img, (W / 2, 1440), "Route illustrative · India's official boundary", F("mono", 20), (160, 170, 180), 0.8, "mm")
+    chrome(img, tg)
+
+def _kp_tent(w, col):
+    im = Image.new("RGBA", (w, int(w * 0.7)), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(0, w * 0.7), (w / 2, 0), (w, w * 0.7)], fill=col + (255,)); d.polygon([(w * 0.4, w * 0.7), (w / 2, w * 0.3), (w * 0.6, w * 0.7)], fill=(20, 22, 18, 255))
+    return im
+
+def sc_kp_camp(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.72); A = T["accent"]
+    _kp_kicker(img, sc, t)
+    text_a(img, (W / 2, 370), sc.get("name", "HIND NAGAR"), F("anton", 150), A, ease(clamp(t / 0.4)) if t < 0.4 else 1.0, "mm", shadow=14)
+    fa = sc.get("fill_at", 1.0); g = ease_io(clamp((t - fa) / sc.get("fill_dur", 4.0))); n = int(120 * g)
+    for j in range(120):
+        x = 90 + (j % 12) * 76; y = 520 + (j // 12) * 50 + (j % 2) * 8
+        if j < n: paste_a(img, _kp_tent(62, (120, 130, 90) if j % 5 else (150, 160, 110)), (x, y), 0.95)
+        else: paste_a(img, _kp_tent(62, (60, 64, 58)), (x, y), 0.25)
+    ca = sc.get("count_at", 4.0)
+    if t > ca:
+        c = ease(clamp((t - ca) / 0.4)); gg = ease_io(clamp((t - ca) / 2.2)); v = int(22959 * (0.62 + 0.38 * gg))
+        rect_a(img, (110, 1050, W - 110, 1250), (6, 10, 14), 0.88 * c, 24)
+        text_a(img, (W / 2, 1130), f"{v:,}", F("anton", 140), WHITE, c, "mm", shadow=10)
+        text_a(img, (W / 2, 1218), sc.get("lbl", "PRISONERS WHO REFUSED TO RETURN"), fit_font("anton", 44, sc.get("lbl", ""), W - 280), A, c, "mm")
+    ma = sc.get("mix_at", 99)
+    if t > ma:
+        c = ease(clamp((t - ma) / 0.5))
+        for i, (cc, lb) in enumerate((("CN", "CHINESE"), ("KP", "NORTH KOREAN"))):
+            x = 170 + i * 420; fl = R.flag(cc, 70); paste_a(img, fl, (x, 1290), c)
+            text_a(img, (x + 120, 1325), lb, F("anton", 46), WHITE, c, "lm")
+        text_a(img, (W / 2, 1420), "MOSTLY", F("mono", 26), (200, 200, 190), c, "mm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def sc_kp_screen(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.8); A = T["accent"]; R_ = T["alert"]
+    _kp_kicker(img, sc, t)
+    ra = sc.get("rule_at", 0.6); c = ease(clamp((t - ra) / 0.35))
+    st = Image.new("RGBA", (760, 190), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+    sd.rounded_rectangle([5, 5, 755, 185], 20, outline=A + (255,), width=8, fill=(26, 20, 8, 230))
+    sd.text((380, 70), sc.get("rule", "RULE: NO FORCE"), font=F("anton", 86), fill=A + (255,), anchor="mm")
+    sd.text((380, 148), sc.get("rule2", "ON ANY PRISONER"), font=F("anton", 44), fill=(255, 255, 255, 255), anchor="mm")
+    st = st.rotate(-4, expand=True, resample=Image.BICUBIC); s_ = 1.25 - 0.25 * c
+    st = st.resize((int(st.width * s_), int(st.height * s_)), Image.LANCZOS); paste_a(img, st, (W / 2 - st.width / 2, 430 - st.height / 2), c)
+    # spotlight room
+    wa = sc.get("walk_at", 4.0); g = ease_io(clamp((t - wa) / 2.5))
+    spot = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ImageDraw.Draw(spot).ellipse([W / 2 - 330, 860, W / 2 + 330, 1330], fill=(255, 230, 170, int(90 * clamp((t - wa + 0.5) / 0.6))))
+    img.alpha_composite(spot.filter(ImageFilter.GaussianBlur(40)))
+    for j in range(6):
+        paste_a(img, _kp_person(150, (110, 115, 125)), (40 + j * 60, 1010 + (j % 2) * 10), 0.55)
+    px = 400 + (W / 2 - 40 - 400) * g
+    paste_a(img, _kp_person(220, (225, 228, 235)), (px - 60, 950), 1.0 if t > wa else 0.0)
+    ga = sc.get("guard_at", 6.0)
+    if t > ga:
+        c2 = ease(clamp((t - ga) / 0.4)); paste_a(img, _kp_person(240, (255, 160, 60)), (W - 280, 930), c2)
+        fl = R.flag("IN", 60); paste_a(img, fl, (W - 260, 880), c2)
+        text_a(img, (W - 205, 1220), "INDIAN GUARD", F("anton", 36), (255, 180, 90), c2, "mm")
+    qa = sc.get("q_at", 8.0)
+    if t > qa:
+        c3 = ease(clamp((t - qa) / 0.4))
+        rect_a(img, (180, 720, W - 180, 860), (250, 250, 245), 0.95 * c3, 30)
+        ImageDraw.Draw(img).polygon([(W / 2 - 20, 860), (W / 2 + 30, 860), (W / 2 - 10, 905)], fill=(250, 250, 245, int(240 * c3)))
+        text_a(img, (W / 2, 790), sc.get("q", "WHERE DO YOU WANT TO GO?"), fit_font("anton", 56, sc.get("q", ""), W - 420), (20, 20, 24), c3, "mm")
+    text_a(img, (W / 2, 1400), sc.get("src", "Each prisoner was interviewed alone (UNC / NNRC records)"), F("mono", 22), (190, 195, 200), 0.85, "mm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def sc_kp_quote(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.78); A = T["accent"]; R_ = T["alert"]
+    _kp_kicker(img, sc, t)
+    da = sc.get("doc_at", 1.0); c = ease(clamp((t - da) / 0.6))
+    paper = Image.new("RGBA", (900, 620), (232, 224, 200, 255)); pd = ImageDraw.Draw(paper)
+    for y in range(60, 620, 44): pd.line([(40, y), (860, y)], fill=(210, 200, 175, 255), width=2)
+    pd.text((40, 30), sc.get("doc", "TELEGRAM · 15 JAN 1954"), font=F("mono", 30), fill=(90, 70, 50, 255))
+    q = sc.get("quote", "“THEY ARE OUR PRISONERS,|NOT YOURS.”").split("|")
+    shown = typed("\n".join(q), prog(t, da + 0.6, da + 3.0)).split("\n")
+    for j, ln in enumerate(shown): pd.text((450, 230 + j * 110), ln, font=F("anton", 84), fill=(30, 26, 22, 255), anchor="mm")
+    pd.text((450, 500), sc.get("who", "— Chou En-lai to Nehru (as reported by Gen. Thimayya)"), font=F("mono", 24), fill=(90, 70, 50, 255), anchor="mm")
+    paper = paper.rotate(2.5 * (1 - c) - 1.5, expand=True, resample=Image.BICUBIC)
+    paste_a(img, paper, (W / 2 - paper.width / 2, 360 + 80 * (1 - c)), c)
+    sa = sc.get("stamp_at", 99)
+    if t > sa:
+        c2 = ease(clamp((t - sa) / 0.3)); st = Image.new("RGBA", (800, 230), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+        sd.rounded_rectangle([5, 5, 795, 225], 20, outline=(60, 200, 120, 255), width=9, fill=(6, 30, 18, 225))
+        sd.text((400, 80), sc.get("s1", "23 JAN 1954"), font=F("anton", 90), fill=(90, 230, 150, 255), anchor="mm")
+        sd.text((400, 172), sc.get("s2", "~22,000 FREED FROM POW STATUS"), font=F("anton", 50), fill=(255, 255, 255, 255), anchor="mm")
+        st = st.rotate(-6, expand=True, resample=Image.BICUBIC); s_ = 1.3 - 0.3 * c2
+        st = st.resize((int(st.width * s_), int(st.height * s_)), Image.LANCZOS); paste_a(img, st, (W / 2 - st.width / 2, 1180 - st.height / 2), c2)
+    text_a(img, (W / 2, 1420), sc.get("src", "Source: US State Dept, FRUS 1952–54 · UN doc A/2642"), F("mono", 22), (190, 195, 200), 0.85, "mm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def sc_kp_ship(img, sc, t, D, tg, k):
+    A = T["accent"]; fr = sc.get("frames")
+    if fr:
+        import glob as _g
+        if "ship" not in _KP: _KP["ship"] = sorted(_g.glob(os.path.join(fr, "*.jpg")))
+        fs = _KP["ship"]; i = min(len(fs) - 1, int(t * 30)); img.alpha_composite(Image.open(fs[i]).convert("RGBA"))
+    else: cine_bg(img, sc, t, D, k, dark=0.6)
+    rect_a(img, (0, 0, W, 330), (0, 0, 0), 0.25, 0)
+    na = sc.get("n_at", 1.0)
+    if t > na:
+        c = ease(clamp((t - na) / 0.4)); g = ease_io(clamp((t - na) / 1.6)); v = int(round(88 * (0.62 + 0.38 * g)))
+        text_a(img, (W / 2, 250), f"{v}", F("anton", 230), WHITE, c, "mm", shadow=18)
+        text_a(img, (W / 2, 400), sc.get("lbl", "PRISONERS CHOSE NEITHER SIDE"), fit_font("anton", 56, sc.get("lbl", ""), W - 140), (255, 215, 120), c, "mm", shadow=10)
+    ia = sc.get("india_at", 99)
+    if t > ia:
+        c = ease(clamp((t - ia) / 0.4)); fl = R.flag("IN", 70)
+        rect_a(img, (220, 450, W - 220, 545), (6, 10, 18), 0.8 * c, 24, (255, 160, 60), 3)
+        paste_a(img, fl, (250, 462), c); text_a(img, (W / 2 + 50, 497), sc.get("india", "SAILED WITH THE INDIAN FORCE"), fit_font("anton", 44, sc.get("india", ""), W - 600), WHITE, c, "mm")
+    sp = sc.get("split", []); ats = sc.get("s_at", [99] * len(sp))
+    for i, (cc, nn, lb) in enumerate(sp):
+        if t < ats[i]: continue
+        c = ease(clamp((t - ats[i]) / 0.4)); y = 1140 + i * 100
+        rect_a(img, (150, y, W - 150, y + 86), (6, 10, 18), 0.85 * c, 20)
+        fl = R.flag(cc, 60); paste_a(img, fl, (180, y + 13), c)
+        text_a(img, (300, y + 43), nn, F("anton", 64), (255, 215, 120), c, "lm")
+        text_a(img, (430, y + 43), lb, F("anton", 46), WHITE, c, "lm")
+    text_a(img, (W / 2, 1440), sc.get("src", "Source: IDSA · NNRC records · 3D: illustrative"), F("mono", 20), (220, 220, 225), 0.85, "mm")
+    chrome(img, tg)
+
+R.SCENE_FN.update({"kp_hook": sc_kp_hook, "kp_route": sc_kp_route, "kp_camp": sc_kp_camp, "kp_screen": sc_kp_screen, "kp_quote": sc_kp_quote, "kp_ship": sc_kp_ship})
+
+
 if __name__ == "__main__":
     R.main()
