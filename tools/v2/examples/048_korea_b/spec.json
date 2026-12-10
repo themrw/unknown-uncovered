@@ -1,0 +1,136 @@
+{
+ "format": "story",
+ "theme": "history",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: UN documents A/2641 & A/2642 · US State Dept (FRUS 1952–54) · IDSA · Korea Herald",
+ "ticker": "KOREA 1953 · INDIA'S FORGOTTEN MISSION",
+ "credits_from": [
+  "media/047_korea/credits.json"
+ ],
+ "voice_job": "048_main",
+ "scenes": [
+  {
+   "type": "kp_hook",
+   "bg": "media/047_korea/bigswitch_0.jpg",
+   "top": "22,000+",
+   "sub": "POWs REFUSED TO GO HOME",
+   "pows": "THEY DID NOT WANT TO RETURN",
+   "q": "WHO WILL HOLD THEM?",
+   "vo": "सत्ताईस जुलाई उन्नीस सौ तिरपन को कोरिया का युद्ध रुका, लेकिन बाईस हज़ार से ज़्यादा युद्धबंदी, अपने ही देश लौटने से इनकार कर रहे थे। और दोनों पक्ष, एक-दूसरे पर ज़रा भी भरोसा नहीं करते थे। तो सवाल था, कि इन क़ैदियों को संभालेगा कौन?",
+   "pow_at": 3.49,
+   "sides_at": 8.38,
+   "q_at": 11.97
+  },
+  {
+   "type": "kp_sides",
+   "arrow": false,
+   "inv": "1950–1953 · 3 YEARS OF WAR",
+   "top": "KOREAN WAR · 1950–1953",
+   "vo": "ये क़ैदी थे कोरिया के युद्ध के। तीन साल तक, दक्षिण कोरिया की तरफ़ से संयुक्त राष्ट्र और अमेरिका की फ़ौज लड़ी, और उत्तर कोरिया की तरफ़ से चीन की। इस लड़ाई में, दोनों तरफ़ के हज़ारों सैनिक, एक-दूसरे के क़ैदी बन गए।",
+   "inv_at": 1.95,
+   "un_at": 2.79,
+   "cn_at": 6.82,
+   "pow_at": 8.95
+  },
+  {
+   "type": "kp_route",
+   "top": "1953 · INDIA → KOREA",
+   "cards": [
+    [
+     "~6,000 INDIAN SOLDIERS",
+     "CUSTODIAN FORCE INDIA (CFI)"
+    ],
+    [
+     "CHAIRMAN: GEN. K.S. THIMAYYA",
+     "NEUTRAL NATIONS REPATRIATION COMMISSION"
+    ]
+   ],
+   "route_dur": 3.0,
+   "clat": 10.0,
+   "vo": "ये बड़ी ज़िम्मेदारी मिली भारत को, जिसे आज़ाद हुए अभी सिर्फ़ छह साल हुए थे। भारत के क़रीब छह हज़ार सैनिक कोरिया पहुँचे, और पूरे आयोग के अध्यक्ष बने, भारतीय सेना के जनरल के एस थिमैया।",
+   "route_at": 4.62,
+   "c_at": [
+    5.72,
+    8.39
+   ]
+  },
+  {
+   "type": "kp_camp",
+   "bg": "media/047_korea/pow_2.jpg",
+   "kicker": "NEUTRAL ZONE NEAR PANMUNJOM",
+   "fill_dur": 3.0,
+   "vo": "पानमुनजोम के पास, भारत ने हिंद नगर नाम का एक कैंप बसाया, जहाँ बाईस हज़ार नौ सौ उनसठ क़ैदी रखे गए। इनमें ज़्यादातर चीनी और उत्तर कोरियाई सैनिक थे।",
+   "fill_at": 0.6,
+   "count_at": 3.93,
+   "mix_at": 6.36
+  },
+  {
+   "type": "kp_screen",
+   "bg": "media/047_korea/korea_0.jpg",
+   "kicker": "INDIA'S RULE (GENEVA CONVENTION)",
+   "vo": "भारत का नियम था, कि किसी भी क़ैदी पर कोई ज़बरदस्ती नहीं होगी। हर क़ैदी से अकेले में पूछा जाता, कि वो कहाँ जाना चाहता है, और जो लौटना चाहता था, उसे उसके पक्ष को सौंप दिया जाता।",
+   "rule_at": 0.4,
+   "walk_at": 3.76,
+   "guard_at": 4.69,
+   "q_at": 5.66
+  },
+  {
+   "type": "kp_quote",
+   "bg": "media/047_korea/panmun_0.jpg",
+   "kicker": "US STATE DEPT RECORDS · JAN 1954",
+   "vo": "दबाव भी कम नहीं था। अमेरिकी दस्तावेज़ों में जनरल थिमैया के हवाले से दर्ज है, कि चीन के प्रधानमंत्री ने नेहरू जी से कहा था, ये क़ैदी हमारे हैं, आपके नहीं। फिर भी, तेईस जनवरी उन्नीस सौ चौवन को, क़रीब बाईस हज़ार सैनिक युद्धबंदी के दर्जे से आज़ाद हो गए।",
+   "doc_at": 1.21,
+   "stamp_at": 9.79
+  },
+  {
+   "type": "kp_ship",
+   "split": [
+    [
+     "KP",
+     "74",
+     "NORTH KOREAN"
+    ],
+    [
+     "CN",
+     "12",
+     "CHINESE"
+    ],
+    [
+     "KR",
+     "2",
+     "SOUTH KOREAN"
+    ]
+   ],
+   "bg": "media/047_korea/panmun_2.jpg",
+   "src": "Source: IDSA · NNRC records",
+   "frames": null,
+   "vo": "और अट्ठासी क़ैदी ऐसे थे, जो न उत्तर गए, न दक्षिण। वो भारतीय फ़ौज के साथ भारत आए। इनमें चौहत्तर उत्तर कोरियाई, बारह चीनी, और दो दक्षिण कोरियाई थे।",
+   "n_at": 0.3,
+   "india_at": 3.47,
+   "s_at": [
+    5.86,
+    7.4,
+    8.35
+   ]
+  },
+  {
+   "type": "kp_open",
+   "bg": "media/047_korea/pow_0.jpg",
+   "t1": "THE WORLD TRUSTED INDIA",
+   "t2": "DID YOU KNOW THIS?",
+   "vo": "सोचिए, आज़ादी के सिर्फ़ छह साल बाद, दुनिया की बड़ी ताक़तों ने अपने क़ैदियों की ज़िम्मेदारी भारत को सौंपी, और भारत ने बिना किसी ज़बरदस्ती के ये काम पूरा किया। क्या ये बात आपको पहले से पता थी? ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।",
+   "flag_at": 0.6,
+   "trust_at": 2.13,
+   "job_at": 9.47
+  }
+ ]
+}
