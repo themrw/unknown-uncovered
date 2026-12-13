@@ -1,0 +1,134 @@
+{
+ "format": "story",
+ "theme": "war",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: Walter Dorn, Journal of Military History (2013) · Bharat Rakshak (IAF history) · Tribune · Business Standard",
+ "ticker": "CONGO 1961 · IAF CANBERRAS · UN",
+ "credits_from": [
+  "media/049_congo/credits.json"
+ ],
+ "voice_job": "049_main",
+ "scenes": [
+  {
+   "type": "cg_hook",
+   "vo": "उन्नीस सौ इकसठ में, अफ़्रीका के एक अकेले जेट विमान ने, पूरे संयुक्त राष्ट्र को रोक दिया था। एक अमेरिकी अधिकारी ने कहा था, कि उन्होंने कभी नहीं सोचा था, एक विमान पूरे संयुक्त राष्ट्र को रोक देगा। तो इस जेट को रोकने कौन गया?",
+   "bg": "media/049_congo/fouga_1.jpg",
+   "stop_at": 3.34,
+   "quote_at": 5.58,
+   "q_at": 11.93
+  },
+  {
+   "type": "cg_map",
+   "vo": "ये कहानी है कांगो की। बेल्जियम से आज़ादी के बाद, कांगो का कटांगा प्रांत अलग होना चाहता था, और वहाँ शांति के लिए संयुक्त राष्ट्र की सेना तैनात थी। लेकिन कटांगा के एक अकेले फ़ूगा मजिस्टर जेट ने, संयुक्त राष्ट्र की सप्लाई ठप कर दी।",
+   "cards": [
+    [
+     "30 JUN 1960",
+     "CONGO INDEPENDENT FROM BELGIUM"
+    ],
+    [
+     "11 JUL 1960",
+     "KATANGA PROVINCE BREAKS AWAY"
+    ],
+    [
+     "1 FOUGA MAGISTER JET",
+     "PARALYSED UN SUPPLY EFFORTS"
+    ]
+   ],
+   "c_at": [
+    1.4,
+    3.69,
+    9.39
+   ],
+   "kat_at": 3.69,
+   "jet_at": 9.49
+  },
+  {
+   "type": "cg_route",
+   "vo": "तब संयुक्त राष्ट्र ने भारत से हमलावर विमान माँगे। नौ अक्टूबर उन्नीस सौ इकसठ को, भारतीय वायुसेना के छह कैनबरा बॉम्बर आगरा से उड़े, और हज़ारों किलोमीटर दूर, अफ़्रीका के बीचों-बीच कांगो पहुँचे।",
+   "cards": [
+    [
+     "6 × CANBERRA BOMBERS",
+     "No.5 SQUADRON 'TUSKERS', INDIAN AIR FORCE"
+    ]
+   ],
+   "route_at": 3.02,
+   "route_dur": 4.5,
+   "c_at": [
+    5.99
+   ]
+  },
+  {
+   "type": "cg_strike",
+   "vo": "छह दिसंबर उन्नीस सौ इकसठ को, भारतीय कैनबरा ने कटांगा के कोलवेज़ी हवाई अड्डे पर हमला किया। एक रिसर्च के मुताबिक़, ये संयुक्त राष्ट्र की इस वायुसेना का पहला हवाई हमला था। वहाँ खड़े विमान और कंट्रोल टॉवर निशाना बने।",
+   "cards": [
+    [
+     "ONUC'S FIRST AIRSTRIKE",
+     "WALTER DORN, JOURNAL OF MILITARY HISTORY (2013)"
+    ]
+   ],
+   "strike_at": 1.71,
+   "c_at": [
+    5.61
+   ]
+  },
+  {
+   "type": "cg_dummy",
+   "vo": "हमला करने वाले पायलटों को लगा, कि उन्होंने वो मशहूर जेट भी तबाह कर दिया है। लेकिन बाद में पता चला, कि वहाँ एक नक़ली डमी विमान खड़ा था। असली जेट, हमले से कुछ मिनट पहले ही उड़ चुका था।",
+   "hit_at": 1.0,
+   "dummy_at": 5.19,
+   "real_at": 8.33
+  },
+  {
+   "type": "bm_report",
+   "flag": null,
+   "bg": "media/049_congo/canberra_3.jpg",
+   "kicker": "WHAT HAPPENED NEXT",
+   "cards": [
+    [
+     "THE REAL JET",
+     "NEVER RETURNED TO COMBAT",
+     "good"
+    ],
+    [
+     "1962 · CHINA WAR",
+     "INDIA URGENTLY RECALLS ITS CANBERRAS",
+     "bad"
+    ]
+   ],
+   "why": "Source: Walter Dorn, Journal of Military History (2013)",
+   "vo": "पर उस जेट की कहानी यहीं ख़त्म हो गई। वो कटांगा से बाहर एक ठिकाने पर उतरा, और उसे फिर कभी लड़ाई में लौटने का मौक़ा नहीं मिला। और उन्नीस सौ बासठ में चीन से युद्ध के समय, भारत को अपने कैनबरा जल्द वापस बुलाने पड़े।",
+   "c_at": [
+    2.24,
+    7.57
+   ],
+   "why_at": 8.77
+  },
+  {
+   "type": "or_outro",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "DID YOU KNOW THIS?",
+     "WHITE"
+    ],
+    [
+     "IAF IN AFRICA · 1961",
+     "accent"
+    ]
+   ],
+   "vo": "क्या आप जानते थे, कि भारतीय वायुसेना ने, अफ़्रीका में संयुक्त राष्ट्र के लिए भी उड़ान भरी थी? ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।",
+   "bg": "media/049_congo/canberra_0.jpg"
+  }
+ ]
+}

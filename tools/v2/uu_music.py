@@ -321,6 +321,15 @@ if theme in ("orbit", "ocean", "forensic", "gold"):   # cinematic space thriller
         if ty == "mdp_why": hit(sc.get("q_at", 6) + 0.1, 0.6)
         if ty == "sj_hook": hit(sc.get("q_at", 6), 0.7)
         if ty == "kp_hook": hit(0.2, 0.7); hit(sc.get("sides_at", 3), 0.6); hit(sc.get("q_at", 8), 0.8)
+        if ty == "cg_hook": hit(0.2, 0.7); hit(sc.get("stop_at", 2), 0.6); hit(sc.get("q_at", 9), 0.8)
+        if ty == "cg_map": hit(sc.get("kat_at", 3), 0.6); hit(sc.get("jet_at", 6), 0.6)
+        if ty == "cg_route": hit(sc.get("route_at", 1), 0.5)
+        if ty == "cg_strike":
+            for p_ in range(2):
+                st_ = sc.get("strike_at", 2) + p_ * 2.6
+                add(music, boom(0.9, 50, 3, 2.5), ST[i] + st_ + 0.5, 0.8)
+                for j_ in range(10): add(music, boom(0.12, 180, 16, 1.5), ST[i] + st_ + 0.2 + j_ * 0.07, 0.22)
+        if ty == "cg_dummy": add(music, boom(0.9, 50, 3, 2.5), ST[i] + sc.get("hit_at", 1.5), 0.8); hit(sc.get("dummy_at", 5), 1.0); hit(sc.get("real_at", 8), 0.6)
         if ty == "kp_open": hit(0.2, 0.7); hit(sc.get("trust_at", 4), 0.6); hit(sc.get("job_at", 7), 0.8)
         if ty == "kp_sides": hit(sc.get("inv_at", 2), 0.9); hit(sc.get("un_at", 6), 0.5); hit(sc.get("cn_at", 9), 0.5)
         if ty == "kp_route": hit(sc.get("route_at", 1), 0.5)

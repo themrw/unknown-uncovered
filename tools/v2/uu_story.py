@@ -4923,5 +4923,247 @@ R.SCENE_FN.update({"kp_open": sc_kp_open})
 
 
 
+# ---------------------------------------------------------------- reel 045: Congo 1961, IAF Canberras (cg_*)
+_CG = {}
+def _cg_polys():
+    if "polys" not in _CG:
+        import json as _j
+        from shapely.geometry import shape, box as sbox
+        g = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "countries.geojson")))
+        polys = {}
+        for f in g["features"]:
+            try: sh = shape(f["geometry"])
+            except Exception: continue
+            if sh.intersects(sbox(-25, -40, 110, 50)): polys[f["properties"]["ADM0_A3"]] = sh
+        _CG["polys"] = polys
+    return _CG["polys"]
+
+def cg_map(img, view, key):
+    if ("map", key) not in _CG:
+        P, k = view; polys = _cg_polys()
+        lay = Image.new("RGBA", (W, H), (10, 14, 12, 255)); d = ImageDraw.Draw(lay)
+        for i in range(0, W, 60): d.line([(i, 0), (i, H)], fill=(18, 26, 22, 255), width=1)
+        for j in range(0, H, 60): d.line([(0, j), (W, j)], fill=(18, 26, 22, 255), width=1)
+        for a3, g in polys.items():
+            if a3 in ("IND", "COD"): continue
+            _mn_draw_geom(d, g, P, fill=(34, 38, 34, 255), outline=(66, 74, 66, 255), width=2)
+        if "COD" in polys: _mn_draw_geom(d, polys["COD"], P, fill=(70, 60, 28, 255), outline=(240, 200, 90, 255), width=4)
+        _mn_draw_geom(d, polys["IND"], P, fill=(30, 70, 52, 255), outline=(255, 160, 60, 255), width=4)
+        _CG[("map", key)] = lay
+    img.alpha_composite(_CG[("map", key)])
+
+def _cg_plane(kind, size, col):
+    key = ("pl", kind, size, col)
+    if key in _CG: return _CG[key]
+    S4 = size * 4; im = Image.new("RGBA", (S4, S4), (0, 0, 0, 0)); d = ImageDraw.Draw(im); c = col + (255,)
+    u = S4 / 100.0; P = lambda pts: [(x * u, y * u) for x, y in pts]
+    if kind == "canberra":   # nose up
+        d.ellipse([46 * u, 4 * u, 54 * u, 20 * u], fill=c)
+        d.rectangle([46 * u, 12 * u, 54 * u, 88 * u], fill=c)
+        d.polygon(P([(48, 36), (4, 48), (4, 56), (48, 52), (52, 52), (96, 56), (96, 48), (52, 36)]), fill=c)
+        for x in (28, 72): d.rounded_rectangle([(x - 4) * u, 34 * u, (x + 4) * u, 60 * u], int(3 * u), fill=c)
+        d.polygon(P([(48, 80), (30, 90), (30, 94), (50, 90), (70, 94), (70, 90), (52, 80)]), fill=c)
+    else:   # fouga, V-tail
+        d.ellipse([45 * u, 6 * u, 55 * u, 24 * u], fill=c)
+        d.rectangle([45 * u, 15 * u, 55 * u, 84 * u], fill=c)
+        d.polygon(P([(47, 40), (6, 52), (8, 58), (47, 54), (53, 54), (92, 58), (94, 52), (53, 40)]), fill=c)
+        d.ellipse([2 * u, 49 * u, 12 * u, 59 * u], fill=c); d.ellipse([88 * u, 49 * u, 98 * u, 59 * u], fill=c)
+        d.polygon(P([(48, 78), (30, 92), (33, 95), (50, 84), (67, 95), (70, 92), (52, 78)]), fill=c)
+    im = im.resize((size, size), Image.LANCZOS); _CG[key] = im
+    return im
+
+def _cg_rot(sprite, ang):
+    return sprite.rotate(ang, expand=True, resample=Image.BICUBIC)
+
+def _cg_boom(img, x, y, r, a):
+    if a <= 0: return
+    g = Image.new("RGBA", (int(r * 4), int(r * 4)), (0, 0, 0, 0)); gd = ImageDraw.Draw(g); c = r * 2
+    gd.ellipse([c - r * 1.6, c - r * 1.6, c + r * 1.6, c + r * 1.6], fill=(255, 120, 30, int(90 * a)))
+    gd.ellipse([c - r, c - r, c + r, c + r], fill=(255, 170, 60, int(200 * a)))
+    gd.ellipse([c - r * 0.5, c - r * 0.5, c + r * 0.5, c + r * 0.5], fill=(255, 240, 200, int(255 * a)))
+    img.alpha_composite(g.filter(ImageFilter.GaussianBlur(r * 0.25)), (int(x - c), int(y - c)))
+
+def _cg_kicker(img, sc, t, y=255):
+    text_a(img, (W / 2, y), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 30, sc.get("kicker", ""), W - 120), T["accent"], 0.95, "mm", shadow=4)
+
+def sc_cg_hook(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.66); A = T["accent"]; R_ = T["alert"]; UN = (90, 170, 255)
+    text_a(img, (W / 2, 290), "1961", F("anton", 200), A, 1.0, "mm", shadow=16)
+    text_a(img, (W / 2, 430), sc.get("sub", "1 JET vs THE WHOLE UN"), fit_font("anton", 78, sc.get("sub", ""), W - 120), WHITE, 1.0, "mm", shadow=12)
+    # jet sweeping across
+    x = -200 + (W + 400) * ((t * 0.22) % 1.0); y = 640 + 30 * math.sin(t * 2)
+    jt = _cg_rot(_cg_plane("fouga", 230, (235, 235, 240)), -90); paste_a(img, jt, (x - jt.width / 2, y - jt.height / 2), 1.0)
+    for j in range(6): rect_a(img, (x - 200 - j * 60, y - 3, x - 130 - j * 60, y + 3), (255, 255, 255), 0.35 - j * 0.05, 3)
+    # UN blue helmets, greyed as jet passes
+    for j in range(24):
+        px = 120 + (j % 12) * 72; py = 840 + (j // 12) * 110
+        stop = t > sc.get("stop_at", 2.0)
+        col = (110, 115, 125) if stop else UN
+        paste_a(img, _kp_person(90, col), (px, py), 0.9)
+    if t > sc.get("stop_at", 2.0):
+        c = ease(clamp((t - sc.get("stop_at", 2.0)) / 0.4))
+        text_a(img, (W / 2, 1100), "UN OPERATIONS: STOPPED", F("anton", 64), R_, c, "mm", shadow=8)
+    qa = sc.get("quote_at", 99)
+    if t > qa:
+        c = ease(clamp((t - qa) / 0.4)) * (1 - ease(clamp((t - sc.get("q_at", 99)) / 0.3)))
+        rect_a(img, (70, 1170, W - 70, 1420), (8, 10, 14), 0.9 * c, 22, A, 3)
+        text_a(img, (W / 2, 1240), "“ONE PLANE WOULD STOP THE UNITED STATES", fit_font("anton", 46, "“ONE PLANE WOULD STOP THE UNITED STATES", W - 200), WHITE, c, "mm")
+        text_a(img, (W / 2, 1300), "AND THE WHOLE UNITED NATIONS”", F("anton", 46), WHITE, c, "mm")
+        text_a(img, (W / 2, 1375), "— US State Dept official, 1961 (Dorn, JMH 2013)", F("mono", 24), A, c, "mm")
+    qa2 = sc.get("q_at", 99)
+    if t > qa2:
+        c = ease(clamp((t - qa2) / 0.4)); s_ = 1 + 0.04 * math.sin(t * 5)
+        rect_a(img, (150, 1230, W - 150, 1370), (40, 8, 6), 0.9 * c, 26, R_, 4)
+        text_a(img, (W / 2, 1300), sc.get("q", "WHO WENT TO STOP IT?"), F("anton", int(76 * s_)), WHITE, c, "mm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def _cg_cards(img, t, cards, ats, y0=1130, step=150, col=None):
+    col = col or T["accent"]
+    for i, (big, small) in enumerate(cards):
+        if t < ats[i]: continue
+        c = ease(clamp((t - ats[i]) / 0.5)); y = y0 + i * step
+        rect_a(img, (70 + 60 * (1 - c), y, W - 70, y + 132), (6, 8, 10), 0.9 * c, 22, col, 3)
+        text_a(img, (110 + 60 * (1 - c), y + 48), big, fit_font("anton", 56, big, W - 220), WHITE, c, "lm")
+        text_a(img, (110 + 60 * (1 - c), y + 102), small, fit_font("mono", 26, small, W - 220), col, c, "lm")
+
+def sc_cg_map(img, sc, t, D, tg, k):
+    V = mn_view(sc.get("clon", 23.0), sc.get("clat", -11.0), sc.get("span", 46.0)); P, kk = V
+    cg_map(img, V, "cg_africa"); A = T["accent"]; R_ = T["alert"]
+    _mn_label(img, P(22.5, 0.5), "CONGO", (250, 215, 120), 0.95, 60)
+    ka = sc.get("kat_at", 99)
+    if t > ka:
+        c = ease(clamp((t - ka) / 0.5)); x, y = P(26.0, -10.2)
+        rr = 60 + 10 * math.sin(t * 5)
+        ImageDraw.Draw(img).ellipse([x - rr, y - rr, x + rr, y + rr], outline=R_ + (int(230 * c),), width=6)
+        text_a(img, (x + 80, y + 10), "KATANGA", F("anton", 54), R_, c, "lm", shadow=8)
+    ja = sc.get("jet_at", 99)
+    if t > ja:
+        c = ease(clamp((t - ja) / 0.5)); x0, y0 = P(26.0, -10.2); ang = (t - ja) * 1.6
+        jx, jy = x0 + 150 * math.cos(ang), y0 + 110 * math.sin(ang)
+        jt = _cg_rot(_cg_plane("fouga", 120, (255, 120, 100)), -math.degrees(ang) - 180); paste_a(img, jt, (jx - jt.width / 2, jy - jt.height / 2), c)
+    text_a(img, (W / 2, 250), sc.get("top", "CONGO · 1960–1961"), F("anton", 74), A, 1.0, "mm", shadow=10)
+    _cg_cards(img, t, sc.get("cards", []), sc.get("c_at", [99] * 3), y0=1010, step=140)
+    chrome(img, tg)
+
+CG_ROUTE = [(78.0, 27.18), (70.07, 22.47), (58.0, 18.0), (45.03, 12.8), (40.0, 5.0), (36.82, -1.29), (26.0, -3.0), (15.31, -4.33)]
+def sc_cg_route(img, sc, t, D, tg, k):
+    V = mn_view(sc.get("clon", 47.0), sc.get("clat", 1.0), sc.get("span", 74.0)); P, kk = V
+    cg_map(img, V, "cg_wide"); d = ImageDraw.Draw(img); A = T["accent"]; O = (255, 160, 60)
+    _mn_label(img, P(79.0, 21.0), "INDIA", (255, 190, 110), 0.9, 52)
+    _mn_label(img, P(22.5, -1.0), "CONGO", (250, 215, 120), 0.9, 46)
+    ra = sc.get("route_at", 1.0); f = ease_io(clamp((t - ra) / sc.get("route_dur", 4.5)))
+    pts = [P(*q) for q in CG_ROUTE]; L = [0.0]
+    for a_, b_ in zip(pts, pts[1:]): L.append(L[-1] + math.hypot(b_[0] - a_[0], b_[1] - a_[1]))
+    tgt = L[-1] * f; path = [pts[0]]; ang = 0
+    for i in range(1, len(pts)):
+        if L[i] <= tgt: path.append(pts[i])
+        else:
+            u = (tgt - L[i - 1]) / max(1e-6, L[i] - L[i - 1]); path.append((pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u))
+            ang = math.atan2(pts[i][1] - pts[i - 1][1], pts[i][0] - pts[i - 1][0]); break
+    if f > 0:
+        for j in range(0, len(path) - 1): d.line([path[j], path[j + 1]], fill=O + (255,), width=6)
+        for q, nm in zip(CG_ROUTE, ["AGRA", "JAMNAGAR", "", "ADEN", "", "NAIROBI", "", "LEOPOLDVILLE"]):
+            x, y = P(*q)
+            if nm and math.hypot(x - pts[0][0], y - pts[0][1]) <= tgt + 2:
+                glow_dot(img, x, y, 9, O, 1.0); text_a(img, (x + 16, y - 20), nm, F("mono", 24), WHITE, 0.9, "lm", shadow=4)
+        if f < 1:
+            x, y = path[-1]; pl = _cg_rot(_cg_plane("canberra", 80, (235, 240, 245)), -math.degrees(ang) - 90)
+            paste_a(img, pl, (x - pl.width / 2, y - pl.height / 2), 1.0)
+    text_a(img, (W / 2, 250), sc.get("top", "9 OCT 1961 · AGRA → CONGO"), fit_font("anton", 70, sc.get("top", ""), W - 120), O, 1.0, "mm", shadow=10)
+    _cg_cards(img, t, sc.get("cards", []), sc.get("c_at", [99] * 3), y0=1150, step=145, col=O)
+    text_a(img, (W / 2, 1440), "Route as per Bharat Rakshak · India's official boundary", F("mono", 20), (160, 170, 165), 0.8, "mm")
+    chrome(img, tg)
+
+def _cg_airfield():
+    if "field" in _CG: return _CG["field"]
+    rng = np.random.default_rng(4)
+    base = np.zeros((H, W, 3), np.uint8); base[:] = (46, 58, 34)
+    noise = rng.integers(-12, 12, (H // 8, W // 8, 1)).astype(np.int16)
+    noise = np.kron(noise, np.ones((8, 8, 1), np.int16))
+    base = np.clip(base.astype(np.int16) + noise, 0, 255).astype(np.uint8)
+    im = Image.fromarray(base).convert("RGBA"); d = ImageDraw.Draw(im)
+    d.rectangle([420, 0, 640, H], fill=(70, 72, 74, 255))
+    for y in range(40, H, 160): d.rectangle([525, y, 535, y + 80], fill=(220, 220, 210, 255))
+    d.rectangle([660, 600, 980, 1150], fill=(88, 90, 92, 255)); d.rectangle([640, 700, 660, 760], fill=(80, 82, 84, 255))
+    d.rectangle([860, 1180, 960, 1260], fill=(150, 140, 120, 255)); d.rectangle([880, 1150, 940, 1180], fill=(120, 110, 95, 255))
+    _CG["field"] = im
+    return im
+
+CG_PARKED = [(720, 680, "canberra"), (860, 700, "canberra"), (740, 880, "fouga"), (880, 900, "canberra"), (760, 1060, "canberra")]
+
+def sc_cg_strike(img, sc, t, D, tg, k):
+    img.alpha_composite(_cg_airfield()); A = T["accent"]; R_ = T["alert"]
+    sa = sc.get("strike_at", 2.0)
+    hit = [False] * len(CG_PARKED)
+    for p_ in range(2):
+        st = sa + p_ * 2.6; g = (t - st) / 1.6
+        for j, (px, py, kind) in enumerate(CG_PARKED):
+            th = st + (1 - (py - 100) / (H + 300)) * 1.6
+            if t > th + 0.15 and (j % 2 == p_ or p_ == 1): hit[j] = True
+    for j, (px, py, kind) in enumerate(CG_PARKED):
+        sp = _cg_plane("canberra" if kind == "canberra" else "fouga", 120, (60, 64, 60) if hit[j] else (180, 185, 180))
+        paste_a(img, sp, (px - 60, py - 60), 1.0)
+    # booms
+    for p_ in range(2):
+        st = sa + p_ * 2.6
+        for j, (px, py, kind) in enumerate(CG_PARKED):
+            if not (j % 2 == p_ or p_ == 1): continue
+            th = st + (1 - (py - 100) / (H + 300)) * 1.6 + 0.15
+            if th < t < th + 1.2: _cg_boom(img, px, py, 50, 1 - (t - th) / 1.2)
+        if st < t < st + 1.6 and p_ == 0:
+            th = st + (1 - (1220 - 100) / (H + 300)) * 1.6 + 0.15
+            if th < t < th + 1.2: _cg_boom(img, 910, 1220, 70, 1 - (t - th) / 1.2)
+    # flying canberras with tracers
+    for p_ in range(2):
+        st = sa + p_ * 2.6; g = (t - st) / 1.6
+        if 0 <= g <= 1:
+            y = H + 150 - (H + 300) * g
+            for dx in (-80, 80):
+                x = 800 + dx; pl = _cg_plane("canberra", 190, (230, 235, 240))
+                paste_a(img, pl, (x - 95, y - 95), 1.0)
+                for j in range(5): rect_a(img, (x - 3, y - 140 - j * 60, x + 3, y - 110 - j * 60), (255, 220, 120), 0.9, 3)
+    rect_a(img, (0, 0, W, 330), (0, 0, 0), 0.45, 0)
+    text_a(img, (W / 2, 245), sc.get("top", "6 DEC 1961 · KOLWEZI, KATANGA"), fit_font("anton", 68, sc.get("top", ""), W - 120), A, 1.0, "mm", shadow=10)
+    _cg_cards(img, t, sc.get("cards", []), sc.get("c_at", [99] * 3), y0=1290, step=145)
+    text_a(img, (W / 2, 1440), "Illustration", F("mono", 20), (200, 205, 200), 0.8, "mm")
+    chrome(img, tg)
+
+def sc_cg_dummy(img, sc, t, D, tg, k):
+    img.alpha_composite(_cg_airfield()); A = T["accent"]; R_ = T["alert"]; G = (90, 230, 150)
+    rect_a(img, (0, 0, W, H), (0, 0, 0), 0.35, 0)
+    ha = sc.get("hit_at", 1.5); da = sc.get("dummy_at", 5.0); ra = sc.get("real_at", 8.0)
+    x, y = W / 2, 820
+    sp = _cg_plane("fouga", 420, (200, 200, 205) if t < ha + 0.2 else (70, 72, 70))
+    paste_a(img, sp, (x - 210, y - 210), 1.0)
+    if t < ha:
+        rr = 240 - 60 * clamp(t / ha); d = ImageDraw.Draw(img)
+        d.ellipse([x - rr, y - rr, x + rr, y + rr], outline=R_ + (230,), width=6)
+        d.line([(x - rr - 40, y), (x + rr + 40, y)], fill=R_ + (230,), width=4); d.line([(x, y - rr - 40), (x, y + rr + 40)], fill=R_ + (230,), width=4)
+        text_a(img, (W / 2, 1120), "TARGET: THE FOUGA JET?", F("anton", 60), WHITE, 1.0, "mm", shadow=8)
+    if ha < t < ha + 1.4: _cg_boom(img, x, y, 140, 1 - (t - ha) / 1.4)
+    if t > ha + 0.6 and t < da:
+        text_a(img, (W / 2, 1120), "“DESTROYED”", F("anton", 90), G, ease(clamp((t - ha - 0.6) / 0.4)), "mm", shadow=8)
+    if t > da:
+        c = ease(clamp((t - da) / 0.3)); st = Image.new("RGBA", (700, 200), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+        sd.rounded_rectangle([5, 5, 695, 195], 20, outline=R_ + (255,), width=10, fill=(40, 6, 6, 220))
+        sd.text((350, 78), "DUMMY!", font=F("anton", 110), fill=R_ + (255,), anchor="mm")
+        sd.text((350, 160), "A FAKE DECOY PLANE", font=F("anton", 44), fill=(255, 255, 255, 255), anchor="mm")
+        st = st.rotate(-8, expand=True, resample=Image.BICUBIC); s_ = 1.3 - 0.3 * c
+        st = st.resize((int(st.width * s_), int(st.height * s_)), Image.LANCZOS); paste_a(img, st, (W / 2 - st.width / 2, 1110 - st.height / 2), c)
+    if t > ra:
+        g = clamp((t - ra) / 3.0); jx = 140 + 900 * g; jy = 560 - 220 * g
+        jt = _cg_rot(_cg_plane("fouga", 150, (255, 225, 120)), -70); paste_a(img, jt, (jx - jt.width / 2, jy - jt.height / 2), 1.0)
+        for j in range(6): rect_a(img, (jx - 60 - j * 50, jy + 14 + j * 12, jx - 20 - j * 50, jy + 20 + j * 12), (255, 255, 255), 0.4 - j * 0.06, 3)
+        c = ease(clamp((t - ra) / 0.4))
+        rect_a(img, (110, 1300, W - 110, 1420), (8, 10, 14), 0.9 * c, 22, (255, 225, 120), 3)
+        text_a(img, (W / 2, 1360), sc.get("real", "REAL JET: TOOK OFF MINUTES EARLIER"), fit_font("anton", 52, sc.get("real", ""), W - 280), WHITE, c, "mm")
+    rect_a(img, (0, 0, W, 330), (0, 0, 0), 0.45, 0)
+    text_a(img, (W / 2, 245), sc.get("top", "THE TWIST"), F("anton", 80), A, 1.0, "mm", shadow=10)
+    text_a(img, (W / 2, 1460), "Source: Walter Dorn, Journal of Military History, 2013 · Illustration", F("mono", 20), (200, 205, 200), 0.8, "mm")
+    chrome(img, tg)
+
+R.SCENE_FN.update({"cg_hook": sc_cg_hook, "cg_map": sc_cg_map, "cg_route": sc_cg_route, "cg_strike": sc_cg_strike, "cg_dummy": sc_cg_dummy})
+
+
 if __name__ == "__main__":
     R.main()
