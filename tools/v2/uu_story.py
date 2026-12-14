@@ -5247,7 +5247,8 @@ def sc_sp_ai(img, sc, t, D, tg, k):
 def sc_sp_ladder(img, sc, t, D, tg, k):
     cine_bg(img, sc, t, D, k, dark=0.8); A = T["accent"]; _sp_hud(img, t); _sp_kicker(img, sc, t)
     rows = sc.get("rows", []); ats = sc.get("r_at", [99] * len(rows))
-    for i, (rank, name, cc, rev) in enumerate(rows):
+    for i, row in enumerate(rows):
+        rank, name, cc, rev = row[:4]
         y = 340 + i * 205; at = ats[i]
         col = SP_IN if cc == "IN" else SP_US
         if t < at:

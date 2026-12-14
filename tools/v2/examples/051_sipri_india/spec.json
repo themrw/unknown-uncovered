@@ -1,0 +1,202 @@
+{
+ "format": "story",
+ "theme": "missile",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: SIPRI Top 100 (7 Dec 2026) · Ministry of Defence / PIB",
+ "ticker": "INDIA IN SIPRI TOP 100 · DEFENCE",
+ "credits_from": [
+  "media/050_arms/credits.json"
+ ],
+ "scenes": [
+  {
+   "type": "sp_hook",
+   "bg": "media/050_arms/akash_1.jpg",
+   "top": "TOP 100 ARMS MAKERS",
+   "sub": "3 INDIAN COMPANIES",
+   "tags": [
+    "INDIA",
+    "INDIA",
+    "INDIA"
+   ],
+   "tricolor": true,
+   "age": "2 OF THEM AHEAD OF THE NEW AI FIRMS",
+   "q": "WHICH ONES?",
+   "vo": "दुनिया की सौ सबसे बड़ी हथियार कंपनियों की नई लिस्ट आई है, और इसमें भारत की तीन कंपनियाँ हैं। हैरानी ये है, कि भारत की दो कंपनियाँ, अमेरिका की उन नई एआई कंपनियों से भी आगे हैं, जिनकी आज पूरी दुनिया में चर्चा है। कौन सी हैं ये भारतीय कंपनियाँ?",
+   "age_at": 5.67,
+   "q_at": 12.73
+  },
+  {
+   "type": "sp_ladder",
+   "bg": "media/050_arms/akash_0.jpg",
+   "kicker": "SIPRI TOP 100 · 7 DEC 2026 · INDIA",
+   "ai_tag": false,
+   "rows": [
+    [
+     96,
+     "MAZAGON DOCK",
+     "IN",
+     "$1.27B",
+     "IN LIST SINCE 2022"
+    ],
+    [
+     62,
+     "BHARAT ELECTRONICS",
+     "IN",
+     "$2.70B",
+     "+11%"
+    ],
+    [
+     48,
+     "HINDUSTAN AERONAUTICS",
+     "IN",
+     "$4.01B",
+     "INDIA'S NO.1"
+    ]
+   ],
+   "note": "INDIA'S 3 FIRMS: $8 BILLION, UP 7.7%",
+   "vo": "सिपरी की ये लिस्ट, सात दिसंबर दो हज़ार छब्बीस को आई। छियानवे नंबर पर है मझगाँव डॉक, जो दो हज़ार बाईस में पहली बार इस लिस्ट में आई। बासठवें नंबर पर है भारत इलेक्ट्रॉनिक्स, जिसकी कमाई ग्यारह प्रतिशत बढ़ी। और अड़तालीसवें नंबर पर है हिंदुस्तान एयरोनॉटिक्स, भारत की सबसे बड़ी हथियार कंपनी।",
+   "r_at": [
+    3.44,
+    8.51,
+    13.38
+   ],
+   "note_at": 16.93
+  },
+  {
+   "type": "sp_ladder",
+   "bg": "media/050_arms/drone_1.jpg",
+   "kicker": "SIPRI TOP 100 · 2025 RANKS",
+   "rows": [
+    [
+     48,
+     "HINDUSTAN AERONAUTICS",
+     "IN",
+     "$4.01B"
+    ],
+    [
+     62,
+     "BHARAT ELECTRONICS",
+     "IN",
+     "$2.70B"
+    ],
+    [
+     80,
+     "ANDURIL",
+     "US",
+     "$1.98B"
+    ],
+    [
+     93,
+     "PALANTIR",
+     "US",
+     "$1.37B"
+    ]
+   ],
+   "note": "HAL & BEL: AHEAD OF BOTH AI FIRMS",
+   "vo": "इसी लिस्ट में पहली बार, दो अमेरिकी एआई कंपनियाँ भी आईं, ऐंडुरिल अस्सीवें और पैलंटिर तिरानवे नंबर पर। इनकी चर्चा पूरी दुनिया में है, लेकिन हिंदुस्तान एयरोनॉटिक्स और भारत इलेक्ट्रॉनिक्स, दोनों इनसे ऊपर हैं।",
+   "r_at": [
+    8.46,
+    10.32,
+    3.59,
+    4.87
+   ],
+   "note_at": 11.96
+  },
+  {
+   "type": "sp_bars",
+   "bg": "media/050_arms/akash_1.jpg",
+   "kicker": "INDIA'S DEFENCE EXPORTS · MINISTRY OF DEFENCE",
+   "big": "₹38,424 CR",
+   "big_lbl": "RECORD EXPORTS · FY 2025-26",
+   "bars": [
+    [
+     "2013-14",
+     686,
+     "₹686 CR"
+    ],
+    [
+     "2024-25",
+     23622,
+     "₹23,622 CR"
+    ],
+    [
+     "2025-26",
+     38424,
+     "₹38,424 CR"
+    ]
+   ],
+   "stamp": "+62.66% IN ONE YEAR",
+   "src": "Source: Ministry of Defence / PIB, 2 Apr 2026",
+   "vo": "और भारत की असली ताक़त है, उसकी रफ़्तार। रक्षा मंत्रालय के मुताबिक़, भारत का रक्षा निर्यात, सिर्फ़ एक साल में बासठ प्रतिशत से ज़्यादा बढ़कर, अड़तीस हज़ार चार सौ चौबीस करोड़ रुपये के रिकॉर्ड पर पहुँच गया। दो हज़ार तेरह-चौदह में, ये सिर्फ़ छह सौ छियासी करोड़ रुपये था।",
+   "big_at": 6.93,
+   "b_at": [
+    12.72,
+    6.23,
+    6.93
+   ],
+   "stamp_at": 6.93
+  },
+  {
+   "type": "sp_bars",
+   "bg": "media/050_arms/drone_0.jpg",
+   "kicker": "INDIA'S DEFENCE PRODUCTION · MINISTRY OF DEFENCE",
+   "big": "₹1.78 LAKH CR",
+   "big_lbl": "RECORD PRODUCTION · FY 2025-26",
+   "bars": [
+    [
+     "2013-14",
+     43746,
+     "₹43,746 CR"
+    ],
+    [
+     "2020-21",
+     84643,
+     "₹84,643 CR"
+    ],
+    [
+     "2025-26",
+     178000,
+     "₹1.78 LAKH CR"
+    ]
+   ],
+   "stamp": "~4× SINCE 2013-14",
+   "src": "Source: Ministry of Defence / PIB, 17 Jun 2026",
+   "vo": "और देश में हथियारों का उत्पादन भी, दो हज़ार पच्चीस-छब्बीस में, एक लाख अठहत्तर हज़ार करोड़ रुपये के रिकॉर्ड पर पहुँचा, जो दो हज़ार तेरह-चौदह के मुक़ाबले क़रीब चार गुना है।",
+   "big_at": 0.3,
+   "b_at": [
+    7.56,
+    8.26,
+    3.94
+   ],
+   "stamp_at": 9.6
+  },
+  {
+   "type": "or_outro",
+   "bg": "media/050_arms/akash_0.jpg",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "DID YOU KNOW THIS?",
+     "WHITE"
+    ],
+    [
+     "INDIA IN TOP 100",
+     "accent"
+    ]
+   ],
+   "vo": "क्या आपको पता था, कि भारत की कंपनियाँ, दुनिया की सौ सबसे बड़ी हथियार कंपनियों में शामिल हैं? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ],
+ "voice_job": "051_main"
+}
