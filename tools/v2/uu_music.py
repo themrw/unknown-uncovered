@@ -321,6 +321,14 @@ if theme in ("orbit", "ocean", "forensic", "gold"):   # cinematic space thriller
         if ty == "mdp_why": hit(sc.get("q_at", 6) + 0.1, 0.6)
         if ty == "sj_hook": hit(sc.get("q_at", 6), 0.7)
         if ty == "kp_hook": hit(0.2, 0.7); hit(sc.get("sides_at", 3), 0.6); hit(sc.get("q_at", 8), 0.8)
+        if ty == "sp_hook": hit(0.2, 0.7); hit(sc.get("age_at", 6), 0.7); hit(sc.get("q_at", 10), 0.8)
+        if ty == "sp_record": hit(0.3, 0.6); hit(sc.get("bars_at", 4), 0.5); hit(sc.get("stamp_at", 8), 0.9)
+        if ty == "sp_ai":
+            for a_ in sc.get("c_at", []): hit(a_, 0.8)
+        if ty == "sp_ladder":
+            for a_ in sc.get("r_at", []): add(music, boom(0.5, 60, 5, 2), ST[i] + a_, 0.5)
+            hit(sc.get("note_at", 12), 0.8)
+        if ty == "sp_race": hit(sc.get("race_at", 1), 0.5); hit(sc.get("cmp_at", 9), 0.9)
         if ty == "cg_hook": hit(0.2, 0.7); hit(sc.get("stop_at", 2), 0.6); hit(sc.get("q_at", 9), 0.8)
         if ty == "cg_map": hit(sc.get("kat_at", 3), 0.6); hit(sc.get("jet_at", 6), 0.6)
         if ty == "cg_route": hit(sc.get("route_at", 1), 0.5)

@@ -4801,7 +4801,7 @@ def sc_kp_quote(img, sc, t, D, tg, k):
     pd.text((40, 30), sc.get("doc", "TELEGRAM · 15 JAN 1954"), font=F("mono", 30), fill=(90, 70, 50, 255))
     q = sc.get("quote", "“THEY ARE OUR PRISONERS,|NOT YOURS.”").split("|")
     shown = typed("\n".join(q), prog(t, da + 0.6, da + 3.0)).split("\n")
-    for j, ln in enumerate(shown): pd.text((450, 230 + j * 110), ln, font=F("anton", 84), fill=(30, 26, 22, 255), anchor="mm")
+    for j, ln in enumerate(shown): pd.text((450, 230 + j * 110), ln, font=fit_font("anton", 84, max(q, key=len), 820), fill=(30, 26, 22, 255), anchor="mm")
     pd.text((450, 500), sc.get("who", "— Chou En-lai to Nehru (as reported by Gen. Thimayya)"), font=F("mono", 24), fill=(90, 70, 50, 255), anchor="mm")
     paper = paper.rotate(2.5 * (1 - c) - 1.5, expand=True, resample=Image.BICUBIC)
     paste_a(img, paper, (W / 2 - paper.width / 2, 360 + 80 * (1 - c)), c)
@@ -5163,6 +5163,129 @@ def sc_cg_dummy(img, sc, t, D, tg, k):
     chrome(img, tg)
 
 R.SCENE_FN.update({"cg_hook": sc_cg_hook, "cg_map": sc_cg_map, "cg_route": sc_cg_route, "cg_strike": sc_cg_strike, "cg_dummy": sc_cg_dummy})
+
+
+# ---------------------------------------------------------------- reel 046: SIPRI Top 100, AI arms companies (sp_*)
+SP_IN = (255, 160, 60); SP_US = (110, 170, 255)
+def _sp_kicker(img, sc, t, y=255):
+    text_a(img, (W / 2, y), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 30, sc.get("kicker", ""), W - 120), T["accent"], 0.95, "mm", shadow=4)
+
+def _sp_hud(img, t, a=1.0):
+    d = ImageDraw.Draw(img); c = T["accent"] + (int(90 * a),)
+    for x0, y0, sx, sy in ((40, 330, 1, 1), (W - 40, 330, -1, 1), (40, 1440, 1, -1), (W - 40, 1440, -1, -1)):
+        d.line([(x0, y0), (x0 + 70 * sx, y0)], fill=c, width=4); d.line([(x0, y0), (x0, y0 + 70 * sy)], fill=c, width=4)
+    yy = 330 + (t * 260) % 1110; d.line([(40, yy), (W - 40, yy)], fill=T["accent"] + (int(40 * a),), width=2)
+
+def sc_sp_hook(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.7); A = T["accent"]; R_ = T["alert"]; _sp_hud(img, t)
+    text_a(img, (W / 2, 290), sc.get("top", "TOP 100 ARMS MAKERS"), fit_font("anton", 100, sc.get("top", ""), W - 100), WHITE, 1.0, "mm", shadow=14)
+    text_a(img, (W / 2, 410), sc.get("sub", "2 SURPRISE NEWCOMERS"), F("anton", 76), A, 1.0, "mm", shadow=10)
+    for i in range(2):
+        x0 = 110 + i * 450; y0 = 520; c = 1.0; pul = 0.5 + 0.5 * math.sin(t * 3 + i)
+        rect_a(img, (x0, y0, x0 + 410, y0 + 520), (8, 10, 16), 0.86, 26, A, 3)
+        text_a(img, (x0 + 205, y0 + 210), "?", F("anton", 260), (255, 255, 255), 0.55 + 0.45 * pul, "mm", shadow=10)
+        tag = ("AI", "</>")[i]
+        rect_a(img, (x0 + 135, y0 + 380, x0 + 275, y0 + 460), A, 0.9, 16)
+        text_a(img, (x0 + 205, y0 + 420), tag, F("anton", 56), (10, 10, 14), 1.0, "mm")
+    aa = sc.get("age_at", 99)
+    if t > aa:
+        c = ease(clamp((t - aa) / 0.4))
+        rect_a(img, (110, 1080, W - 110, 1190), (40, 8, 6), 0.9 * c, 22, R_, 3)
+        text_a(img, (W / 2, 1135), sc.get("age", "ONE IS ONLY 9 YEARS OLD"), F("anton", 60), WHITE, c, "mm")
+    qa = sc.get("q_at", 99)
+    if t > qa:
+        c = ease(clamp((t - qa) / 0.4)); s_ = 1 + 0.04 * math.sin(t * 5)
+        text_a(img, (W / 2, 1300), sc.get("q", "WHO ARE THEY? WHERE IS INDIA?"), fit_font("anton", int(68 * s_), sc.get("q", ""), W - 120), A, c, "mm", shadow=10)
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def sc_sp_record(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.72); A = T["accent"]; _sp_hud(img, t); _sp_kicker(img, sc, t)
+    g = ease_io(clamp(t / sc.get("count_dur", 3.0))); v = 766 * (0.62 + 0.38 * g)
+    text_a(img, (W / 2, 470), f"${v:,.0f}", F("anton", 230), WHITE, 1.0, "mm", shadow=16)
+    text_a(img, (W / 2, 620), "BILLION", F("anton", 90), A, 1.0, "mm", shadow=10)
+    text_a(img, (W / 2, 720), sc.get("lbl", "ARMS SALES OF THE TOP 100 · 2025"), fit_font("anton", 48, sc.get("lbl", ""), W - 160), (225, 228, 235), 1.0, "mm", shadow=8)
+    ba = sc.get("bars_at", 99)
+    if t > ba:
+        c = ease(clamp((t - ba) / 0.4)); gg = ease_io(clamp((t - ba) / 1.2))
+        for i, (yr, val, col) in enumerate((("2024", 679, (150, 155, 165)), ("2025", 766, A))):
+            y = 860 + i * 150; bw = (W - 420) * val / 766 * gg
+            text_a(img, (110, y + 45), yr, F("anton", 56), WHITE, c, "lm")
+            rect_a(img, (260, y, 260 + bw, y + 90), col, c, 14)
+            text_a(img, (280 + bw, y + 45), f"${val}B", F("anton", 52), WHITE, c, "lm", shadow=6)
+    sa = sc.get("stamp_at", 99)
+    if t > sa:
+        c = ease(clamp((t - sa) / 0.3)); st = Image.new("RGBA", (600, 170), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+        sd.rounded_rectangle([5, 5, 595, 165], 20, outline=(255, 90, 80, 255), width=9, fill=(40, 6, 6, 220))
+        sd.text((300, 85), "NEW RECORD", font=F("anton", 96), fill=(255, 90, 80, 255), anchor="mm")
+        st = st.rotate(-6, expand=True, resample=Image.BICUBIC); s_ = 1.3 - 0.3 * c
+        st = st.resize((int(st.width * s_), int(st.height * s_)), Image.LANCZOS); paste_a(img, st, (W / 2 - st.width / 2, 1260 - st.height / 2), c)
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def sc_sp_ai(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.75); A = T["accent"]; G = (90, 230, 150); _sp_hud(img, t); _sp_kicker(img, sc, t)
+    cards = sc.get("cards", []); ats = sc.get("c_at", [99] * len(cards))
+    for i, (name, rank, rev, pct, note) in enumerate(cards):
+        if t < ats[i]: continue
+        c = ease(clamp((t - ats[i]) / 0.5)); g = ease_io(clamp((t - ats[i] - 0.3) / 1.6)); y0 = 340 + i * 540; dx = 120 * (1 - c) * (-1 if i == 0 else 1)
+        rect_a(img, (70 + dx, y0, W - 70 + dx, y0 + 490), (8, 10, 16), 0.88 * c, 26, SP_US, 3)
+        fl = R.flag("US", 64); paste_a(img, fl, (110 + dx, y0 + 40), c)
+        text_a(img, (210 + dx, y0 + 72), name, F("anton", 76), WHITE, c, "lm")
+        text_a(img, (W - 110 + dx, y0 + 72), rank, F("anton", 70), A, c, "rm")
+        text_a(img, (110 + dx, y0 + 170), "ARMS REVENUE 2025", F("mono", 28), (190, 195, 205), c, "lm")
+        text_a(img, (110 + dx, y0 + 235), rev, F("anton", 74), WHITE, c, "lm")
+        text_a(img, (110 + dx, y0 + 330), "GROWTH IN ONE YEAR", F("mono", 28), (190, 195, 205), c, "lm")
+        pv = int(pct * g); text_a(img, (110 + dx, y0 + 410), f"+{pv}%", F("anton", 110), G, c, "lm", shadow=8)
+        # arrow
+        ax = 620 + dx; ay = y0 + 450 - 230 * g
+        ImageDraw.Draw(img).line([(620 + dx, y0 + 450), (ax + 260 * g, ay)], fill=G + (int(255 * c),), width=12)
+        if note: text_a(img, (W - 110 + dx, y0 + 170), note, F("mono", 26), A, c, "rm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def sc_sp_ladder(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.8); A = T["accent"]; _sp_hud(img, t); _sp_kicker(img, sc, t)
+    rows = sc.get("rows", []); ats = sc.get("r_at", [99] * len(rows))
+    for i, (rank, name, cc, rev) in enumerate(rows):
+        y = 340 + i * 205; at = ats[i]
+        col = SP_IN if cc == "IN" else SP_US
+        if t < at:
+            rect_a(img, (70, y, W - 70, y + 180), (20, 22, 28), 0.6, 22); text_a(img, (130, y + 90), f"#{rank}", F("anton", 64), (110, 115, 125), 1.0, "lm"); continue
+        c = ease(clamp((t - at) / 0.45)); dx = 140 * (1 - c)
+        rect_a(img, (70 + dx, y, W - 70, y + 180), (8, 10, 16), 0.9 * c, 22, col, 4)
+        text_a(img, (130 + dx, y + 90), f"#{rank}", F("anton", 70), col, c, "lm")
+        fl = R.flag(cc, 70); paste_a(img, fl, (300 + dx, y + 55), c)
+        text_a(img, (410 + dx, y + 70), name, fit_font("anton", 60, name, 480), WHITE, c, "lm")
+        text_a(img, (410 + dx, y + 135), rev, F("mono", 30), col, c, "lm")
+        if cc != "IN": text_a(img, (W - 110, y + 90), "AI", F("anton", 56), A, c, "rm")
+    na = sc.get("note_at", 99)
+    if t > na:
+        c = ease(clamp((t - na) / 0.4))
+        text_a(img, (W / 2, 1420), sc.get("note", "HAL & BEL: STILL AHEAD OF BOTH AI FIRMS"), fit_font("anton", 54, sc.get("note", ""), W - 120), SP_IN, c, "mm", shadow=8)
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+def sc_sp_race(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.82); A = T["accent"]; _sp_hud(img, t); _sp_kicker(img, sc, t)
+    rows = sc.get("rows", []); ra = sc.get("race_at", 0.8); g = ease_io(clamp((t - ra) / 3.0)); mx = max(r[2] for r in rows)
+    ca = sc.get("cmp_at", 99); fade = 1 - ease(clamp((t - ca) / 0.4))
+    if fade > 0:
+        for i, (name, cc, pct) in enumerate(rows):
+            y = 380 + i * 170; col = SP_IN if cc == "IN" else SP_US
+            fl = R.flag(cc, 56); paste_a(img, fl, (80, y + 10), fade)
+            text_a(img, (170, y + 38), name, F("anton", 50), WHITE, fade, "lm")
+            bw = (W - 420) * pct / mx * g
+            rect_a(img, (90, y + 80, 90 + max(8, bw), y + 130), col, fade, 12)
+            text_a(img, (110 + bw, y + 105), (f"{pct * g:.0f}%" if pct >= 10 else f"{pct * g:.1f}%") + " ▲", F("anton", 46), WHITE, fade, "lm", shadow=6)
+    if t > ca:
+        c = ease(clamp((t - ca) / 0.5)); gg = ease_io(clamp((t - ca) / 1.4))
+        text_a(img, (W / 2, 380), "ARMS REVENUE 2025", F("mono", 34), A, c, "mm")
+        for i, (cc, lbl, val, col) in enumerate((("IN", "INDIA · 3 FIRMS", 8, SP_IN), ("CN", "CHINA · 8 FIRMS", 98, (255, 90, 80)))):
+            x0 = 130 + i * 470; base = 1300; hh = 800 * val / 98 * gg
+            rect_a(img, (x0, base - hh, x0 + 340, base), col, c, 16)
+            fl = R.flag(cc, 80); paste_a(img, fl, (x0 + 130, base + 20), c)
+            text_a(img, (x0 + 170, base - hh - 60), f"${val * gg:.0f}B" if gg < 1 else f"${val}B", F("anton", 84), WHITE, c, "mm", shadow=8)
+            text_a(img, (x0 + 170, base + 140), lbl, F("anton", 40), WHITE, c, "mm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+R.SCENE_FN.update({"sp_hook": sc_sp_hook, "sp_record": sc_sp_record, "sp_ai": sc_sp_ai, "sp_ladder": sc_sp_ladder, "sp_race": sc_sp_race})
 
 
 if __name__ == "__main__":

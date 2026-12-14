@@ -1,0 +1,177 @@
+{
+ "format": "story",
+ "theme": "missile",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Source: SIPRI Top 100 (7 Dec 2026) · ThePrint · SBS",
+ "ticker": "SIPRI TOP 100 · ARMS · AI",
+ "credits_from": [
+  "media/050_arms/credits.json"
+ ],
+ "voice_job": "050_main",
+ "scenes": [
+  {
+   "type": "sp_hook",
+   "vo": "दुनिया की सौ सबसे बड़ी हथियार कंपनियों की नई लिस्ट में, इस बार दो ऐसी कंपनियाँ घुस आईं, जो टैंक या तोप के लिए नहीं, बल्कि एआई के लिए जानी जाती हैं। और इनमें से एक कंपनी, सिर्फ़ नौ साल पुरानी है। कौन हैं ये, और भारत की कंपनियाँ इनके मुक़ाबले कहाँ हैं?",
+   "bg": "media/050_arms/drone_1.jpg",
+   "age_at": 9.47,
+   "q_at": 12.45
+  },
+  {
+   "type": "sp_record",
+   "vo": "सात दिसंबर दो हज़ार छब्बीस को, स्वीडन की संस्था सिपरी ने ये लिस्ट जारी की। साल दो हज़ार पच्चीस में, इन सौ कंपनियों ने रिकॉर्ड सात सौ छियासठ अरब डॉलर के हथियार और सैन्य सेवाएँ बेचीं।",
+   "kicker": "SIPRI TOP 100 · RELEASED 7 DEC 2026",
+   "bg": "media/050_arms/akash_1.jpg",
+   "count_dur": 2.5,
+   "bars_at": 5.01,
+   "stamp_at": 7.98
+  },
+  {
+   "type": "sp_ai",
+   "vo": "और सबसे तेज़ बढ़त दिखी, दो अमेरिकी एआई कंपनियों में। ऐंडुरिल की हथियारों से कमाई, एक साल में एक सौ पंद्रह प्रतिशत बढ़ी, और पैलंटिर की सड़सठ प्रतिशत। ऐंडुरिल अस्सीवें नंबर पर है, और पैलंटिर तिरानवे नंबर पर।",
+   "kicker": "FASTEST GROWTH IN THE TOP 100",
+   "cards": [
+    [
+     "ANDURIL",
+     "#80",
+     "$1.98 BILLION",
+     115,
+     "FOUNDED 2017"
+    ],
+    [
+     "PALANTIR",
+     "#93",
+     "$1.37 BILLION",
+     67,
+     "AI & DATA"
+    ]
+   ],
+   "bg": "media/050_arms/drone_0.jpg",
+   "c_at": [
+    3.32,
+    7.75
+   ]
+  },
+  {
+   "type": "kp_quote",
+   "vo": "सिपरी के मुताबिक़, इन दोनों कंपनियों ने सैन्य एआई में अपना काम बहुत बढ़ाया। और सिपरी के एक रिसर्चर ने कहा, कि ये तो बस सबसे बड़ा उदाहरण है, बाक़ी हथियार कंपनियाँ भी अपने हथियारों में एआई जोड़ रही हैं।",
+   "kicker": "SIPRI SENIOR RESEARCHER · DIEGO LOPES DA SILVA",
+   "doc": "SIPRI PRESS RELEASE · 7 DEC 2026",
+   "quote": "“ONLY THE MOST VISIBLE|EXAMPLE OF A BROADER TREND”",
+   "who": "— on Anduril & Palantir entering the Top 100",
+   "s1": "AI → WEAPONS",
+   "s2": "MORE ARMS MAKERS ADDING AI",
+   "src": "Source: SIPRI press release, 7 Dec 2026",
+   "bg": "media/050_arms/drone_2.jpg",
+   "doc_at": 0.5,
+   "stamp_at": 9.0
+  },
+  {
+   "type": "sp_ladder",
+   "vo": "दूसरी तरफ़, भारत की तीन कंपनियाँ भी इस लिस्ट में हैं। हिंदुस्तान एयरोनॉटिक्स अड़तालीसवें नंबर पर, भारत इलेक्ट्रॉनिक्स बासठवें, और मझगाँव डॉक छियानवे नंबर पर। यानी भारत की दो बड़ी कंपनियाँ, अभी भी इन दोनों एआई कंपनियों से आगे हैं।",
+   "kicker": "SIPRI TOP 100 · 2025 RANKS",
+   "rows": [
+    [
+     48,
+     "HINDUSTAN AERONAUTICS",
+     "IN",
+     "$4.01B"
+    ],
+    [
+     62,
+     "BHARAT ELECTRONICS",
+     "IN",
+     "$2.70B"
+    ],
+    [
+     80,
+     "ANDURIL",
+     "US",
+     "$1.98B"
+    ],
+    [
+     93,
+     "PALANTIR",
+     "US",
+     "$1.37B"
+    ],
+    [
+     96,
+     "MAZAGON DOCK",
+     "IN",
+     "$1.27B"
+    ]
+   ],
+   "bg": "media/050_arms/akash_0.jpg",
+   "r_at": [
+    3.37,
+    6.11,
+    10.25,
+    10.75,
+    7.92
+   ],
+   "note_at": 11.89
+  },
+  {
+   "type": "sp_race",
+   "vo": "लेकिन रफ़्तार का फ़र्क़ देखिए। हिंदुस्तान एयरोनॉटिक्स की कमाई क़रीब सात प्रतिशत बढ़ी, जबकि ऐंडुरिल की एक सौ पंद्रह प्रतिशत। और भारत की तीनों कंपनियाँ मिलकर आठ अरब डॉलर कमाती हैं, जबकि चीन की आठ कंपनियाँ, अट्ठानवे अरब डॉलर।",
+   "kicker": "ARMS REVENUE GROWTH · 2024 → 2025",
+   "rows": [
+    [
+     "MAZAGON DOCK",
+     "IN",
+     5
+    ],
+    [
+     "HAL",
+     "IN",
+     6.6
+    ],
+    [
+     "BEL",
+     "IN",
+     11
+    ],
+    [
+     "PALANTIR",
+     "US",
+     67
+    ],
+    [
+     "ANDURIL",
+     "US",
+     115
+    ]
+   ],
+   "bg": "media/050_arms/akash_1.jpg",
+   "race_at": 0.4,
+   "cmp_at": 7.72
+  },
+  {
+   "type": "or_outro",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "FUTURE WARS = AI?",
+     "WHITE"
+    ],
+    [
+     "COMMENT YES / NO",
+     "accent"
+    ]
+   ],
+   "vo": "तो क्या आने वाली जंगें एआई से लड़ी जाएँगी? और क्या भारत को भी अपनी एआई डिफ़ेंस कंपनियाँ तेज़ी से बढ़ानी चाहिए? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।",
+   "bg": "media/050_arms/drone_0.jpg"
+  }
+ ]
+}
