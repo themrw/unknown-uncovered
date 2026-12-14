@@ -5180,13 +5180,16 @@ def sc_sp_hook(img, sc, t, D, tg, k):
     cine_bg(img, sc, t, D, k, dark=0.7); A = T["accent"]; R_ = T["alert"]; _sp_hud(img, t)
     text_a(img, (W / 2, 290), sc.get("top", "TOP 100 ARMS MAKERS"), fit_font("anton", 100, sc.get("top", ""), W - 100), WHITE, 1.0, "mm", shadow=14)
     text_a(img, (W / 2, 410), sc.get("sub", "2 SURPRISE NEWCOMERS"), F("anton", 76), A, 1.0, "mm", shadow=10)
-    for i in range(2):
-        x0 = 110 + i * 450; y0 = 520; c = 1.0; pul = 0.5 + 0.5 * math.sin(t * 3 + i)
-        rect_a(img, (x0, y0, x0 + 410, y0 + 520), (8, 10, 16), 0.86, 26, A, 3)
-        text_a(img, (x0 + 205, y0 + 210), "?", F("anton", 260), (255, 255, 255), 0.55 + 0.45 * pul, "mm", shadow=10)
-        tag = ("AI", "</>")[i]
-        rect_a(img, (x0 + 135, y0 + 380, x0 + 275, y0 + 460), A, 0.9, 16)
-        text_a(img, (x0 + 205, y0 + 420), tag, F("anton", 56), (10, 10, 14), 1.0, "mm")
+    tags = sc.get("tags", ["AI", "</>"]); n = len(tags); cw = (W - 160 - (n - 1) * 30) / n
+    for i, tag in enumerate(tags):
+        x0 = 80 + i * (cw + 30); y0 = 520; pul = 0.5 + 0.5 * math.sin(t * 3 + i)
+        rect_a(img, (x0, y0, x0 + cw, y0 + 520), (8, 10, 16), 0.86, 26, A, 3)
+        if sc.get("tricolor"):
+            for j, cl in enumerate(((255, 153, 51), (245, 245, 245), (19, 136, 8))): rect_a(img, (x0 + 20, y0 + 20 + j * 14, x0 + cw - 20, y0 + 32 + j * 14), cl, 0.95, 4)
+        text_a(img, (x0 + cw / 2, y0 + 230), "?", F("anton", 240), (255, 255, 255), 0.55 + 0.45 * pul, "mm", shadow=10)
+        tw = F("anton", 50).getlength(tag) + 50
+        rect_a(img, (x0 + cw / 2 - tw / 2, y0 + 400, x0 + cw / 2 + tw / 2, y0 + 470), A, 0.9, 16)
+        text_a(img, (x0 + cw / 2, y0 + 435), tag, F("anton", 50), (10, 10, 14), 1.0, "mm")
     aa = sc.get("age_at", 99)
     if t > aa:
         c = ease(clamp((t - aa) / 0.4))
@@ -5255,7 +5258,8 @@ def sc_sp_ladder(img, sc, t, D, tg, k):
         fl = R.flag(cc, 70); paste_a(img, fl, (300 + dx, y + 55), c)
         text_a(img, (410 + dx, y + 70), name, fit_font("anton", 60, name, 480), WHITE, c, "lm")
         text_a(img, (410 + dx, y + 135), rev, F("mono", 30), col, c, "lm")
-        if cc != "IN": text_a(img, (W - 110, y + 90), "AI", F("anton", 56), A, c, "rm")
+        if len(rows[i]) > 4 and rows[i][4]: text_a(img, (W - 110, y + 135), rows[i][4], F("anton", 38), (90, 230, 150), c, "rm")
+        if cc != "IN" and sc.get("ai_tag", True): text_a(img, (W - 110, y + 90), "AI", F("anton", 56), A, c, "rm")
     na = sc.get("note_at", 99)
     if t > na:
         c = ease(clamp((t - na) / 0.4))
@@ -5286,6 +5290,34 @@ def sc_sp_race(img, sc, t, D, tg, k):
     credit(img, sc.get("bg"), 1.0); chrome(img, tg)
 
 R.SCENE_FN.update({"sp_hook": sc_sp_hook, "sp_record": sc_sp_record, "sp_ai": sc_sp_ai, "sp_ladder": sc_sp_ladder, "sp_race": sc_sp_race})
+
+def sc_sp_bars(img, sc, t, D, tg, k):
+    cine_bg(img, sc, t, D, k, dark=0.78); A = T["accent"]; _sp_hud(img, t); _sp_kicker(img, sc, t)
+    big = sc.get("big", ""); ba = sc.get("big_at", 0.3)
+    if t > ba:
+        c = ease(clamp((t - ba) / 0.4))
+        text_a(img, (W / 2, 420), big, fit_font("anton", 170, big, W - 120), WHITE, c, "mm", shadow=14)
+        text_a(img, (W / 2, 545), sc.get("big_lbl", ""), fit_font("anton", 50, sc.get("big_lbl", ""), W - 160), A, c, "mm", shadow=8)
+    bars = sc.get("bars", []); ats = sc.get("b_at", [99] * len(bars)); mx = max(b[1] for b in bars) if bars else 1
+    for i, (lbl, val, disp) in enumerate(bars):
+        if t < ats[i]: continue
+        c = ease(clamp((t - ats[i]) / 0.4)); g = ease_io(clamp((t - ats[i]) / 1.2)); y = 680 + i * 170
+        last = i == len(bars) - 1; col = SP_IN if last else (170, 175, 185)
+        text_a(img, (90, y + 20), lbl, F("anton", 46), WHITE, c, "lm")
+        bw = max(14, (W - 420) * val / mx * g)
+        rect_a(img, (90, y + 60, 90 + bw, y + 130), col, c, 14)
+        text_a(img, (110 + bw, y + 95), disp, F("anton", 50), WHITE, c, "lm", shadow=6)
+    sa = sc.get("stamp_at", 99)
+    if t > sa:
+        c = ease(clamp((t - sa) / 0.3)); st = Image.new("RGBA", (760, 180), (0, 0, 0, 0)); sd = ImageDraw.Draw(st)
+        sd.rounded_rectangle([5, 5, 755, 175], 20, outline=(90, 230, 150, 255), width=9, fill=(6, 30, 18, 225))
+        sd.text((380, 90), sc.get("stamp", ""), font=fit_font("anton", 92, sc.get("stamp", ""), 700), fill=(90, 230, 150, 255), anchor="mm")
+        st = st.rotate(-5, expand=True, resample=Image.BICUBIC); s_ = 1.3 - 0.3 * c
+        st = st.resize((int(st.width * s_), int(st.height * s_)), Image.LANCZOS); paste_a(img, st, (W / 2 - st.width / 2, 1330 - st.height / 2), c)
+    text_a(img, (W / 2, 1440), sc.get("src", ""), F("mono", 20), (190, 195, 205), 0.85, "mm")
+    credit(img, sc.get("bg"), 1.0); chrome(img, tg)
+
+R.SCENE_FN.update({"sp_bars": sc_sp_bars})
 
 
 if __name__ == "__main__":

@@ -328,6 +328,9 @@ if theme in ("orbit", "ocean", "forensic", "gold"):   # cinematic space thriller
         if ty == "sp_ladder":
             for a_ in sc.get("r_at", []): add(music, boom(0.5, 60, 5, 2), ST[i] + a_, 0.5)
             hit(sc.get("note_at", 12), 0.8)
+        if ty == "sp_bars":
+            for a_ in sc.get("b_at", []): add(music, boom(0.5, 60, 5, 2), ST[i] + a_, 0.5)
+            hit(sc.get("stamp_at", 9), 0.9)
         if ty == "sp_race": hit(sc.get("race_at", 1), 0.5); hit(sc.get("cmp_at", 9), 0.9)
         if ty == "cg_hook": hit(0.2, 0.7); hit(sc.get("stop_at", 2), 0.6); hit(sc.get("q_at", 9), 0.8)
         if ty == "cg_map": hit(sc.get("kat_at", 3), 0.6); hit(sc.get("jet_at", 6), 0.6)
