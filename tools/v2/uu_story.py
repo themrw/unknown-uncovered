@@ -5321,5 +5321,55 @@ def sc_sp_bars(img, sc, t, D, tg, k):
 R.SCENE_FN.update({"sp_bars": sc_sp_bars})
 
 
+# ---------------------------------------------------------------- reel 047: Pakistan after Op Sindoor (pk_*)
+def _pk_pulse_pak(img, V, t, a=1.0):
+    P, kk = V; pak = _mn_geo()[0].get("PAK")
+    if pak is None: return
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    al = int((70 + 50 * math.sin(t * 3)) * a)
+    _mn_draw_geom(d, pak, P, fill=(232, 64, 70, al), outline=(255, 110, 100, int(255 * a)), width=5)
+    img.alpha_composite(lay)
+
+def sc_pk_hook(img, sc, t, D, tg, k):
+    V = mn_view(72.0, 27.5, 26.0); P, kk = V; mn_map(img, V, "pk_hook")
+    _pk_pulse_pak(img, V, t)
+    _mn_label(img, P(69.5, 29.0), "PAKISTAN", (255, 160, 150), 1.0, 56); _mn_label(img, P(78.5, 23.5), "INDIA", (130, 230, 170), 0.9, 52)
+    cx, cy = P(69.5, 29.0); ang = t * 2.2; d = ImageDraw.Draw(img); R0 = 420
+    for j in range(14):
+        a2 = ang - j * 0.04; d.line([(cx, cy), (cx + R0 * math.cos(a2), cy + R0 * math.sin(a2))], fill=(255, 120, 100, max(0, 120 - j * 9)), width=4)
+    rect_a(img, (60, 220, W - 60, 560), (5, 8, 10), 0.78, 24)
+    text_a(img, (W / 2, 300), sc.get("top", "OPERATION SINDOOR + 19 MONTHS"), fit_font("anton", 70, sc.get("top", ""), W - 180), WHITE, 1.0, "mm", shadow=8)
+    q = sc.get("q", "WHAT IS PAKISTAN CHANGING?"); s_ = 1.0 + 0.04 * math.sin(t * 4)
+    text_a(img, (W / 2, 450), q, fit_font("anton", int(96 * s_), q, W - 160), T["accent"], 1.0, "mm", shadow=10)
+    pa = sc.get("price_at", 99)
+    if t > pa:
+        c = ease(clamp((t - pa) / 0.4))
+        rect_a(img, (110, 1240, W - 110, 1390), (40, 8, 6), 0.9 * c, 24, (255, 90, 80), 3)
+        text_a(img, (W / 2, 1315), sc.get("price", "AND WHO PAYS THE PRICE?"), fit_font("anton", 66, sc.get("price", ""), W - 280), WHITE, c, "mm")
+    chrome(img, tg)
+
+def sc_pk_weak(img, sc, t, D, tg, k):
+    V = mn_view(70.0, 30.0, 20.0); P, kk = V; mn_map(img, V, "pk_weak", dim=0.5)
+    _pk_pulse_pak(img, V, t, 0.7)
+    rect_a(img, (60, 220, W - 60, 420), (5, 8, 10), 0.8, 22)
+    text_a(img, (W / 2, 275), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 28, sc.get("kicker", ""), W - 160), T["accent"], 0.95, "mm")
+    text_a(img, (W / 2, 355), sc.get("title", "GAPS EXPOSED"), F("anton", 76), WHITE, 1.0, "mm", shadow=8)
+    items = sc.get("items", []); ats = sc.get("i_at", [99] * len(items))
+    for i, lbl in enumerate(items):
+        if t < ats[i]: continue
+        c = ease(clamp((t - ats[i]) / 0.35)); y = 1010 + i * 140
+        rect_a(img, (110 + 60 * (1 - c), y, W - 110, y + 118), (30, 6, 6), 0.9 * c, 22, (255, 90, 80), 3)
+        text_a(img, (160 + 60 * (1 - c), y + 59), lbl, fit_font("anton", 60, lbl, W - 460), WHITE, c, "lm")
+        st = "WEAK"; text_a(img, (W - 150, y + 59), st, F("anton", 54), (255, 90, 80), c, "rm")
+        # crack
+        dd = ImageDraw.Draw(img); x0 = W - 330; rng = np.random.default_rng(i + 3); px, py = x0, y + 10; pts = [(px, py)]
+        for _ in range(5): px += rng.uniform(-14, 14); py += 20; pts.append((px, py))
+        dd.line(pts, fill=(255, 90, 80, int(220 * c)), width=4)
+    text_a(img, (W / 2, 1440), sc.get("src", "Source: CLAWS paper, Dec 2026 (via Free Press Journal)"), F("mono", 20), (190, 195, 200), 0.85, "mm")
+    chrome(img, tg)
+
+R.SCENE_FN.update({"pk_hook": sc_pk_hook, "pk_weak": sc_pk_weak})
+
+
 if __name__ == "__main__":
     R.main()
