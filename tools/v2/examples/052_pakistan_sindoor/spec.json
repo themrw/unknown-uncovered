@@ -1,0 +1,164 @@
+{
+ "format": "story",
+ "theme": "war",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: CLAWS (Dec 2026) · Dawn · Al Jazeera · Business Standard · ThePrint",
+ "ticker": "PAKISTAN AFTER OPERATION SINDOOR",
+ "voice_job": "052_main",
+ "scenes": [
+  {
+   "type": "pk_hook",
+   "top": "OPERATION SINDOOR + 19 MONTHS",
+   "q": "WHAT IS PAKISTAN CHANGING?",
+   "price": "AND WHAT IS IT COSTING?",
+   "vo": "ऑपरेशन सिंदूर को डेढ़ साल से ज़्यादा हो चुका है। लेकिन उसके बाद, पाकिस्तान की सेना में चुपचाप बहुत कुछ बदल गया है। और इसकी क़ीमत पाकिस्तान कहाँ से चुका रहा है, ये आपको हैरान कर देगा।",
+   "price_at": 6.98
+  },
+  {
+   "type": "pk_weak",
+   "kicker": "CLAWS · NEW DELHI · DECEMBER 2026",
+   "title": "GAPS EXPOSED",
+   "items": [
+    "AIR DEFENCE",
+    "SURVEILLANCE",
+    "MILITARY COMMS"
+   ],
+   "vo": "दिल्ली के थिंक टैंक, सेंटर फ़ॉर लैंड वॉरफ़ेयर स्टडीज़ की, दिसंबर दो हज़ार छब्बीस की रिपोर्ट के मुताबिक़, ऑपरेशन सिंदूर ने पाकिस्तान के एयर डिफ़ेंस, निगरानी, और सैन्य संचार की कमज़ोरियाँ उजागर कर दीं।",
+   "i_at": [
+    8.2,
+    8.99,
+    9.72
+   ]
+  },
+  {
+   "type": "lf_timeline",
+   "bg": null,
+   "kicker": "PAKISTAN'S 3 BIG CHANGES",
+   "events": [
+    [
+     "AUG 2025",
+     "ARMY ROCKET FORCE COMMAND",
+     "Modelled on China's PLA Rocket Force",
+     "bad"
+    ],
+    [
+     "DEC 2025",
+     "ONE DEFENCE FORCES HQ",
+     "Army, Navy, Air Force & nuclear assets together",
+     "bad"
+    ],
+    [
+     "REPORTED",
+     "~200 ENGINEERS IN TURKISH DRONE PLAN",
+     "Baykar programme (CLAWS, via reports)",
+     "accent"
+    ]
+   ],
+   "vo": "इसके बाद पाकिस्तान ने तीन बड़े बदलाव किए। अगस्त दो हज़ार पच्चीस में, चीन की तर्ज़ पर एक आर्मी रॉकेट फ़ोर्स कमांड बनाई। दिसंबर दो हज़ार पच्चीस में, थल सेना, नौसेना, वायुसेना और परमाणु हथियारों को, एक ही मुख्यालय के नीचे ला दिया। और रिपोर्ट के मुताबिक़, क़रीब दो सौ पाकिस्तानी इंजीनियर, तुर्की के ड्रोन प्रोग्राम से जुड़े हैं।",
+   "e_at": [
+    2.63,
+    7.45,
+    14.37
+   ]
+  },
+  {
+   "type": "sp_bars",
+   "kicker": "PAKISTAN'S DEFENCE BUDGET",
+   "big": "+20%",
+   "big_lbl": "BIGGEST HIKE IN A DECADE · FY 2025-26",
+   "bars": [
+    [
+     "2024-25",
+     2.12,
+     "PKR 2.12 TRILLION"
+    ],
+    [
+     "2025-26",
+     2.55,
+     "PKR 2.55 TRILLION"
+    ],
+    [
+     "2026-27 (PROPOSED)",
+     3.0,
+     "PKR 3 TRILLION"
+    ]
+   ],
+   "stamp": "2 BIG HIKES IN 2 YEARS",
+   "src": "Source: Dawn (11 Jun 2025, Jun 2026) · Al Jazeera",
+   "vo": "और पैसा? दो हज़ार पच्चीस-छब्बीस में, पाकिस्तान ने अपना रक्षा बजट बीस प्रतिशत बढ़ाकर, दो दशमलव पाँच पाँच ट्रिलियन पाकिस्तानी रुपये कर दिया। और दो हज़ार छब्बीस-सत्ताईस के लिए, तीन ट्रिलियन रुपये का प्रस्ताव रखा गया।",
+   "b_at": [
+    0.4,
+    5.66,
+    11.58
+   ],
+   "big_at": 4.32,
+   "stamp_at": 12.38
+  },
+  {
+   "type": "sp_bars",
+   "kicker": "PAKISTAN BUDGET 2025-26 · THE TWIST",
+   "big": "3×",
+   "big_lbl": "MORE FOR DEBT THAN FOR DEFENCE",
+   "bars": [
+    [
+     "DEFENCE",
+     2.55,
+     "PKR 2.55 TRILLION"
+    ],
+    [
+     "DEBT SERVICING",
+     8.0,
+     "PKR 8 TRILLION"
+    ]
+   ],
+   "stamp": "TOTAL DEBT: $274 BILLION",
+   "src": "Source: Arab News / AP (Jun 2025) · ThePrint · Al Jazeera",
+   "vo": "लेकिन असली हैरानी यहाँ है। जिस बजट में पूरा सरकारी ख़र्च सात प्रतिशत घटाया गया, उसी में क़र्ज़ चुकाने के लिए आठ ट्रिलियन रुपये रखे गए, यानी रक्षा बजट से तीन गुना से भी ज़्यादा। और पाकिस्तान पर कुल क़र्ज़, क़रीब दो सौ चौहत्तर अरब डॉलर है।",
+   "b_at": [
+    0.4,
+    6.67
+   ],
+   "big_at": 9.36,
+   "stamp_at": 10.93
+  },
+  {
+   "type": "kp_quote",
+   "kicker": "CLAWS REPORT · DECEMBER 2026",
+   "doc": "CLAWS PAPER · DEC 2026",
+   "quote": "“THE PRODUCTIVE BASE|IS STRUGGLING|TO EXPAND”",
+   "who": "— CLAWS paper, Dec 2026, on Pakistan putting defence first",
+   "s1": "CLAWS ASSESSMENT",
+   "s2": "NEW DELHI · DECEMBER 2026",
+   "src": "Source: CLAWS, Dec 2026",
+   "vo": "सीएलएडब्ल्यूएस की रिपोर्ट के शब्दों में, रक्षा को ज़्यादा प्राथमिकता देने की वजह से, पाकिस्तान की उत्पादन क्षमता बढ़ नहीं पा रही है।",
+   "doc_at": 0.5,
+   "stamp_at": 4.92
+  },
+  {
+   "type": "or_outro",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "CAN IT KEEP UP?",
+     "WHITE"
+    ],
+    [
+     "COMMENT YES / NO",
+     "accent"
+    ]
+   ],
+   "vo": "तो क्या पाकिस्तान, क़र्ज़ के सहारे हथियारों की इस दौड़ में टिक पाएगा? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ]
+}
