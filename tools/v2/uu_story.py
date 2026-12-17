@@ -5370,6 +5370,138 @@ def sc_pk_weak(img, sc, t, D, tg, k):
 
 R.SCENE_FN.update({"pk_hook": sc_pk_hook, "pk_weak": sc_pk_weak})
 
+# ---------------------------------------------------------------- reel 048: Ordnance factories -> 7 DPSUs (of_*)
+OF_RED = (232, 70, 64); OF_GRN = (90, 230, 150)
+
+def _of_factory(d, x, y, s, col, a=1.0, smoke_t=None, smoke_col=(150, 150, 150)):
+    al = int(255 * a)
+    # body + sawtooth roof + chimney
+    d.rectangle([x - 40 * s, y - 10 * s, x + 40 * s, y + 30 * s], fill=col + (al,))
+    for j in range(3):
+        x0 = x - 40 * s + j * 26.7 * s
+        d.polygon([(x0, y - 10 * s), (x0 + 26.7 * s, y - 10 * s), (x0 + 26.7 * s, y - 30 * s)], fill=col + (al,))
+    d.rectangle([x + 22 * s, y - 52 * s, x + 32 * s, y - 10 * s], fill=col + (al,))
+    for j in range(2):
+        d.rectangle([x - 30 * s + j * 30 * s, y + 6 * s, x - 18 * s + j * 30 * s, y + 18 * s], fill=(10, 12, 16, al))
+    if smoke_t is not None:
+        for j in range(3):
+            ph = (smoke_t * 0.6 + j / 3.0) % 1.0; r = (6 + 10 * ph) * s
+            cx = x + 27 * s + 10 * s * ph; cy = y - 58 * s - 40 * s * ph
+            d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=smoke_col + (int(al * 0.55 * (1 - ph)),))
+
+def _of_grid(n=41, cols=7, x0=150, y0=720, dx=130, dy=118):
+    return [(x0 + (i % cols) * dx, y0 + (i // cols) * dy) for i in range(n)]
+
+def sc_of_hook(img, sc, t, D, tg, k):
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    pul = 0.6 + 0.4 * math.sin(t * 3)
+    for i, (x, y) in enumerate(_of_grid()):
+        col = tuple(int(c * (0.75 + 0.25 * pul)) for c in OF_RED)
+        _of_factory(d, x, y + 6 * math.sin(t * 2 + i), 0.95, col, 0.95, smoke_t=t + i * 0.13, smoke_col=(120, 110, 110))
+    img.alpha_composite(lay)
+    rect_a(img, (60, 220, W - 60, 600), (5, 8, 10), 0.82, 24)
+    text_a(img, (W / 2, 300), sc.get("top", ""), fit_font("anton", 64, sc.get("top", ""), W - 180), (255, 140, 130), 1.0, "mm", shadow=8)
+    big = sc.get("big", ""); s_ = 1.0 + 0.03 * math.sin(t * 4)
+    text_a(img, (W / 2, 420), big, fit_font("anton", int(120 * s_), big, W - 160), WHITE, 1.0, "mm", shadow=12)
+    qa = sc.get("q_at", 99)
+    if t > qa:
+        c = ease(clamp((t - qa) / 0.4))
+        text_a(img, (W / 2, 535), sc.get("q", ""), fit_font("anton", 70, sc.get("q", ""), W - 180), T["accent"], c, "mm", shadow=8)
+    chrome(img, tg)
+
+def sc_of_split(img, sc, t, D, tg, k):
+    rect_a(img, (60, 220, W - 60, 430), (5, 8, 10), 0.8, 22)
+    text_a(img, (W / 2, 275), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 28, sc.get("kicker", ""), W - 160), T["accent"], 0.95, "mm")
+    text_a(img, (W / 2, 365), sc.get("title", ""), fit_font("anton", 80, sc.get("title", ""), W - 160), WHITE, 1.0, "mm", shadow=8)
+    ma = sc.get("m_at", 99); g = ease_io(clamp((t - ma) / 1.6))
+    names = sc.get("cos", []); nC = len(names)
+    cards = [(W / 2 + (360 if j % 2 else -360) * 0 , 0) for j in range(nC)]
+    # card layout: 2 columns
+    cpos = []
+    for j in range(nC):
+        col_ = j % 2 if j < nC - 1 else 0.5; row = j // 2
+        cx = W / 2 - 230 + 460 * col_; cy = 640 + row * 175
+        cpos.append((cx, cy))
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for i, (x, y) in enumerate(_of_grid()):
+        tx, ty_ = cpos[i % nC]
+        px = x + (tx - x) * g; py = y + (ty_ - y) * g; s = 0.95 * (1 - g) + 0.35 * g
+        col = tuple(int(a + (b - a) * g) for a, b in zip((190, 120, 110), OF_GRN))
+        _of_factory(d, px, py, s, col, 1.0 - 0.9 * clamp((t - ma - 1.4) / 0.4), smoke_t=t + i * 0.13 if g < 0.5 else None)
+    img.alpha_composite(lay)
+    if t > ma + 1.3:
+        for j, nm in enumerate(names):
+            c = ease(clamp((t - ma - 1.3 - j * 0.12) / 0.35)); cx, cy = cpos[j]
+            rect_a(img, (cx - 210, cy - 70, cx + 210, cy + 70), (6, 30, 18), 0.9 * c, 20, OF_GRN, 3)
+            text_a(img, (cx, cy - 18), nm[0], F("anton", 56), WHITE, c, "mm")
+            text_a(img, (cx, cy + 34), nm[1], fit_font("mono", 20, nm[1], 390), (190, 230, 205), c, "mm")
+    da = sc.get("d_at", 99)
+    if t > da:
+        c = ease(clamp((t - da) / 0.35))
+        rect_a(img, (150, 1310, W - 150, 1420), (40, 26, 4), 0.92 * c, 20, T["accent"], 3)
+        text_a(img, (W / 2, 1365), sc.get("date", ""), fit_font("anton", 58, sc.get("date", ""), W - 360), T["accent"], c, "mm")
+    text_a(img, (W / 2, 1450), sc.get("src", ""), F("mono", 20), (190, 195, 200), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_of_flip(img, sc, t, D, tg, k):
+    rect_a(img, (60, 220, W - 60, 420), (5, 8, 10), 0.8, 22)
+    text_a(img, (W / 2, 275), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 28, sc.get("kicker", ""), W - 160), T["accent"], 0.95, "mm")
+    text_a(img, (W / 2, 355), sc.get("title", ""), fit_font("anton", 76, sc.get("title", ""), W - 160), WHITE, 1.0, "mm", shadow=8)
+    v0, v1 = sc.get("v0", -2844), sc.get("v1", 3814); fa = sc.get("f_at", 99)
+    g = ease_io(clamp((t - fa) / 2.4)) if t > fa else 0.0
+    v = v0 + (v1 - v0) * g
+    cx, cy, R0 = W / 2, 980, 360
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for j in range(60):
+        a0 = math.pi + j * math.pi / 60; a1 = a0 + math.pi / 60 * 0.8; f = j / 59
+        col = tuple(int(a + (b - a) * f) for a, b in zip(OF_RED, OF_GRN))
+        d.arc([cx - R0, cy - R0, cx + R0, cy + R0], math.degrees(a0), math.degrees(a1), fill=col + (230,), width=46)
+    f = (v - v0) / (v1 - v0); ang = math.pi + f * math.pi + 0.02 * math.sin(t * 9) * (1 - g if t > fa else 1)
+    d.line([(cx, cy), (cx + (R0 - 70) * math.cos(ang), cy + (R0 - 70) * math.sin(ang))], fill=(255, 255, 255, 255), width=12)
+    d.ellipse([cx - 26, cy - 26, cx + 26, cy + 26], fill=(255, 255, 255, 255))
+    img.alpha_composite(lay)
+    text_a(img, (cx - R0, cy + 60), sc.get("l0", "FY 2019-20"), F("anton", 40), OF_RED, 1.0, "mm")
+    text_a(img, (cx + R0, cy + 60), sc.get("l1", "FY 2025-26"), F("anton", 40), OF_GRN, 1.0, "mm")
+    col = OF_RED if v < 0 else OF_GRN; sgn = "−" if v < 0 else "+"
+    num = f"{sgn}₹{abs(int(round(v))):,} CR"
+    text_a(img, (cx, cy + 180), num, F("anton", 120), col, 1.0, "mm", shadow=12)
+    text_a(img, (cx, cy + 275), "LOSS" if v < 0 else "PROFIT", F("anton", 60), col, 1.0, "mm", shadow=6)
+    text_a(img, (W / 2, 1450), sc.get("src", ""), F("mono", 20), (190, 195, 200), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_of_export(img, sc, t, D, tg, k):
+    rect_a(img, (60, 220, W - 60, 420), (5, 8, 10), 0.8, 22)
+    text_a(img, (W / 2, 275), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 28, sc.get("kicker", ""), W - 160), T["accent"], 0.95, "mm")
+    text_a(img, (W / 2, 355), sc.get("title", ""), fit_font("anton", 76, sc.get("title", ""), W - 160), WHITE, 1.0, "mm", shadow=8)
+    base = 1250; Hmax = 640; a0 = sc.get("a_at", 0.5); b0 = sc.get("b_at", 99)
+    if t > a0:
+        c = ease(clamp((t - a0) / 0.4)); x = 300
+        rect_a(img, (x - 110, base - 12, x + 110, base), (170, 175, 185), c, 4)
+        text_a(img, (x, base - 60), "₹80 CR", F("anton", 64), WHITE, c, "mm", shadow=6)
+        text_a(img, (x, base + 45), sc.get("l0", "BEFORE 2021"), F("anton", 36), (190, 195, 205), c, "mm")
+    if t > b0:
+        c = ease(clamp((t - b0) / 0.3)); g = ease_io(clamp((t - b0) / 2.0)); x = 760; hh = Hmax * g
+        rect_a(img, (x - 130, base - hh, x + 130, base), OF_GRN, c, 10)
+        val = int(80 + (4500 - 80) * g)
+        text_a(img, (x, base - hh - 55), f"₹{val:,}+ CR" if g > 0.99 else f"₹{val:,} CR", F("anton", 64), WHITE, c, "mm", shadow=6)
+        text_a(img, (x, base + 45), sc.get("l1", "FY 2025-26"), F("anton", 36), OF_GRN, c, "mm")
+    xa = sc.get("x_at", 99)
+    if t > xa:
+        c = ease(clamp((t - xa) / 0.3)); s_ = 1.4 - 0.4 * c
+        text_a(img, (300, 760), sc.get("mult", "56×"), F("anton", int(190 * s_)), T["accent"], c, "mm", shadow=16)
+        text_a(img, (300, 880), sc.get("mult_lbl", "TIMES MORE"), F("anton", 44), T["accent"], c, "mm", shadow=6)
+    ra = sc.get("r_at", 99)
+    if t > ra:
+        regs = sc.get("regions", []); xs = 90
+        for j, r_ in enumerate(regs):
+            c = ease(clamp((t - ra - j * 0.25) / 0.3)); f_ = F("anton", 38); w_ = f_.getlength(r_) + 44
+            rect_a(img, (xs, 1325, xs + w_, 1395), (6, 30, 18), 0.9 * c, 18, OF_GRN, 3)
+            text_a(img, (xs + w_ / 2, 1360), r_, f_, WHITE, c, "mm"); xs += w_ + 18
+    text_a(img, (W / 2, 1450), sc.get("src", ""), F("mono", 20), (190, 195, 200), 0.85, "mm")
+    chrome(img, tg)
+
+R.SCENE_FN.update({"of_hook": sc_of_hook, "of_split": sc_of_split, "of_flip": sc_of_flip, "of_export": sc_of_export})
+
 
 if __name__ == "__main__":
     R.main()
