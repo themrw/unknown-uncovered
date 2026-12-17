@@ -5473,7 +5473,7 @@ def sc_of_export(img, sc, t, D, tg, k):
     rect_a(img, (60, 220, W - 60, 420), (5, 8, 10), 0.8, 22)
     text_a(img, (W / 2, 275), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 28, sc.get("kicker", ""), W - 160), T["accent"], 0.95, "mm")
     text_a(img, (W / 2, 355), sc.get("title", ""), fit_font("anton", 76, sc.get("title", ""), W - 160), WHITE, 1.0, "mm", shadow=8)
-    base = 1250; Hmax = 640; a0 = sc.get("a_at", 0.5); b0 = sc.get("b_at", 99)
+    base = 1215; Hmax = 620; a0 = sc.get("a_at", 0.5); b0 = sc.get("b_at", 99)
     if t > a0:
         c = ease(clamp((t - a0) / 0.4)); x = 300
         rect_a(img, (x - 110, base - 12, x + 110, base), (170, 175, 185), c, 4)

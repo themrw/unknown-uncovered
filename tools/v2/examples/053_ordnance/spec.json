@@ -1,0 +1,138 @@
+{
+ "format": "story",
+ "theme": "gold",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: PIB / Ministry of Defence (15 Dec 2026) · Raksha Mantri press release",
+ "ticker": "41 ORDNANCE FACTORIES → 7 DEFENCE COMPANIES",
+ "voice_job": "053_main",
+ "scenes": [
+  {
+   "type": "of_hook",
+   "top": "41 GOVERNMENT FACTORIES",
+   "big": "₹2,844 CR LOSS",
+   "q": "WHAT DID THEY DO IN 5 YEARS?",
+   "vo": "इकतालीस सरकारी फ़ैक्ट्रियाँ, जो करोड़ों रुपये के घाटे में चल रही थीं। सिर्फ़ पाँच साल में उन्होंने ऐसा क्या किया, कि आज इनका सामान दुनिया के कई हिस्सों तक जा रहा है?",
+   "q_at": 4.01
+  },
+  {
+   "type": "of_split",
+   "kicker": "ORDNANCE FACTORIES · OVER A CENTURY OLD",
+   "title": "41 FACTORIES → 7 COMPANIES",
+   "cos": [
+    [
+     "MIL",
+     "MUNITIONS INDIA"
+    ],
+    [
+     "AVNL",
+     "ARMOURED VEHICLES"
+    ],
+    [
+     "AWEIL",
+     "ADV. WEAPONS & EQPT"
+    ],
+    [
+     "YIL",
+     "YANTRA INDIA"
+    ],
+    [
+     "IOL",
+     "INDIA OPTEL"
+    ],
+    [
+     "TCL",
+     "TROOP COMFORTS"
+    ],
+    [
+     "GIL",
+     "GLIDERS INDIA"
+    ]
+   ],
+   "date": "15 OCT 2021 · VIJAYADASHAMI",
+   "src": "Source: Ministry of Defence / PIB, 15 Dec 2026",
+   "vo": "ये थीं भारत की ऑर्डनेंस फ़ैक्ट्रियाँ, जो सौ साल से भी ज़्यादा समय से सेना के लिए हथियार और गोला-बारूद बना रही थीं। पंद्रह अक्टूबर दो हज़ार इक्कीस, विजयादशमी के दिन, इन इकतालीस फ़ैक्ट्रियों को सात सरकारी रक्षा कंपनियों में बदल दिया गया।",
+   "m_at": 5.1,
+   "d_at": 7.3
+  },
+  {
+   "type": "of_flip",
+   "kicker": "7 DEFENCE PSUs · COMBINED",
+   "title": "FROM LOSS TO PROFIT",
+   "src": "Source: Ministry of Defence / PIB, 15 Dec 2026",
+   "vo": "नतीजा देखिए। दो हज़ार उन्नीस-बीस में इनका घाटा था, दो हज़ार आठ सौ चौवालीस करोड़ रुपये। और दो हज़ार पच्चीस-छब्बीस में, यही कंपनियाँ तीन हज़ार आठ सौ चौदह करोड़ रुपये के मुनाफ़े में हैं।",
+   "f_at": 5.58
+  },
+  {
+   "type": "sp_bars",
+   "kicker": "7 DEFENCE PSUs · TURNOVER",
+   "big": "2×+",
+   "big_lbl": "TURNOVER MORE THAN DOUBLED",
+   "bars": [
+    [
+     "FY 2019-20",
+     12755,
+     "₹12,755 CR"
+    ],
+    [
+     "FY 2025-26",
+     26385,
+     "₹26,385 CR"
+    ]
+   ],
+   "stamp": "₹1 LAKH CR ORDERS",
+   "src": "Source: Ministry of Defence / PIB, 15 Dec 2026 · orders as of Sep 2026",
+   "vo": "कारोबार भी दोगुने से ज़्यादा हो गया, बारह हज़ार सात सौ पचपन करोड़ से, छब्बीस हज़ार तीन सौ पचासी करोड़ रुपये। और सितंबर दो हज़ार छब्बीस तक, इनके पास एक लाख करोड़ रुपये से ज़्यादा के ऑर्डर हैं।",
+   "big_at": 0.3,
+   "b_at": [
+    2.31,
+    4.37
+   ],
+   "stamp_at": 7.21
+  },
+  {
+   "type": "of_export",
+   "kicker": "EXPORTS · 7 DEFENCE PSUs",
+   "title": "THE REAL SURPRISE",
+   "mult": "56×",
+   "mult_lbl": "IN 5 YEARS",
+   "regions": [
+    "ASIA",
+    "AFRICA",
+    "MIDDLE EAST",
+    "EUROPE"
+   ],
+   "src": "Source: Ministry of Defence / PIB, 15 Dec 2026",
+   "vo": "लेकिन सबसे बड़ा कमाल निर्यात में हुआ। कंपनी बनने से पहले इनका निर्यात था, सिर्फ़ अस्सी करोड़ रुपये। और दो हज़ार पच्चीस-छब्बीस में, ये चार हज़ार पाँच सौ करोड़ रुपये से भी ज़्यादा हो गया, यानी छप्पन गुना से भी ज़्यादा! आज इनका सामान एशिया, अफ़्रीका, मिडिल ईस्ट और यूरोप तक जा रहा है।",
+   "a_at": 2.63,
+   "b_at": 6.5,
+   "x_at": 12.0,
+   "r_at": 14.18
+  },
+  {
+   "type": "or_outro",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "DID YOU KNOW THIS?",
+     "WHITE"
+    ],
+    [
+     "COMMENT YES / NO",
+     "accent"
+    ]
+   ],
+   "vo": "क्या आपको पता था, कि भारत की ये पुरानी फ़ैक्ट्रियाँ अब दूसरे देशों को रक्षा सामान बेच रही हैं? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ]
+}
