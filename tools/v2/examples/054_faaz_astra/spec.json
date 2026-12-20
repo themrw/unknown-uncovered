@@ -1,0 +1,124 @@
+{
+ "format": "story",
+ "theme": "war",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: TWZ, IISS (via TWZ), ThePrint/PTI, Ministry of Defence (via Janes)",
+ "ticker": "FA'AZ vs ASTRA · WHO IS AHEAD IN THE AIR?",
+ "voice_job": "054_main",
+ "scenes": [
+  {
+   "type": "pk_hook",
+   "top": "NOVEMBER 2026 · PAKISTAN",
+   "q": "ITS FIRST 'HOMEMADE' AIR-TO-AIR MISSILE",
+   "price": "WHEN DID INDIA GET THERE?",
+   "vo": "नवंबर दो हज़ार छब्बीस में, पाकिस्तान ने हवा से हवा में मार करने वाली अपनी पहली देसी मिसाइल, फ़ाज़ का टेस्ट किया। पर असली सवाल ये है, कि भारत इस मुक़ाम पर कब पहुँचा था?",
+   "price_at": 6.95
+  },
+  {
+   "type": "fz_claim",
+   "kicker": "FA'AZ · FIRST TEST FROM A JF-17",
+   "title": "HOW 'HOMEMADE' IS IT?",
+   "cards": [
+    [
+     "PAKISTAN'S GIDS SAYS",
+     [
+      "Developed locally",
+      "GIDS says it owns the design (IP)"
+     ],
+     "pk"
+    ],
+    [
+     "SOME EXPERTS SAY",
+     [
+      "Body looks like China's SD-10 missile",
+      "Seeker could be Chinese (IISS analyst)"
+     ],
+     "ex"
+    ]
+   ],
+   "stamp": "NOT CONFIRMED",
+   "src": "Sources: TWZ (4 Nov 2026), IISS analyst via TWZ, idrw · claims never officially confirmed",
+   "vo": "पाकिस्तान की कंपनी जीआईडीएस का दावा है, कि ये मिसाइल वहीं बनी है। लेकिन कुछ विदेशी विशेषज्ञों के मुताबिक़, इसका ढाँचा चीन की एसडी-टेन मिसाइल जैसा दिखता है, और इसका सीकर भी चीन से आया हो सकता है। हालाँकि ये बात आधिकारिक तौर पर कभी साबित नहीं हुई।",
+   "c_at": [
+    0.4,
+    4.15
+   ],
+   "stamp_at": 12.46
+  },
+  {
+   "type": "fz_gap",
+   "kicker": "FIRST TESTS · AIR-TO-AIR MISSILE",
+   "title": "INDIA vs PAKISTAN",
+   "i_yr": 2003,
+   "i_lab": "INDIA · ASTRA",
+   "i_sub": "FIRST TESTS · BALASORE",
+   "p_yr": 2026,
+   "p_lab": "PAKISTAN · FA'AZ",
+   "p_sub": "FIRST TEST · JF-17",
+   "gap": "23 YEARS",
+   "gap_lbl": "INDIA'S FIRST TESTS CAME THIS MUCH EARLIER",
+   "src": "Sources: ThePrint (Astra, May 2003 tests) · TWZ (Fa'az, Nov 2026)",
+   "vo": "अब भारत को देखिए। भारत की अपनी अस्त्र मिसाइल के पहले टेस्ट, मई दो हज़ार तीन में ही, ओडिशा के बालासोर में हो चुके थे। यानी पहले टेस्ट के मामले में, भारत पाकिस्तान से पूरे तेईस साल पहले था।",
+   "i_at": 3.73,
+   "p_at": 7.07,
+   "g_at": 10.26
+  },
+  {
+   "type": "lf_timeline",
+   "bg": null,
+   "kicker": "INDIA'S ASTRA · WHERE IT IS TODAY",
+   "events": [
+    [
+     "IN SERVICE",
+     "ASTRA MK1 ON SU-30MKI",
+     "Inducted into the Indian Air Force",
+     "good"
+    ],
+    [
+     "JUL 2025",
+     "TESTED WITH INDIAN SEEKER",
+     "Indigenous radio-frequency seeker · DRDO + IAF",
+     "good"
+    ],
+    [
+     "FEB 2026",
+     "RAMJET TEST FOR 'GANDIVA'",
+     "Engine tech for the next Astra Mk3",
+     "accent"
+    ]
+   ],
+   "vo": "आज अस्त्र मार्क वन, भारतीय वायुसेना के सुखोई तीस पर लग चुकी है। जुलाई दो हज़ार पच्चीस में, इसका टेस्ट भारत में बने सीकर के साथ हुआ। और फ़रवरी दो हज़ार छब्बीस में, अगली अस्त्र मार्क थ्री यानी गांडीव के रैमजेट इंजन की टेक्नोलॉजी का भी टेस्ट हो चुका है।",
+   "e_at": [
+    0.4,
+    4.05,
+    8.46
+   ]
+  },
+  {
+   "type": "or_outro",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "ASTRA OR FA'AZ?",
+     "WHITE"
+    ],
+    [
+     "COMMENT 1 OR 2",
+     "accent"
+    ]
+   ],
+   "vo": "तो आपको क्या लगता है, हवा की इस होड़ में कौन आगे है, भारत की अस्त्र या पाकिस्तान की फ़ाज़? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ]
+}

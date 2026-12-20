@@ -5535,7 +5535,7 @@ def sc_fz_gap(img, sc, t, D, tg, k):
     rect_a(img, (60, 220, W - 60, 400), (5, 8, 10), 0.8, 22)
     text_a(img, (W / 2, 270), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 28, sc.get("kicker", ""), W - 160), T["accent"], 0.95, "mm")
     text_a(img, (W / 2, 345), sc.get("title", ""), fit_font("anton", 72, sc.get("title", ""), W - 160), WHITE, 1.0, "mm", shadow=8)
-    y0, y1 = sc.get("y0", 2000), sc.get("y1", 2027); xL, xR, ay = 110, W - 110, 980
+    y0, y1 = sc.get("y0", 2000), sc.get("y1", 2027); xL, xR, ay = 110, W - 110, 1060
     X = lambda yr: xL + (yr - y0) / (y1 - y0) * (xR - xL)
     g = ease(clamp(t / 0.8))
     rect_a(img, (xL, ay - 4, xL + (xR - xL) * g, ay + 4), (200, 200, 210), 0.9, 3)
@@ -5558,8 +5558,8 @@ def sc_fz_gap(img, sc, t, D, tg, k):
         c = ease(clamp((t - ga) / 0.4)); xa, xb = X(sc.get("i_yr", 2003)), X(sc.get("p_yr", 2026)); yb = ay - 40
         rect_a(img, (xa, yb - 3, xa + (xb - xa) * c, yb + 3), T["accent"], 1.0, 2)
         s_ = 1.4 - 0.4 * c
-        text_a(img, (W / 2, 640), sc.get("gap", "23 YEARS"), F("anton", int(150 * s_)), T["accent"], c, "mm", shadow=14)
-        text_a(img, (W / 2, 745), sc.get("gap_lbl", ""), fit_font("anton", 44, sc.get("gap_lbl", ""), W - 200), WHITE, c, "mm", shadow=6)
+        text_a(img, (W / 2, 520), sc.get("gap", "23 YEARS"), F("anton", int(150 * s_)), T["accent"], c, "mm", shadow=14)
+        text_a(img, (W / 2, 620), sc.get("gap_lbl", ""), fit_font("anton", 44, sc.get("gap_lbl", ""), W - 200), WHITE, c, "mm", shadow=6)
     text_a(img, (W / 2, 1440), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (190, 195, 200), 0.85, "mm")
     chrome(img, tg)
 
