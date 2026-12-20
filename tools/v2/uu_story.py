@@ -5502,6 +5502,69 @@ def sc_of_export(img, sc, t, D, tg, k):
 
 R.SCENE_FN.update({"of_hook": sc_of_hook, "of_split": sc_of_split, "of_flip": sc_of_flip, "of_export": sc_of_export})
 
+# ---------------------------------------------------------------- reel 049: Fa'az vs Astra (fz_*)
+def sc_fz_claim(img, sc, t, D, tg, k):
+    rect_a(img, (60, 220, W - 60, 400), (5, 8, 10), 0.8, 22)
+    text_a(img, (W / 2, 270), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 28, sc.get("kicker", ""), W - 160), T["accent"], 0.95, "mm")
+    text_a(img, (W / 2, 345), sc.get("title", ""), fit_font("anton", 72, sc.get("title", ""), W - 160), WHITE, 1.0, "mm", shadow=8)
+    cards = sc.get("cards", []); ats = sc.get("c_at", [0.5 + 4 * i for i in range(len(cards))])
+    y = 470
+    for i, (who, lines, kind) in enumerate(cards):
+        hgt = 110 + 62 * len(lines)
+        if t >= ats[i]:
+            b = ease(clamp((t - ats[i]) / 0.45)); col = (90, 200, 120) if kind == "pk" else (120, 170, 255)
+            dx = 60 * (1 - b)
+            rect_a(img, (80 + dx, y, W - 80 + dx, y + hgt), (8, 12, 20), 0.9 * b, 22, col, 4)
+            text_a(img, (120 + dx, y + 55), who, fit_font("anton", 46, who, W - 260), col, b, "lm")
+            for j, ln in enumerate(lines):
+                text_a(img, (120 + dx, y + 120 + 62 * j), "• " + ln, fit_font("disp", 40, "• " + ln, W - 260, "Bold"), WHITE, b, "lm")
+        y += hgt + 40
+    sa = sc.get("stamp_at", 99)
+    if t > sa:
+        c = ease(clamp((t - sa) / 0.3)); s_ = 1.5 - 0.5 * c
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); f = F("anton", int(110 * s_)); st = sc.get("stamp", "UNCONFIRMED")
+        ImageDraw.Draw(lay).text((W / 2, 0), "", font=f)
+        tw = f.getlength(st); box = Image.new("RGBA", (int(tw + 80), int(150 * s_)), (0, 0, 0, 0)); bd = ImageDraw.Draw(box)
+        bd.rounded_rectangle([4, 4, box.width - 4, box.height - 4], 18, outline=(235, 60, 55, int(255 * c)), width=10)
+        bd.text((box.width / 2, box.height / 2), st, font=f, fill=(235, 60, 55, int(255 * c)), anchor="mm")
+        box = box.rotate(8, expand=True, resample=Image.BICUBIC); img.alpha_composite(box, (int(W / 2 - box.width / 2), int(1230 - box.height / 2)))
+    text_a(img, (W / 2, 1440), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (190, 195, 200), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_fz_gap(img, sc, t, D, tg, k):
+    rect_a(img, (60, 220, W - 60, 400), (5, 8, 10), 0.8, 22)
+    text_a(img, (W / 2, 270), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 28, sc.get("kicker", ""), W - 160), T["accent"], 0.95, "mm")
+    text_a(img, (W / 2, 345), sc.get("title", ""), fit_font("anton", 72, sc.get("title", ""), W - 160), WHITE, 1.0, "mm", shadow=8)
+    y0, y1 = sc.get("y0", 2000), sc.get("y1", 2027); xL, xR, ay = 110, W - 110, 980
+    X = lambda yr: xL + (yr - y0) / (y1 - y0) * (xR - xL)
+    g = ease(clamp(t / 0.8))
+    rect_a(img, (xL, ay - 4, xL + (xR - xL) * g, ay + 4), (200, 200, 210), 0.9, 3)
+    for yr in range(y0, y1 + 1, 5):
+        text_a(img, (X(yr), ay + 45), str(yr), F("mono", 24), (170, 175, 185), g, "mm")
+    ia, pa, ga = sc.get("i_at", 99), sc.get("p_at", 99), sc.get("g_at", 99)
+    SAF, PKG = (255, 153, 51), (60, 190, 110)
+    def pin(yr, col, lab, sub, at, up):
+        if t < at: return
+        b = ease(clamp((t - at) / 0.45)); x = X(yr)
+        glow_dot(img, x, ay, 18, col, b)
+        yy = ay - 170 if up else ay + 170
+        rect_a(img, (x - 3, min(ay, yy), x + 3, max(ay, yy)), col, b, 2)
+        text_a(img, (x, yy - (45 if up else -45)), str(yr), F("anton", 78), col, b, "mm", shadow=8)
+        text_a(img, (min(max(x, 230), W - 230), yy - (125 if up else -125)), lab, fit_font("anton", 44, lab, 440), WHITE, b, "mm", shadow=6)
+        text_a(img, (min(max(x, 230), W - 230), yy - (170 if up else -175)), sub, fit_font("mono", 22, sub, 440), (200, 205, 210), b, "mm")
+    pin(sc.get("i_yr", 2003), SAF, sc.get("i_lab", "INDIA · ASTRA"), sc.get("i_sub", ""), ia, True)
+    pin(sc.get("p_yr", 2026), PKG, sc.get("p_lab", "PAKISTAN · FA'AZ"), sc.get("p_sub", ""), pa, False)
+    if t > ga:
+        c = ease(clamp((t - ga) / 0.4)); xa, xb = X(sc.get("i_yr", 2003)), X(sc.get("p_yr", 2026)); yb = ay - 40
+        rect_a(img, (xa, yb - 3, xa + (xb - xa) * c, yb + 3), T["accent"], 1.0, 2)
+        s_ = 1.4 - 0.4 * c
+        text_a(img, (W / 2, 640), sc.get("gap", "23 YEARS"), F("anton", int(150 * s_)), T["accent"], c, "mm", shadow=14)
+        text_a(img, (W / 2, 745), sc.get("gap_lbl", ""), fit_font("anton", 44, sc.get("gap_lbl", ""), W - 200), WHITE, c, "mm", shadow=6)
+    text_a(img, (W / 2, 1440), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (190, 195, 200), 0.85, "mm")
+    chrome(img, tg)
+
+R.SCENE_FN.update({"fz_claim": sc_fz_claim, "fz_gap": sc_fz_gap})
+
 
 if __name__ == "__main__":
     R.main()
