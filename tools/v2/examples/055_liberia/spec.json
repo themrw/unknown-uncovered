@@ -1,0 +1,116 @@
+{
+ "format": "story",
+ "theme": "space",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: UN News (2007), UN Peacekeeping, UN Women (2016), CRPF",
+ "ticker": "2007 · THE UN'S FIRST ALL-FEMALE POLICE UNIT",
+ "voice_job": "055_main",
+ "scenes": [
+  {
+   "type": "lb_hook",
+   "top": "2007 · A FIRST IN UN HISTORY",
+   "big": "AN ALL-WOMEN POLICE UNIT",
+   "q": "FROM WHICH COUNTRY?",
+   "vo": "दो हज़ार सात में, संयुक्त राष्ट्र के इतिहास में पहली बार, सिर्फ़ महिलाओं की एक पुलिस यूनिट, गृहयुद्ध से तबाह एक देश में भेजी गई। ये महिलाएँ किस देश से थीं, और उन्होंने वहाँ ऐसा क्या बदल दिया?",
+   "bg": "media/055_liberia/bluehelmet_v.jpg",
+   "dark": 0.3,
+   "q_at": 7.8
+  },
+  {
+   "type": "lb_route",
+   "top": "INDIA → LIBERIA",
+   "sub": "WEST AFRICA · AFTER 10+ YEARS OF CIVIL WAR",
+   "cards": [
+    [
+     "JANUARY 2007 · MONROVIA",
+     "FIRST ALL-FEMALE UN FORMED POLICE UNIT"
+    ],
+    [
+     "CRPF · INDIA",
+     "COMMANDER: SEEMA DHUNDIYA"
+    ]
+   ],
+   "src": "Sources: UN News (Jan 2007), CRPF · India's official boundary",
+   "vo": "देश था लाइबेरिया, पश्चिम अफ़्रीका का वो देश, जो दस साल से भी ज़्यादा समय तक गृहयुद्ध झेल चुका था। और वहाँ पहुँचीं भारत की सीआरपीएफ़ की महिला जवान, जिनकी कमांडर थीं, सीमा धुंडिया।",
+   "clon": 42.0,
+   "clat": 12.0,
+   "span": 118.0,
+   "lbr_at": 0.3,
+   "route_at": 6.28,
+   "route_dur": 2.4,
+   "c_at": [
+    7.48,
+    9.52
+   ]
+  },
+  {
+   "type": "lb_unit",
+   "kicker": "THE UNIT · UN MISSION IN LIBERIA",
+   "title": "WHO WAS IN IT?",
+   "women": 103,
+   "men": 22,
+   "years": "10 YEARS · NEW TEAM EVERY YEAR",
+   "src": "Sources: UN News (2007), UN Peacekeeping",
+   "vo": "इस यूनिट में एक सौ तीन महिलाएँ ऑपरेशन संभालती थीं, और बाईस पुरुष सिर्फ़ लॉजिस्टिक्स में थे। हर साल नई टीम आती रही, और ये यूनिट पूरे दस साल तक लाइबेरिया में तैनात रही।",
+   "bg": "media/055b_liberia/unflag_0.jpg",
+   "dark": 0.72,
+   "w_at": 0.3,
+   "m_at": 3.22,
+   "y_at": 5.73
+  },
+  {
+   "type": "kp_quote",
+   "kicker": "MONROVIA · LIBERIA",
+   "quote": "“WE SEE YOU|AS FAMILY.”",
+   "who": "— President Ellen Johnson-Sirleaf, Liberia (via UN, 2016)",
+   "s1": "INDIA'S WOMEN IN BLUE",
+   "s2": "10 YEARS IN LIBERIA",
+   "vo": "लाइबेरिया की राष्ट्रपति, एलेन जॉनसन सरलीफ़ जी ने इन महिलाओं से कहा था, कि हम आपको परिवार की तरह देखते हैं। वो तो ये भी चाहती थीं, कि भारतीय यूनिट कुछ और समय वहीं रुके।",
+   "doc": "UN MISSION IN LIBERIA · 2016",
+   "src": "Source: UN Mine Action / UNMIL (2016)",
+   "doc_at": 0.4,
+   "stamp_at": 6.68
+  },
+  {
+   "type": "lb_count",
+   "kicker": "WOMEN IN LIBERIA'S SECURITY SECTOR",
+   "title": "THE REAL IMPACT",
+   "v0": 6,
+   "v1": 17,
+   "l0": "BEFORE THE INDIAN UNIT",
+   "l1": "BY 2016",
+   "note": "OUT OF EVERY 100 PERSONNEL",
+   "src": "Source: UN Peacekeeping / UN Women (2016)",
+   "vo": "पर असली कमाल आँकड़ों में दिखा। संयुक्त राष्ट्र के मुताबिक़, भारतीय दल के आने से पहले, लाइबेरिया के सुरक्षा बलों में सिर्फ़ छह प्रतिशत महिलाएँ थीं। और दो हज़ार सोलह तक, ये बढ़कर सत्रह प्रतिशत हो गईं।",
+   "bg": "media/055_liberia/unmil_2.jpg",
+   "dark": 0.78,
+   "f_at": 8.78
+  },
+  {
+   "type": "or_outro",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "DID YOU KNOW THIS?",
+     "WHITE"
+    ],
+    [
+     "COMMENT YES / NO",
+     "accent"
+    ]
+   ],
+   "vo": "संयुक्त राष्ट्र ने इन्हें, लाइबेरिया की महिलाओं के लिए रोल मॉडल कहा। क्या आपको ये कहानी पहले से पता थी? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ]
+}
