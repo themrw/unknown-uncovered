@@ -5565,6 +5565,129 @@ def sc_fz_gap(img, sc, t, D, tg, k):
 
 R.SCENE_FN.update({"fz_claim": sc_fz_claim, "fz_gap": sc_fz_gap})
 
+# ---------------------------------------------------------------- reel 050: India's all-female UN police unit, Liberia (lb_*)
+UN_BLUE = (90, 170, 255); LB_SAF = (255, 160, 60)
+
+def _lb_person(d, x, y, s, col):
+    d.ellipse([x - 9 * s, y - 30 * s, x + 9 * s, y - 12 * s], fill=col)
+    d.rounded_rectangle([x - 13 * s, y - 9 * s, x + 13 * s, y + 24 * s], int(8 * s), fill=col)
+
+def _lb_grid(img, n, cols, x0, y0, dx, dy, s, colf, t=1.0):
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for i in range(n):
+        r, c = divmod(i, cols); col = colf(i)
+        if col is None: continue
+        _lb_person(d, x0 + c * dx, y0 + r * dy, s, col)
+    img.alpha_composite(lay)
+
+def _lb_head(img, t, sc, y0=220, y1=420):
+    rect_a(img, (60, y0, W - 60, y1), (5, 8, 14), 0.82, 22)
+    text_a(img, (W / 2, y0 + 52), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 28, sc.get("kicker", ""), W - 160), UN_BLUE, 0.95, "mm")
+    text_a(img, (W / 2, y0 + 132), sc.get("title", ""), fit_font("anton", 76, sc.get("title", ""), W - 160), WHITE, 1.0, "mm", shadow=8)
+
+def sc_lb_hook(img, sc, t, D, tg, k):
+    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.5))
+    else:
+        g = Image.new("RGBA", (W, H), (6, 14, 30, 255)); gd = ImageDraw.Draw(g)
+        for r in range(900, 0, -30): gd.ellipse([W / 2 - r, 1000 - r, W / 2 + r, 1000 + r], fill=(10 + r // 60, 30 + r // 30, 60 + r // 14, 255))
+        img.alpha_composite(g)
+        n = 103; cols = 12
+        _lb_grid(img, n, cols, 150, 760 + 10 * math.sin(t * 2), 71, 72, 1.15, lambda i: UN_BLUE + (int(255 * clamp((t * 30 - i) / 6)),))
+    rect_a(img, (60, 210, W - 60, 620), (5, 8, 14), 0.8, 24)
+    text_a(img, (W / 2, 290), sc.get("top", ""), fit_font("anton", 64, sc.get("top", ""), W - 180), UN_BLUE, 1.0, "mm", shadow=8)
+    s_ = 1.0 + 0.03 * math.sin(t * 4)
+    text_a(img, (W / 2, 420), sc.get("big", ""), fit_font("anton", int(118 * s_), sc.get("big", ""), W - 150), WHITE, 1.0, "mm", shadow=12)
+    qa = sc.get("q_at", 99)
+    if t > qa:
+        c = ease(clamp((t - qa) / 0.4))
+        text_a(img, (W / 2, 545), sc.get("q", ""), fit_font("anton", 70, sc.get("q", ""), W - 180), T["accent"], c, "mm", shadow=8)
+    chrome(img, tg)
+
+def sc_lb_route(img, sc, t, D, tg, k):
+    V = mn_view(sc.get("clon", 33.0), sc.get("clat", 12.0), sc.get("span", 100.0)); P, kk = V
+    key = ("lbmap", sc.get("clon", 33.0))
+    if key not in _CG:
+        polys = _cg_polys(); lay = Image.new("RGBA", (W, H), (6, 12, 22, 255)); d = ImageDraw.Draw(lay)
+        for i in range(0, W, 60): d.line([(i, 0), (i, H)], fill=(14, 24, 38, 255), width=1)
+        for j in range(0, H, 60): d.line([(0, j), (W, j)], fill=(14, 24, 38, 255), width=1)
+        for a3, g in polys.items():
+            if a3 in ("IND", "LBR"): continue
+            _mn_draw_geom(d, g, P, fill=(24, 34, 48, 255), outline=(52, 70, 92, 255), width=2)
+        _mn_draw_geom(d, polys["IND"], P, fill=(70, 48, 20, 255), outline=LB_SAF + (255,), width=4)
+        _CG[key] = lay
+    img.alpha_composite(_CG[key])
+    lbr = _cg_polys().get("LBR")
+    la = sc.get("lbr_at", 0.5)
+    if lbr is not None and t > la:
+        c = ease(clamp((t - la) / 0.5)); lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dd = ImageDraw.Draw(lay)
+        _mn_draw_geom(dd, lbr, P, fill=UN_BLUE + (int((120 + 60 * math.sin(t * 3)) * c),), outline=(170, 215, 255, int(255 * c)), width=4)
+        img.alpha_composite(lay)
+        x, y = P(-9.4, 6.4); rr = 50 + 12 * math.sin(t * 4)
+        ImageDraw.Draw(img).ellipse([x - rr, y - rr, x + rr, y + rr], outline=UN_BLUE + (int(200 * c),), width=5)
+        _mn_label(img, (x + 10, y + 95), "LIBERIA", (190, 225, 255), c, 52)
+    ra = sc.get("route_at", 99)
+    if t > ra:
+        _mn_label(img, P(79.0, 22.0), "INDIA", (255, 200, 130), 1.0, 52)
+        f = ease_io(clamp((t - ra) / sc.get("route_dur", 3.0)))
+        a_, b_ = P(77.2, 28.6), P(-10.8, 6.3); m_ = ((a_[0] + b_[0]) / 2, min(a_[1], b_[1]) - 330)
+        pts = []
+        for j in range(61):
+            u = j / 60 * f; pts.append(((1 - u) ** 2 * a_[0] + 2 * (1 - u) * u * m_[0] + u * u * b_[0], (1 - u) ** 2 * a_[1] + 2 * (1 - u) * u * m_[1] + u * u * b_[1]))
+        d = ImageDraw.Draw(img); d.line(pts, fill=LB_SAF + (255,), width=7)
+        glow_dot(img, pts[-1][0], pts[-1][1], 14, WHITE, 1.0); glow_dot(img, a_[0], a_[1], 10, LB_SAF, 1.0)
+    text_a(img, (W / 2, 250), sc.get("top", ""), fit_font("anton", 70, sc.get("top", ""), W - 120), WHITE, 1.0, "mm", shadow=10)
+    text_a(img, (W / 2, 330), sc.get("sub", ""), fit_font("mono", 28, sc.get("sub", ""), W - 140), UN_BLUE, 0.95, "mm", shadow=6)
+    _cg_cards(img, t, sc.get("cards", []), sc.get("c_at", [99] * 3), y0=1130, step=150, col=UN_BLUE)
+    text_a(img, (W / 2, 1450), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (170, 180, 195), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_lb_unit(img, sc, t, D, tg, k):
+    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.62))
+    _lb_head(img, t, sc)
+    nw, nm = sc.get("women", 103), sc.get("men", 22); wa, ma = sc.get("w_at", 0.5), sc.get("m_at", 99)
+    def colf(i):
+        if i < nw:
+            a = clamp((t - wa) * 40 - i * 0.4) if t > wa else 0
+            return UN_BLUE + (int(255 * clamp(a)),) if a > 0 else None
+        a = clamp((t - ma) * 30 - (i - nw) * 0.6) if t > ma else 0
+        return (150, 155, 165, int(255 * clamp(a))) if a > 0 else None
+    _lb_grid(img, nw + nm, 13, 115, 560, 70, 66, 1.0, colf)
+    if t > wa + 1.0:
+        c = ease(clamp((t - wa - 1.0) / 0.4))
+        text_a(img, (W / 2 - 230, 1205), f"{int(min(nw, max(1, (t - wa) * 100))):d}", F("anton", 120), UN_BLUE, c, "mm", shadow=8)
+        text_a(img, (W / 2 - 230, 1290), "WOMEN · OPERATIONS", F("anton", 36), WHITE, c, "mm")
+    if t > ma + 0.6:
+        c = ease(clamp((t - ma - 0.6) / 0.4))
+        text_a(img, (W / 2 + 250, 1205), str(nm), F("anton", 120), (190, 195, 205), c, "mm", shadow=8)
+        text_a(img, (W / 2 + 250, 1290), "MEN · LOGISTICS", F("anton", 36), WHITE, c, "mm")
+    ya = sc.get("y_at", 99)
+    if t > ya:
+        c = ease(clamp((t - ya) / 0.35))
+        rect_a(img, (150, 1330, W - 150, 1420), (8, 30, 60), 0.92 * c, 20, UN_BLUE, 3)
+        text_a(img, (W / 2, 1375), sc.get("years", ""), fit_font("anton", 54, sc.get("years", ""), W - 360), WHITE, c, "mm")
+    text_a(img, (W / 2, 1452), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (170, 180, 195), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_lb_count(img, sc, t, D, tg, k):
+    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.7))
+    _lb_head(img, t, sc)
+    v0, v1 = sc.get("v0", 6), sc.get("v1", 17); fa = sc.get("f_at", 99)
+    g = ease_io(clamp((t - fa) / 2.2)) if t > fa else 0.0; v = v0 + (v1 - v0) * g
+    nOn = int(round(v))
+    def colf(i):
+        if i < v0: return LB_SAF + (255,)
+        if i < nOn: return UN_BLUE + (255,)
+        return (60, 66, 80, 255)
+    _lb_grid(img, 100, 10, 225, 520, 70, 64, 0.95, colf)
+    text_a(img, (W / 2, 1210), f"{int(round(v))}%", F("anton", 170), UN_BLUE if g > 0 else LB_SAF, 1.0, "mm", shadow=14)
+    lbl = sc.get("l1", "2016") if g > 0.5 else sc.get("l0", "BEFORE 2007")
+    text_a(img, (W / 2, 1325), lbl, F("anton", 50), WHITE, 1.0, "mm", shadow=6)
+    text_a(img, (W / 2, 1400), sc.get("note", ""), fit_font("mono", 24, sc.get("note", ""), W - 160), (200, 210, 225), 0.9, "mm")
+    text_a(img, (W / 2, 1452), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (170, 180, 195), 0.85, "mm")
+    chrome(img, tg)
+
+R.SCENE_FN.update({"lb_hook": sc_lb_hook, "lb_route": sc_lb_route, "lb_unit": sc_lb_unit, "lb_count": sc_lb_count})
+
 
 if __name__ == "__main__":
     R.main()
