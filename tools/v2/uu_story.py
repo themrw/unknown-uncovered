@@ -5586,13 +5586,15 @@ def _lb_head(img, t, sc, y0=220, y1=420):
     text_a(img, (W / 2, y0 + 132), sc.get("title", ""), fit_font("anton", 76, sc.get("title", ""), W - 160), WHITE, 1.0, "mm", shadow=8)
 
 def sc_lb_hook(img, sc, t, D, tg, k):
-    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.5))
+    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.5)); credit(img, sc["bg"], clamp(t / 0.6))
     else:
-        g = Image.new("RGBA", (W, H), (6, 14, 30, 255)); gd = ImageDraw.Draw(g)
-        for r in range(900, 0, -30): gd.ellipse([W / 2 - r, 1000 - r, W / 2 + r, 1000 + r], fill=(10 + r // 60, 30 + r // 30, 60 + r // 14, 255))
-        img.alpha_composite(g)
+        if "lbg" not in _CG:
+            yy, xx = np.mgrid[0:H // 4, 0:W // 4]; r = np.sqrt((xx - W / 8) ** 2 + (yy - 250) ** 2) / 300.0
+            f = np.clip(1 - r, 0, 1)[..., None]; a = (np.array([6, 14, 30]) + f * np.array([20, 60, 110])).astype(np.uint8)
+            _CG["lbg"] = Image.fromarray(np.dstack([a, np.full(a.shape[:2], 255, np.uint8)])).resize((W, H), Image.BILINEAR)
+        img.alpha_composite(_CG["lbg"])
         n = 103; cols = 12
-        _lb_grid(img, n, cols, 150, 760 + 10 * math.sin(t * 2), 71, 72, 1.15, lambda i: UN_BLUE + (int(255 * clamp((t * 30 - i) / 6)),))
+        _lb_grid(img, n, cols, 150, 760 + 10 * math.sin(t * 2), 71, 72, 1.15, lambda i: UN_BLUE + (int(255 * clamp((t * 160 - i) / 10 + 0.3)),))
     rect_a(img, (60, 210, W - 60, 620), (5, 8, 14), 0.8, 24)
     text_a(img, (W / 2, 290), sc.get("top", ""), fit_font("anton", 64, sc.get("top", ""), W - 180), UN_BLUE, 1.0, "mm", shadow=8)
     s_ = 1.0 + 0.03 * math.sin(t * 4)
@@ -5624,7 +5626,7 @@ def sc_lb_route(img, sc, t, D, tg, k):
         img.alpha_composite(lay)
         x, y = P(-9.4, 6.4); rr = 50 + 12 * math.sin(t * 4)
         ImageDraw.Draw(img).ellipse([x - rr, y - rr, x + rr, y + rr], outline=UN_BLUE + (int(200 * c),), width=5)
-        _mn_label(img, (x + 10, y + 95), "LIBERIA", (190, 225, 255), c, 52)
+        _mn_label(img, (x + 70, y + 20), "LIBERIA", (190, 225, 255), c, 52, "lm")
     ra = sc.get("route_at", 99)
     if t > ra:
         _mn_label(img, P(79.0, 22.0), "INDIA", (255, 200, 130), 1.0, 52)
@@ -5642,7 +5644,7 @@ def sc_lb_route(img, sc, t, D, tg, k):
     chrome(img, tg)
 
 def sc_lb_unit(img, sc, t, D, tg, k):
-    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.62))
+    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.62)); credit(img, sc["bg"], clamp(t / 0.6))
     _lb_head(img, t, sc)
     nw, nm = sc.get("women", 103), sc.get("men", 22); wa, ma = sc.get("w_at", 0.5), sc.get("m_at", 99)
     def colf(i):
@@ -5651,7 +5653,7 @@ def sc_lb_unit(img, sc, t, D, tg, k):
             return UN_BLUE + (int(255 * clamp(a)),) if a > 0 else None
         a = clamp((t - ma) * 30 - (i - nw) * 0.6) if t > ma else 0
         return (150, 155, 165, int(255 * clamp(a))) if a > 0 else None
-    _lb_grid(img, nw + nm, 13, 115, 560, 70, 66, 1.0, colf)
+    _lb_grid(img, nw + nm, 13, 115, 545, 70, 60, 1.0, colf)
     if t > wa + 1.0:
         c = ease(clamp((t - wa - 1.0) / 0.4))
         text_a(img, (W / 2 - 230, 1205), f"{int(min(nw, max(1, (t - wa) * 100))):d}", F("anton", 120), UN_BLUE, c, "mm", shadow=8)
@@ -5669,7 +5671,7 @@ def sc_lb_unit(img, sc, t, D, tg, k):
     chrome(img, tg)
 
 def sc_lb_count(img, sc, t, D, tg, k):
-    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.7))
+    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.7)); credit(img, sc["bg"], clamp(t / 0.6))
     _lb_head(img, t, sc)
     v0, v1 = sc.get("v0", 6), sc.get("v1", 17); fa = sc.get("f_at", 99)
     g = ease_io(clamp((t - fa) / 2.2)) if t > fa else 0.0; v = v0 + (v1 - v0) * g
