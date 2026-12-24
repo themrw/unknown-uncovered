@@ -1,0 +1,147 @@
+{
+ "format": "story",
+ "theme": "space",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: PIB / MoD, The Week (Ajay Singh), Business Standard, The Hindu, ThePrint",
+ "ticker": "SIACHEN 1984 · OPERATION MEGHDOOT",
+ "voice_job": "057_main",
+ "scenes": [
+  {
+   "type": "sg_hook",
+   "top": "1984 · A SUPPLIER IN LONDON",
+   "big": "ONE BIG ORDER",
+   "q": "HOW DID IT HELP INDIA WIN SIACHEN?",
+   "vo": "उन्नीस सौ चौरासी में, लंदन के एक सप्लायर के पास आए कपड़ों के एक बड़े ऑर्डर ने, भारत को पाकिस्तान के एक ख़ुफ़िया प्लान का बड़ा सुराग़ दे दिया। और फिर जो हुआ, उसने भारत को दुनिया का सबसे ऊँचा युद्धक्षेत्र दिला दिया।",
+   "bg": "media/057_siachen/karakoram_1.jpg",
+   "dark": 0.45,
+   "q_at": 8.36
+  },
+  {
+   "type": "sg_map",
+   "top": "THE SIACHEN GLACIER",
+   "sub": "KARAKORAM · LADAKH · INDIA'S OFFICIAL MAP",
+   "pin": "SIACHEN GLACIER",
+   "pin_sub": "ABOUT 76 KM OF ICE",
+   "clon": 76.0,
+   "clat": 33.6,
+   "span": 24.0,
+   "cards": [
+    [
+     "1980s",
+     "INDIA AND PAKISTAN BOTH WANTED IT",
+     "accent"
+    ]
+   ],
+   "src": "Sources: The Hindu (2024), ThePrint · Map: Natural Earth (India POV)",
+   "vo": "सियाचिन ग्लेशियर, लद्दाख में काराकोरम की ऊँचाइयों पर, क़रीब छिहत्तर किलोमीटर लंबी बर्फ़ की नदी है। अस्सी के दशक में, भारत और पाकिस्तान, दोनों इस बर्फ़ीले इलाक़े पर क़ब्ज़े की होड़ में थे।",
+   "s_at": 0.5,
+   "c_at": [
+    6.39
+   ]
+  },
+  {
+   "type": "sg_order",
+   "kicker": "AS REPORTED · LONDON · EARLY 1984",
+   "title": "THE ORDER THAT LEAKED A PLAN",
+   "slip": "ORDER FORM · ARCTIC WEATHER GEAR",
+   "lines": [
+    "ITEM: COLD-WEATHER CLOTHING & GEAR",
+    "QUANTITY: VERY LARGE",
+    "CUSTOMER: PAKISTAN ARMY"
+   ],
+   "stamp1": "SAME SUPPLIER AS INDIA'S ARMY",
+   "stamp2": "TIP-OFF → INDIA",
+   "src": "Sources: The Week (book by Ajay Singh, 2026), Live History India, DNA",
+   "vo": "रिपोर्ट्स के मुताबिक़, पाकिस्तान ने बर्फ़ में लड़ने वाले कपड़ों का, बहुत बड़ा ऑर्डर लंदन के एक सप्लायर को दिया। लेकिन वही सप्लायर, भारतीय सेना को भी सामान देता था, और ये ख़बर भारत तक पहुँच गई।",
+   "p_at": 0.3,
+   "l_at": [
+    0.9,
+    4.05,
+    5.2
+   ],
+   "stamp1_at": 7.17,
+   "stamp2_at": 9.97
+  },
+  {
+   "type": "sg_race",
+   "kicker": "INDIAN INTELLIGENCE · APRIL 1984",
+   "title": "THE RACE FOR THE ICE",
+   "i_lab": "INDIA MOVES",
+   "p_lab": "PAK PLAN (REPORTED)",
+   "gap": "4 DAYS EARLIER",
+   "tag": "13 APRIL = BAISAKHI",
+   "src": "Sources: The Week, ThePrint, DNA (intelligence reports)",
+   "vo": "भारतीय ख़ुफ़िया रिपोर्टों के मुताबिक़, पाकिस्तान सत्रह अप्रैल के आसपास आगे बढ़ने वाला था। इसलिए भारत ने चार दिन पहले, तेरह अप्रैल को चुना, बैसाखी का दिन, जब दुश्मन को सबसे कम उम्मीद होती।",
+   "p_at": 3.01,
+   "i_at": 5.91,
+   "x_at": 6.79,
+   "g_at": 6.69,
+   "b_at": 8.91
+  },
+  {
+   "type": "sg_alt",
+   "kicker": "13 APRIL 1984 · MORNING",
+   "title": "ONE SOLDIER AT A TIME",
+   "alt0": 3000,
+   "alt1": 5450,
+   "alt_lbl": "BILAFOND LA PASS · SALTORO RIDGE",
+   "name": "OPERATION MEGHDOOT",
+   "src": "Sources: Business Standard (2024), PIB / Ministry of Defence",
+   "vo": "तेरह अप्रैल उन्नीस सौ चौरासी की सुबह, वायुसेना के हेलीकॉप्टरों ने, एक-एक सैनिक को उड़ाकर, पाँच हज़ार चार सौ पचास मीटर ऊँचे, बिलाफ़ोंड ला दर्रे तक पहुँचाया। इस मिशन का नाम था, ऑपरेशन मेघदूत।",
+   "bg": "media/057_siachen/siachen_3.jpg",
+   "dark": 0.6,
+   "a_at": 4.29,
+   "a_dur": 3.5,
+   "m_at": 10.19
+  },
+  {
+   "type": "sg_years",
+   "kicker": "MEGHDOOT = 'CLOUD MESSENGER'",
+   "title": "STILL ON GUARD",
+   "big": "40+ YEARS",
+   "big_lbl": "INDIAN TROOPS STILL HOLD THE HEIGHTS",
+   "src": "Sources: Rising Kashmir, The Hindu / IAF (2024), The Tribune (2024)",
+   "vo": "मेघदूत का मतलब है, बादलों का दूत। सियाचिन में दो हज़ार तीन से गोलीबारी बंद है, लेकिन भारतीय सैनिक आज भी वहाँ, एक सौ दस किलोमीटर लंबी लाइन पर, कड़ाके की ठंड में पहरा दे रहे हैं।",
+   "bg": "media/057_siachen/siachen_4.jpg",
+   "dark": 0.62,
+   "f_at": 0.3,
+   "e_at": 5.57,
+   "chips": [
+    "CEASEFIRE SINCE 2003",
+    "AGPL · 110 KM",
+    "DOWN TO −40°C"
+   ],
+   "ch_at": [
+    2.55,
+    7.71,
+    9.93
+   ]
+  },
+  {
+   "type": "or_outro",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "DID YOU KNOW THIS?",
+     "WHITE"
+    ],
+    [
+     "COMMENT YES / NO",
+     "accent"
+    ]
+   ],
+   "vo": "क्या आपको पता था, कि सियाचिन की कहानी में, कपड़ों के एक ऑर्डर का इतना बड़ा रोल था? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ]
+}
