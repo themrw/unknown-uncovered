@@ -5690,6 +5690,62 @@ def sc_lb_count(img, sc, t, D, tg, k):
 
 R.SCENE_FN.update({"lb_hook": sc_lb_hook, "lb_route": sc_lb_route, "lb_unit": sc_lb_unit, "lb_count": sc_lb_count})
 
+# ---------------------------------------------------------------- reel 051: Pakistan IMF tranche vs debt (im_*)
+IM_GRN = (80, 220, 140); IM_RED = (235, 70, 60)
+
+def sc_im_hook(img, sc, t, D, tg, k):
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for i in range(46):   # falling dollar notes
+        ph = ((t * 0.18 + i * 0.137) % 1.0); x = (i * 197) % W + 40 * math.sin(t + i); y = -80 + ph * (H + 160)
+        a = int(140 * (1 - abs(ph - 0.5) * 1.6)) if ph < 0.95 else 0
+        if a <= 0: continue
+        w_, h_ = 110, 52; ang = math.sin(t * 2 + i) * 0.6
+        pts = [(-w_ / 2, -h_ / 2), (w_ / 2, -h_ / 2), (w_ / 2, h_ / 2), (-w_ / 2, h_ / 2)]
+        pts = [(x + px * math.cos(ang) - py * math.sin(ang), y + px * math.sin(ang) + py * math.cos(ang)) for px, py in pts]
+        d.polygon(pts, fill=(60, 150, 90, a), outline=(140, 230, 170, a))
+    img.alpha_composite(lay)
+    rect_a(img, (60, 230, W - 60, 470), (5, 10, 8), 0.82, 24)
+    text_a(img, (W / 2, 300), sc.get("top", ""), fit_font("anton", 58, sc.get("top", ""), W - 180), (170, 230, 190), 1.0, "mm", shadow=8)
+    text_a(img, (W / 2, 400), sc.get("sub", ""), fit_font("anton", 66, sc.get("sub", ""), W - 180), WHITE, 1.0, "mm", shadow=8)
+    s_ = 1.0 + 0.025 * math.sin(t * 4)
+    text_a(img, (W / 2, 800), sc.get("big", "$1.2 BILLION"), fit_font("anton", int(190 * s_), sc.get("big", ""), W - 100), IM_GRN, 1.0, "mm", shadow=18)
+    qa = sc.get("q_at", 99)
+    if t > qa:
+        c = ease(clamp((t - qa) / 0.35)); sc_ = 1.3 - 0.3 * c
+        rect_a(img, (110, 1010, W - 110, 1190), (60, 10, 10), 0.92 * c, 28, IM_RED, 5)
+        text_a(img, (W / 2, 1100), sc.get("q", ""), fit_font("anton", int(96 * sc_), sc.get("q", ""), W - 280), WHITE, c, "mm", shadow=8)
+    text_a(img, (W / 2, 1440), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (180, 190, 185), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_im_month(img, sc, t, D, tg, k):
+    rect_a(img, (60, 220, W - 60, 420), (5, 8, 10), 0.8, 22)
+    text_a(img, (W / 2, 275), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 28, sc.get("kicker", ""), W - 160), T["accent"], 0.95, "mm")
+    text_a(img, (W / 2, 355), sc.get("title", ""), fit_font("anton", 74, sc.get("title", ""), W - 160), WHITE, 1.0, "mm", shadow=8)
+    months = ["JUL", "AUG", "SEP", "OCT", "NOV", "DEC", "JAN", "FEB", "MAR", "APR", "MAY", "JUN"]
+    ya = sc.get("y_at", 0.5); ia = sc.get("i_at", 99)
+    bw, bh, gx, gy, x0, y0 = 220, 150, 25, 25, 115, 520
+    for j, m in enumerate(months):
+        r, c_ = divmod(j, 4); x = x0 + c_ * (bw + gx); y = y0 + r * (bh + gy)
+        a = ease(clamp((t - ya - j * 0.08) / 0.3))
+        if a <= 0: continue
+        hit_ = j == 0 and t > ia
+        col = IM_GRN if hit_ else IM_RED
+        rect_a(img, (x, y, x + bw, y + bh), (40, 12, 12) if not hit_ else (10, 50, 25), 0.9 * a, 18, col, 4)
+        text_a(img, (x + bw / 2, y + 45), m, F("anton", 40), (230, 230, 230), a, "mm")
+        text_a(img, (x + bw / 2, y + 105), "$1.2 B", F("anton", 46), col, a, "mm")
+    if t > ya + 1.2:
+        c = ease(clamp((t - ya - 1.2) / 0.4))
+        text_a(img, (W / 2, 1100), sc.get("total", ""), fit_font("anton", 74, sc.get("total", ""), W - 140), IM_RED, c, "mm", shadow=8)
+    if t > ia:
+        c = ease(clamp((t - ia) / 0.4)); s_ = 1.3 - 0.3 * c
+        rect_a(img, (110, 1175, W - 110, 1300), (10, 50, 25), 0.92 * c, 24, IM_GRN, 4)
+        text_a(img, (W / 2, 1238), sc.get("eq", ""), fit_font("anton", int(70 * s_), sc.get("eq", ""), W - 260), WHITE, c, "mm", shadow=6)
+        text_a(img, (W / 2, 1345), sc.get("note", ""), fit_font("mono", 24, sc.get("note", ""), W - 160), (210, 215, 220), c, "mm")
+    text_a(img, (W / 2, 1440), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (180, 190, 185), 0.85, "mm")
+    chrome(img, tg)
+
+R.SCENE_FN.update({"im_hook": sc_im_hook, "im_month": sc_im_month})
+
 
 if __name__ == "__main__":
     R.main()
