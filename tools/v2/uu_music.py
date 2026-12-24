@@ -321,6 +321,13 @@ if theme in ("orbit", "ocean", "forensic", "gold"):   # cinematic space thriller
         if ty == "mdp_why": hit(sc.get("q_at", 6) + 0.1, 0.6)
         if ty == "sj_hook": hit(sc.get("q_at", 6), 0.7)
         if ty == "kp_hook": hit(0.2, 0.7); hit(sc.get("sides_at", 3), 0.6); hit(sc.get("q_at", 8), 0.8)
+        if ty == "sg_hook": hit(0.15, 0.8); hit(sc.get("q_at", 6), 0.9)
+        if ty == "sg_map": hit(sc.get("s_at", 1), 0.6)
+        if ty == "sg_order":
+            hit(sc.get("stamp1_at", 6), 0.9); hit(sc.get("stamp2_at", 9), 0.9)
+        if ty == "sg_race": hit(sc.get("i_at", 1), 0.5); hit(sc.get("p_at", 3), 0.5); hit(sc.get("x_at", 5), 0.7); hit(sc.get("g_at", 6), 1.0)
+        if ty == "sg_alt": add(music, boom(0.5, 60, 5, 2), ST[i] + sc.get("a_at", 0.5), 0.4); hit(sc.get("m_at", 8), 1.0)
+        if ty == "sg_years": hit(sc.get("e_at", 4), 0.9)
         if ty == "im_hook": hit(0.15, 0.9); hit(sc.get("q_at", 6), 1.0)
         if ty == "im_month": hit(sc.get("y_at", 0.5) + 1.2, 0.6); add(music, boom(0.5, 60, 5, 2), ST[i] + sc.get("i_at", 6), 0.5); hit(sc.get("i_at", 6), 1.0)
         if ty == "lb_hook": hit(0.2, 0.7); hit(sc.get("q_at", 6), 0.8)

@@ -5746,6 +5746,169 @@ def sc_im_month(img, sc, t, D, tg, k):
 
 R.SCENE_FN.update({"im_hook": sc_im_hook, "im_month": sc_im_month})
 
+# ---------------------------------------------------------------- reel 052: Siachen 1984, the London order (sg_*)
+SG_ICE = (170, 220, 255); SG_SAF = (255, 160, 60); SG_RED = (235, 70, 60)
+
+def _sg_head(img, t, sc, y0=220, y1=420):
+    rect_a(img, (60, y0, W - 60, y1), (4, 10, 18), 0.82, 22)
+    text_a(img, (W / 2, y0 + 52), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 28, sc.get("kicker", ""), W - 160), SG_ICE, 0.95, "mm")
+    text_a(img, (W / 2, y0 + 132), sc.get("title", ""), fit_font("anton", 76, sc.get("title", ""), W - 160), WHITE, 1.0, "mm", shadow=8)
+
+def _sg_snow(img, t, n=70, a=150):
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for i in range(n):
+        ph = (t * (0.05 + (i % 7) * 0.012) + i * 0.173) % 1.0
+        x = (i * 151 + 60 * math.sin(t * 0.8 + i)) % W; y = ph * H; r = 2 + (i % 4)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(235, 245, 255, a))
+    img.alpha_composite(lay)
+
+def sc_sg_hook(img, sc, t, D, tg, k):
+    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.5)); credit(img, sc["bg"], clamp(t / 0.6))
+    _sg_snow(img, t)
+    rect_a(img, (60, 210, W - 60, 640), (4, 10, 18), 0.78, 24)
+    text_a(img, (W / 2, 290), sc.get("top", ""), fit_font("anton", 62, sc.get("top", ""), W - 180), SG_ICE, 1.0, "mm", shadow=8)
+    s_ = 1.0 + 0.03 * math.sin(t * 4)
+    text_a(img, (W / 2, 420), sc.get("big", ""), fit_font("anton", int(130 * s_), sc.get("big", ""), W - 150), WHITE, 1.0, "mm", shadow=12)
+    qa = sc.get("q_at", 99)
+    if t > qa:
+        c = ease(clamp((t - qa) / 0.4))
+        text_a(img, (W / 2, 560), sc.get("q", ""), fit_font("anton", 66, sc.get("q", ""), W - 180), T["accent"], c, "mm", shadow=8)
+    chrome(img, tg)
+
+def sc_sg_map(img, sc, t, D, tg, k):
+    clon, clat, span = sc.get("clon", 76.5), sc.get("clat", 33.0), sc.get("span", 16.0)
+    z = 1.0 + 0.25 * ease_io(clamp(t / max(1.0, D)))
+    P, kk = mn_view(clon, clat + 0.8 * (z - 1), span / z)
+    polys = _mn_geo()[0]
+    lay = Image.new("RGBA", (W, H), (6, 12, 22, 255)); d = ImageDraw.Draw(lay)
+    for a3, g in polys.items():
+        if a3 == "IND": continue
+        col = (40, 32, 36, 255) if a3 in ("PAK", "CHN") else (24, 34, 48, 255)
+        _mn_draw_geom(d, g, P, fill=col, outline=(70, 80, 100, 255), width=2)
+    _mn_draw_geom(d, polys["IND"], P, fill=(60, 44, 22, 255), outline=SG_SAF + (255,), width=4)
+    img.alpha_composite(lay)
+    _mn_label(img, P(73.0, 30.6), "PAKISTAN", (200, 170, 170), 1.0, 46)
+    _mn_label(img, P(81.5, 35.2), "CHINA", (200, 170, 170), 1.0, 46)
+    _mn_label(img, P(77.4, 28.9), "INDIA", (255, 200, 130), 1.0, 52)
+    sa = sc.get("s_at", 0.8)
+    if t > sa:
+        c = ease(clamp((t - sa) / 0.5)); x, y = P(76.95, 35.42)
+        for j in range(3):
+            rr = 20 + ((t * 40 + j * 30) % 90)
+            ImageDraw.Draw(img).ellipse([x - rr, y - rr, x + rr, y + rr], outline=SG_ICE + (int(200 * c * (1 - rr / 110)),), width=4)
+        glow_dot(img, x, y, 16, SG_ICE, c)
+        rect_a(img, (x - 250, y - 175, x + 250, y - 70), (4, 10, 18), 0.88 * c, 18, SG_ICE, 3)
+        text_a(img, (x, y - 140), sc.get("pin", "SIACHEN GLACIER"), F("anton", 46), WHITE, c, "mm")
+        text_a(img, (x, y - 95), sc.get("pin_sub", ""), fit_font("mono", 22, sc.get("pin_sub", ""), 470), SG_ICE, c, "mm")
+    _sg_snow(img, t, 40, 110)
+    text_a(img, (W / 2, 250), sc.get("top", ""), fit_font("anton", 70, sc.get("top", ""), W - 120), WHITE, 1.0, "mm", shadow=10)
+    text_a(img, (W / 2, 330), sc.get("sub", ""), fit_font("mono", 26, sc.get("sub", ""), W - 140), SG_ICE, 0.95, "mm", shadow=6)
+    _mn_cards(img, t, sc.get("cards", []), sc.get("c_at", [99] * 3), y0=1150, step=150)
+    text_a(img, (W / 2, 1450), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (170, 180, 195), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_sg_order(img, sc, t, D, tg, k):
+    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.72)); credit(img, sc["bg"], clamp(t / 0.6))
+    _sg_head(img, t, sc)
+    # a paper order slip that prints out line by line
+    pa = sc.get("p_at", 0.4); g = ease(clamp((t - pa) / 0.6))
+    x0, y0, x1 = 150, 480, W - 150; hh = int(620 * g)
+    if hh > 10:
+        rect_a(img, (x0, y0, x1, y0 + hh), (236, 230, 214), 0.97, 10)
+        for yy in range(y0 + 70, y0 + hh, 46): rect_a(img, (x0 + 30, yy, x1 - 30, yy + 2), (200, 190, 170), 0.6, 1)
+        lines = sc.get("lines", []); la = sc.get("l_at", [pa + 0.6 + 0.5 * i for i in range(len(lines))])
+        text_a(img, (x0 + 40, y0 + 50), sc.get("slip", "ORDER"), F("mono", 30), (60, 50, 40), 1.0, "lm")
+        for i, ln in enumerate(lines):
+            if t < la[i] or y0 + 120 + 80 * i > y0 + hh - 30: continue
+            c = clamp((t - la[i]) / 0.5)
+            txt = ln[: max(1, int(len(ln) * c))]
+            text_a(img, (x0 + 40, y0 + 130 + 80 * i), txt, fit_font("anton", 46, ln, x1 - x0 - 80), (30, 26, 22), 1.0, "lm")
+    for key, col, yy, rot in (("stamp1", SG_RED, 1040, -7), ("stamp2", (30, 140, 80), 1240, 5)):
+        at_ = sc.get(key + "_at", 99); stx = sc.get(key, "")
+        if not stx or t < at_: continue
+        c = ease(clamp((t - at_) / 0.3)); s_ = 1.5 - 0.5 * c; f = F("anton", int(64 * s_))
+        tw = f.getlength(stx); box = Image.new("RGBA", (int(tw + 70), int(110 * s_)), (0, 0, 0, 0)); bd = ImageDraw.Draw(box)
+        bd.rounded_rectangle([4, 4, box.width - 4, box.height - 4], 16, outline=col + (int(255 * c),), width=8, fill=(255, 255, 255, int(60 * c)))
+        bd.text((box.width / 2, box.height / 2), stx, font=f, fill=col + (int(255 * c),), anchor="mm")
+        box = box.rotate(rot, expand=True, resample=Image.BICUBIC); img.alpha_composite(box, (int(W / 2 - box.width / 2), int(yy - box.height / 2)))
+    text_a(img, (W / 2, 1450), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (170, 180, 195), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_sg_race(img, sc, t, D, tg, k):
+    _sg_snow(img, t, 40, 90)
+    _sg_head(img, t, sc)
+    def page(cx, day, top, lab, col, at_, cross=False):
+        if t < at_: return
+        c = ease(clamp((t - at_) / 0.45)); y = 820 - 40 * (1 - c)
+        rect_a(img, (cx - 190, y - 230, cx + 190, y + 230), (245, 245, 245), c, 22)
+        rect_a(img, (cx - 190, y - 230, cx + 190, y - 140), col, c, 22)
+        text_a(img, (cx, y - 185), top, F("anton", 54), WHITE, c, "mm")
+        text_a(img, (cx, y + 10), str(day), F("anton", 230), (30, 30, 36), c, "mm")
+        text_a(img, (cx, y + 175), lab, fit_font("anton", 38, lab, 350), col, c, "mm")
+        if cross and t > sc.get("x_at", 99):
+            cc = ease(clamp((t - sc["x_at"]) / 0.3)); dd = ImageDraw.Draw(img)
+            dd.line([(cx - 170, y - 210), (cx - 170 + 340 * cc, y - 210 + 420 * cc)], fill=SG_RED + (255,), width=16)
+    page(300, 13, "APRIL 1984", sc.get("i_lab", "INDIA MOVES"), (230, 120, 30), sc.get("i_at", 99))
+    page(W - 300, 17, "APRIL 1984", sc.get("p_lab", "PAKISTAN'S PLAN"), (60, 120, 80), sc.get("p_at", 99), cross=True)
+    ga = sc.get("g_at", 99)
+    if t > ga:
+        c = ease(clamp((t - ga) / 0.4)); s_ = 1.35 - 0.35 * c
+        text_a(img, (W / 2, 1140), sc.get("gap", "4 DAYS EARLIER"), F("anton", int(110 * s_)), T["accent"], c, "mm", shadow=12)
+    ba = sc.get("b_at", 99)
+    if t > ba:
+        c = ease(clamp((t - ba) / 0.35))
+        rect_a(img, (170, 1235, W - 170, 1330), (50, 30, 6), 0.92 * c, 20, SG_SAF, 3)
+        text_a(img, (W / 2, 1283), sc.get("tag", ""), fit_font("anton", 50, sc.get("tag", ""), W - 380), WHITE, c, "mm")
+    text_a(img, (W / 2, 1450), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (170, 180, 195), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_sg_alt(img, sc, t, D, tg, k):
+    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.55)); credit(img, sc["bg"], clamp(t / 0.6))
+    _sg_snow(img, t, 60, 140)
+    _sg_head(img, t, sc)
+    aa = sc.get("a_at", 0.4); g = ease_io(clamp((t - aa) / sc.get("a_dur", 4.0)))
+    alt = int(sc.get("alt0", 3000) + (sc.get("alt1", 5450) - sc.get("alt0", 3000)) * g)
+    x0, y0, y1 = 150, 520, 1260
+    rect_a(img, (x0 - 14, y0, x0 + 14, y1), (30, 40, 60), 0.9, 12)
+    fy = y1 - (y1 - y0) * (alt - 3000) / 2600
+    rect_a(img, (x0 - 14, fy, x0 + 14, y1), SG_ICE, 1.0, 12)
+    for m in range(3000, 5601, 500):
+        yy = y1 - (y1 - y0) * (m - 3000) / 2600
+        text_a(img, (x0 + 40, yy), f"{m:,} m", F("mono", 22), (200, 215, 230), 0.9, "lm")
+    text_a(img, (W / 2 + 120, 760), f"{alt:,} m", F("anton", 150), WHITE, 1.0, "mm", shadow=14)
+    text_a(img, (W / 2 + 120, 870), sc.get("alt_lbl", ""), fit_font("anton", 44, sc.get("alt_lbl", ""), 640), SG_ICE, 1.0, "mm", shadow=6)
+    # helicopter shuttling
+    ph = (t * 0.45) % 1.0; hx = 330 + 600 * (0.5 - 0.5 * math.cos(ph * 2 * math.pi)); hy = 1080 - 90 * math.sin(ph * math.pi)
+    d = ImageDraw.Draw(img); fl = 1 if math.cos(ph * 2 * math.pi) > 0 else -1
+    d.ellipse([hx - 46, hy - 20, hx + 46, hy + 22], fill=(220, 225, 230, 255)); d.line([(hx - 40 * fl, hy), (hx - 110 * fl, hy - 8)], fill=(220, 225, 230, 255), width=9)
+    rw = 120 * abs(math.sin(t * 30)); d.line([(hx - rw, hy - 34), (hx + rw, hy - 34)], fill=(240, 240, 240, 255), width=5)
+    d.line([(hx, hy - 20), (hx, hy - 34)], fill=(200, 200, 200, 255), width=5)
+    ma = sc.get("m_at", 99)
+    if t > ma:
+        c = ease(clamp((t - ma) / 0.4)); s_ = 1.35 - 0.35 * c
+        rect_a(img, (150, 1270, W - 150, 1390), (40, 26, 4), 0.92 * c, 22, T["accent"], 4)
+        text_a(img, (W / 2, 1330), sc.get("name", ""), fit_font("anton", int(70 * s_), sc.get("name", ""), W - 360), T["accent"], c, "mm", shadow=6)
+    text_a(img, (W / 2, 1450), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (170, 180, 195), 0.85, "mm")
+    chrome(img, tg)
+
+def sc_sg_years(img, sc, t, D, tg, k):
+    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.65)); credit(img, sc["bg"], clamp(t / 0.6))
+    _sg_snow(img, t, 50, 120)
+    _sg_head(img, t, sc)
+    fa = sc.get("f_at", 0.4); g = ease_io(clamp((t - fa) / 2.4)); yr = int(1984 + (sc.get("y1", 2026) - 1984) * g)
+    text_a(img, (W / 2, 700), str(yr), F("anton", 230), WHITE, 1.0, "mm", shadow=14)
+    text_a(img, (W / 2, 840), "SINCE 13 APRIL 1984", F("anton", 46), SG_ICE, 1.0, "mm", shadow=6)
+    ea = sc.get("e_at", 99)
+    if t > ea:
+        c = ease(clamp((t - ea) / 0.4)); s_ = 1.3 - 0.3 * c
+        rect_a(img, (130, 950, W - 130, 1110), (40, 26, 4), 0.92 * c, 26, T["accent"], 5)
+        text_a(img, (W / 2, 1030), sc.get("big", ""), fit_font("anton", int(84 * s_), sc.get("big", ""), W - 320), T["accent"], c, "mm", shadow=8)
+        text_a(img, (W / 2, 1175), sc.get("big_lbl", ""), fit_font("anton", 44, sc.get("big_lbl", ""), W - 200), WHITE, c, "mm", shadow=6)
+    text_a(img, (W / 2, 1450), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (170, 180, 195), 0.85, "mm")
+    chrome(img, tg)
+
+R.SCENE_FN.update({"sg_hook": sc_sg_hook, "sg_map": sc_sg_map, "sg_order": sc_sg_order, "sg_race": sc_sg_race, "sg_alt": sc_sg_alt, "sg_years": sc_sg_years})
+
 
 if __name__ == "__main__":
     R.main()
