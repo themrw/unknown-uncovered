@@ -5908,8 +5908,8 @@ def sc_sg_years(img, sc, t, D, tg, k):
     for j, ch in enumerate(chips):
         if t < cats[j]: continue
         c = ease(clamp((t - cats[j]) / 0.35)); y = 1250 + j * 0
-        f_ = F("anton", 40); w_ = f_.getlength(ch) + 50
-        xs = [W / 2 - 330, W / 2, W / 2 + 330][j] if len(chips) == 3 else W / 2
+        f_ = F("anton", 34); w_ = 300
+        xs = [W / 2 - 320, W / 2, W / 2 + 320][j] if len(chips) == 3 else W / 2
         rect_a(img, (xs - w_ / 2, 1235 - 10 * (1 - c), xs + w_ / 2, 1305 - 10 * (1 - c)), (6, 24, 44), 0.92 * c, 18, SG_ICE, 3)
         text_a(img, (xs, 1270 - 10 * (1 - c)), ch, f_, WHITE, c, "mm")
     text_a(img, (W / 2, 1450), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (170, 180, 195), 0.85, "mm")
