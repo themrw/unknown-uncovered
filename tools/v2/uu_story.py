@@ -5777,7 +5777,7 @@ def sc_sg_hook(img, sc, t, D, tg, k):
 
 def sc_sg_map(img, sc, t, D, tg, k):
     clon, clat, span = sc.get("clon", 76.5), sc.get("clat", 33.0), sc.get("span", 16.0)
-    z = 1.0 + 0.25 * ease_io(clamp(t / max(1.0, D)))
+    z = 1.0 + 0.12 * ease_io(clamp(t / max(1.0, D)))
     P, kk = mn_view(clon, clat + 0.8 * (z - 1), span / z)
     polys = _mn_geo()[0]
     lay = Image.new("RGBA", (W, H), (6, 12, 22, 255)); d = ImageDraw.Draw(lay)
@@ -5803,7 +5803,7 @@ def sc_sg_map(img, sc, t, D, tg, k):
     _sg_snow(img, t, 40, 110)
     text_a(img, (W / 2, 250), sc.get("top", ""), fit_font("anton", 70, sc.get("top", ""), W - 120), WHITE, 1.0, "mm", shadow=10)
     text_a(img, (W / 2, 330), sc.get("sub", ""), fit_font("mono", 26, sc.get("sub", ""), W - 140), SG_ICE, 0.95, "mm", shadow=6)
-    _mn_cards(img, t, sc.get("cards", []), sc.get("c_at", [99] * 3), y0=1150, step=150)
+    _mn_cards(img, t, sc.get("cards", []), sc.get("c_at", [99] * 3), y0=1310, step=150)
     text_a(img, (W / 2, 1450), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (170, 180, 195), 0.85, "mm")
     chrome(img, tg)
 
@@ -5904,6 +5904,14 @@ def sc_sg_years(img, sc, t, D, tg, k):
         rect_a(img, (130, 950, W - 130, 1110), (40, 26, 4), 0.92 * c, 26, T["accent"], 5)
         text_a(img, (W / 2, 1030), sc.get("big", ""), fit_font("anton", int(84 * s_), sc.get("big", ""), W - 320), T["accent"], c, "mm", shadow=8)
         text_a(img, (W / 2, 1175), sc.get("big_lbl", ""), fit_font("anton", 44, sc.get("big_lbl", ""), W - 200), WHITE, c, "mm", shadow=6)
+    chips = sc.get("chips", []); cats = sc.get("ch_at", [99] * len(chips))
+    for j, ch in enumerate(chips):
+        if t < cats[j]: continue
+        c = ease(clamp((t - cats[j]) / 0.35)); y = 1250 + j * 0
+        f_ = F("anton", 40); w_ = f_.getlength(ch) + 50
+        xs = [W / 2 - 330, W / 2, W / 2 + 330][j] if len(chips) == 3 else W / 2
+        rect_a(img, (xs - w_ / 2, 1235 - 10 * (1 - c), xs + w_ / 2, 1305 - 10 * (1 - c)), (6, 24, 44), 0.92 * c, 18, SG_ICE, 3)
+        text_a(img, (xs, 1270 - 10 * (1 - c)), ch, f_, WHITE, c, "mm")
     text_a(img, (W / 2, 1450), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (170, 180, 195), 0.85, "mm")
     chrome(img, tg)
 
