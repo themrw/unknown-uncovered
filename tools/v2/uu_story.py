@@ -5917,6 +5917,91 @@ def sc_sg_years(img, sc, t, D, tg, k):
 
 R.SCENE_FN.update({"sg_hook": sc_sg_hook, "sg_map": sc_sg_map, "sg_order": sc_sg_order, "sg_race": sc_sg_race, "sg_alt": sc_sg_alt, "sg_years": sc_sg_years})
 
+# ---------------------------------------------------------------- reel 053: Turkey's S-400 vs India's S-400 (s4_*)
+S4_RED = (235, 70, 60); S4_SAF = (255, 160, 60); S4_GRN = (90, 220, 140)
+
+def _s4_launcher(d, x, y, s, col, tilt):
+    # truck + 4 canisters raised at 'tilt' (0..1)
+    d.rounded_rectangle([x - 260 * s, y - 40 * s, x + 260 * s, y + 30 * s], int(10 * s), fill=col)
+    d.rounded_rectangle([x + 170 * s, y - 120 * s, x + 280 * s, y - 35 * s], int(12 * s), fill=col)
+    for k in range(5):
+        cx = x - 200 * s + k * 100 * s; r = 34 * s
+        d.ellipse([cx - r, y + 10 * s, cx + r, y + 10 * s + 2 * r], fill=(20, 22, 26, 255))
+    a = math.radians(8 + 70 * tilt); px, py = x - 180 * s, y - 45 * s
+    for j in range(4):
+        off = (j - 1.5) * 34 * s; L = 380 * s; w = 30 * s
+        bx, by = px + off * 0.2, py - abs(off) * 0.05
+        ex, ey = bx + L * math.cos(a), by - L * math.sin(a)
+        nx, ny = -math.sin(a) * w / 2, -math.cos(a) * w / 2
+        d.polygon([(bx + nx, by + ny + off * 0.3), (ex + nx, ey + ny + off * 0.3), (ex - nx, ey - ny + off * 0.3), (bx - nx, by - ny + off * 0.3)], fill=col)
+
+def sc_s4_hook(img, sc, t, D, tg, k):
+    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.55)); credit(img, sc["bg"], clamp(t / 0.6))
+    else:
+        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+        _s4_launcher(d, W / 2, 1180, 1.25, (70, 80, 60, 255), 0.5 + 0.5 * ease(clamp(t / 2.5)))
+        img.alpha_composite(lay)
+    rect_a(img, (60, 210, W - 60, 640), (6, 8, 12), 0.8, 24)
+    text_a(img, (W / 2, 290), sc.get("top", ""), fit_font("anton", 60, sc.get("top", ""), W - 180), (255, 150, 140), 1.0, "mm", shadow=8)
+    s_ = 1.0 + 0.03 * math.sin(t * 4)
+    text_a(img, (W / 2, 420), sc.get("big", ""), fit_font("anton", int(124 * s_), sc.get("big", ""), W - 150), WHITE, 1.0, "mm", shadow=12)
+    qa = sc.get("q_at", 99)
+    if t > qa:
+        c = ease(clamp((t - qa) / 0.35)); s2 = 1.3 - 0.3 * c
+        text_a(img, (W / 2, 560), sc.get("q", ""), fit_font("anton", int(74 * s2), sc.get("q", ""), W - 180), T["accent"], c, "mm", shadow=8)
+    chrome(img, tg)
+
+def _s4_jet(d, x, y, s, col):
+    d.polygon([(x + 60 * s, y), (x - 50 * s, y - 10 * s), (x - 50 * s, y + 10 * s)], fill=col)
+    d.polygon([(x + 5 * s, y), (x - 25 * s, y - 45 * s), (x - 35 * s, y - 45 * s), (x - 20 * s, y)], fill=col)
+    d.polygon([(x + 5 * s, y), (x - 25 * s, y + 45 * s), (x - 35 * s, y + 45 * s), (x - 20 * s, y)], fill=col)
+    d.polygon([(x - 40 * s, y), (x - 58 * s, y - 20 * s), (x - 62 * s, y - 20 * s), (x - 55 * s, y)], fill=col)
+
+def sc_s4_kills(img, sc, t, D, tg, k):
+    if sc.get("bg"): cine_bg(img, sc, t, D, k, dark=sc.get("dark", 0.75)); credit(img, sc["bg"], clamp(t / 0.6))
+    rect_a(img, (60, 220, W - 60, 420), (5, 8, 10), 0.8, 22)
+    text_a(img, (W / 2, 275), typed(sc.get("kicker", ""), prog(t, 0.1, 0.8)), fit_font("mono", 28, sc.get("kicker", ""), W - 160), T["accent"], 0.95, "mm")
+    text_a(img, (W / 2, 355), sc.get("title", ""), fit_font("anton", 74, sc.get("title", ""), W - 160), WHITE, 1.0, "mm", shadow=8)
+    # radar rings centred low-left, sweep
+    cx, cy = 200, 1240
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for r in (250, 500, 750):
+        d.arc([cx - r, cy - r, cx + r, cy + r], -90, 0, fill=(90, 220, 140, 110), width=3)
+    ang = -90 + ((t * 60) % 90)
+    d.line([(cx, cy), (cx + 800 * math.cos(math.radians(ang)), cy + 800 * math.sin(math.radians(ang)))], fill=(90, 220, 140, 170), width=4)
+    img.alpha_composite(lay)
+    text_a(img, (cx + 760, cy - 40), sc.get("range", "≈300 KM"), F("anton", 40), S4_GRN, 0.9, "mm")
+    ja = sc.get("j_at", [99] * 5); ba = sc.get("b_at", 99)
+    pos = [(430, 560), (620, 640), (820, 560), (520, 800), (760, 820)]
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for i, (x, y) in enumerate(pos):
+        if t < ja[i]: continue
+        c = ease(clamp((t - ja[i]) / 0.3))
+        _s4_jet(d, x, y, 1.1, (230, 235, 240, int(255 * c)))
+        if t > ja[i] + 0.35:
+            cc = clamp((t - ja[i] - 0.35) / 0.25); dd = ImageDraw.Draw(lay)
+            dd.line([(x - 55, y - 55), (x + 55, y + 55)], fill=S4_RED + (int(255 * cc),), width=12)
+            dd.line([(x - 55, y + 55), (x + 55, y - 55)], fill=S4_RED + (int(255 * cc),), width=12)
+    if t > ba:
+        c = ease(clamp((t - ba) / 0.3)); x, y = 880, 1020
+        d.ellipse([x - 120, y - 22, x + 120, y + 22], fill=(230, 235, 240, int(255 * c)))
+        d.polygon([(x - 10, y), (x - 60, y - 110), (x - 85, y - 110), (x - 55, y)], fill=(230, 235, 240, int(255 * c)))
+        d.polygon([(x - 10, y), (x - 60, y + 110), (x - 85, y + 110), (x - 55, y)], fill=(230, 235, 240, int(255 * c)))
+        d.ellipse([x - 60, y - 48, x + 20, y - 30], fill=(200, 205, 210, int(255 * c)))
+        if t > ba + 0.4:
+            cc = clamp((t - ba - 0.4) / 0.25)
+            d.line([(x - 90, y - 90), (x + 90, y + 90)], fill=S4_RED + (int(255 * cc),), width=14); d.line([(x - 90, y + 90), (x + 90, y - 90)], fill=S4_RED + (int(255 * cc),), width=14)
+    img.alpha_composite(lay)
+    ca = sc.get("c_at", 99)
+    if t > ca:
+        c = ease(clamp((t - ca) / 0.35))
+        rect_a(img, (110, 1300, W - 110, 1400), (40, 26, 4), 0.92 * c, 20, T["accent"], 3)
+        text_a(img, (W / 2, 1350), sc.get("count", ""), fit_font("anton", 52, sc.get("count", ""), W - 280), WHITE, c, "mm")
+    text_a(img, (W / 2, 1440), sc.get("src", ""), fit_font("mono", 20, sc.get("src", ""), W - 120), (180, 190, 185), 0.85, "mm")
+    chrome(img, tg)
+
+R.SCENE_FN.update({"s4_hook": sc_s4_hook, "s4_kills": sc_s4_kills})
+
 
 if __name__ == "__main__":
     R.main()
