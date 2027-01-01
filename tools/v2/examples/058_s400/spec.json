@@ -1,0 +1,141 @@
+{
+ "format": "story",
+ "theme": "war",
+ "look": "cinematic",
+ "speed": 1.08,
+ "lead": 0.2,
+ "tail": 0.35,
+ "punch": true,
+ "captions": true,
+ "caption_y": 1520,
+ "siren": [],
+ "header": "UNKNOWN UNCOVERED",
+ "squeeze": false,
+ "source": "Sources: Reuters, Al Jazeera, Turkish Defence Ministry, ThePrint, IAF chief (9 Aug 2025)",
+ "ticker": "TURKEY'S S-400 · WHERE DID IT GO?",
+ "voice_job": "058_main",
+ "scenes": [
+  {
+   "type": "s4_hook",
+   "top": "TURKEY · DECEMBER 2026 · S-400 (FILE PHOTO)",
+   "big": "$2.5 BILLION S-400",
+   "q": "SENT AWAY. BUT WHERE?",
+   "vo": "तुर्की ने रूस से क़रीब ढाई अरब डॉलर का एस-फ़ोर-हंड्रेड ख़रीदा था, और अब उसे चुपचाप देश से बाहर भेज दिया है। लेकिन कहाँ भेजा, और इस कहानी में पाकिस्तान का नाम कैसे आया?",
+   "bg": "media/058b_s400/triumf_2.jpg",
+   "dark": 0.5,
+   "q_at": 6.74
+  },
+  {
+   "type": "lf_timeline",
+   "bg": null,
+   "kicker": "TURKEY'S S-400 · THE STORY",
+   "events": [
+    [
+     "2017–2019",
+     "BOUGHT FROM RUSSIA",
+     "Deal of about $2.5 billion · deliveries from July 2019",
+     "accent"
+    ],
+    [
+     "2019–2020",
+     "THE PRICE",
+     "US removed Turkey from the F-35 programme · sanctions in Dec 2020",
+     "bad"
+    ],
+    [
+     "24–30 DEC 2026",
+     "SHIPPED OUT",
+     "Turkish Defence Ministry: the systems have left the country",
+     "accent"
+    ]
+   ],
+   "vo": "दो हज़ार सत्रह में तुर्की ने ये सौदा किया, और दो हज़ार उन्नीस में सिस्टम तुर्की पहुँचा। इसकी क़ीमत भारी पड़ी, अमेरिका ने तुर्की को एफ़-पैंतीस प्रोग्राम से बाहर कर दिया, और दो हज़ार बीस में प्रतिबंध भी लगा दिए। और अब दिसंबर दो हज़ार छब्बीस में, तुर्की ने ये सिस्टम देश से बाहर भेज दिया।",
+   "e_at": [
+    0.3,
+    5.18,
+    12.46
+   ]
+  },
+  {
+   "type": "fz_claim",
+   "kicker": "DESTINATION: NOT DISCLOSED BY TURKEY",
+   "title": "WHO GOT IT?",
+   "cards": [
+    [
+     "REUTERS REPORT",
+     [
+      "Named Indonesia as the buyer",
+      "Indonesia DENIED it"
+     ],
+     "ex"
+    ],
+    [
+     "CLAIM · UNCONFIRMED",
+     [
+      "Ex-Pak Army officer Adil Raja:",
+      "Asim Munir asked Russia for 2 batteries"
+     ],
+     "pk"
+    ]
+   ],
+   "stamp": "STILL A SECRET",
+   "src": "Sources: Reuters, Indonesia MoD, idrw (Adil Raja claim, unconfirmed)",
+   "vo": "तुर्की ने ये नहीं बताया कि सिस्टम किसे मिला। रॉयटर्स की रिपोर्ट में इंडोनेशिया का नाम आया, लेकिन इंडोनेशिया ने साफ़ इनकार कर दिया। वहीं एक रिटायर्ड पाकिस्तानी अफ़सर आदिल राजा का दावा है, कि पाकिस्तान के सेना प्रमुख फ़ील्ड मार्शल असीम मुनीर ने, रूस से इनमें से दो बैटरियाँ माँगी थीं। इस दावे की किसी ने पुष्टि नहीं की है।",
+   "c_at": [
+    2.61,
+    7.6
+   ],
+   "stamp_at": 16.61
+  },
+  {
+   "type": "kp_quote",
+   "kicker": "MEANWHILE · INDIA'S S-400",
+   "doc": "IAF CHIEF · BENGALURU · 9 AUG 2025",
+   "quote": "“THE S-400 …|HAS BEEN A|GAME-CHANGER”",
+   "who": "— Air Chief Marshal A.P. Singh, on Operation Sindoor",
+   "s1": "SAME WEAPON",
+   "s2": "DIFFERENT STORY",
+   "src": "Sources: Deccan Herald, ThePrint, Tribune (9 Aug 2025)",
+   "vo": "लेकिन इसी हथियार की भारत में कहानी बिल्कुल अलग है। भारत के वायुसेना प्रमुख, एयर चीफ़ मार्शल ए पी सिंह ने, नौ अगस्त दो हज़ार पच्चीस को कहा, कि ऑपरेशन सिंदूर में एस-फ़ोर-हंड्रेड गेम-चेंजर साबित हुआ।",
+   "doc_at": 3.17,
+   "stamp_at": 11.33
+  },
+  {
+   "type": "s4_kills",
+   "kicker": "OPERATION SINDOOR · IAF CHIEF'S ACCOUNT",
+   "title": "WHAT INDIA'S S-400 DID",
+   "range": "≈300 KM",
+   "count": "5 FIGHTERS + 1 LARGE AIRCRAFT (PAKISTAN DENIES)",
+   "src": "Sources: IAF chief via Tribune, Business Standard, SCMP (Pakistan's denial)",
+   "vo": "उनके मुताबिक़, भारत के एस-फ़ोर-हंड्रेड ने पाकिस्तान के कम से कम पाँच लड़ाकू विमान, और क़रीब तीन सौ किलोमीटर दूर एक बड़ा विमान गिराया। पाकिस्तान ने इस दावे को नकारा है।",
+   "bg": "media/058b_s400/triumf_0.jpg",
+   "dark": 0.78,
+   "j_at": [
+    4.24,
+    4.49,
+    4.74,
+    4.99,
+    5.24
+   ],
+   "b_at": 7.53,
+   "c_at": 8.89
+  },
+  {
+   "type": "or_outro",
+   "highlight": [
+    "IN"
+   ],
+   "lines": [
+    [
+     "WHERE DID IT GO?",
+     "WHITE"
+    ],
+    [
+     "COMMENT YOUR GUESS",
+     "accent"
+    ]
+   ],
+   "vo": "यानी एक ही हथियार, तुर्की के लिए सिरदर्द बना, और भारत के लिए गेम-चेंजर। आपको क्या लगता है, तुर्की का एस-फ़ोर-हंड्रेड आख़िर गया कहाँ? कमेंट में बताइए, और ऐसी ही छुपी कहानियों के लिए, Unknown Uncovered को अभी सब्सक्राइब और फ़ॉलो करें।"
+  }
+ ]
+}

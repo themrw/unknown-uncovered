@@ -1,0 +1,22 @@
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
+R="/home/claude/unknown-uncovered/"; A=R+"tools/v2/assets/"; W,H=1080,1920
+def F(n,s): return ImageFont.truetype(A+n,s,layout_engine=ImageFont.Layout.RAQM)
+ph=Image.open(R+"media/058b_s400/triumf_1.jpg").convert("RGB"); s=1500/ph.width; ph=ph.resize((1500,int(ph.height*s)),Image.LANCZOS)
+img=Image.new("RGBA",(W,H),(10,8,8,255)); g=Image.new("RGBA",(W,H),(0,0,0,0)); ImageDraw.Draw(g).ellipse([-200,600,1280,1500],fill=(180,30,30,80)); img.alpha_composite(g.filter(ImageFilter.GaussianBlur(160)))
+img.alpha_composite(ImageEnhance.Brightness(ph).enhance(0.85).convert("RGBA"),((W-1500)//2+120,1000-ph.height//2))
+v=Image.new("RGBA",(W,H),(0,0,0,0)); vd=ImageDraw.Draw(v); vd.rectangle([0,0,W,700],fill=(8,6,6,235)); vd.rectangle([0,1450,W,H],fill=(8,6,6,235)); img.alpha_composite(v.filter(ImageFilter.GaussianBlur(60)))
+def text(xy,t,font,fill,stroke=0):
+    sl=Image.new("RGBA",(W,H),(0,0,0,0)); ImageDraw.Draw(sl).text((xy[0]+5,xy[1]+8),t,font=font,fill=(0,0,0,230),anchor="mm",stroke_width=stroke,stroke_fill=(0,0,0))
+    img.alpha_composite(sl.filter(ImageFilter.GaussianBlur(14))); ImageDraw.Draw(img).text(xy,t,font=font,fill=fill,anchor="mm",stroke_width=stroke,stroke_fill=(20,10,5))
+rb=Image.new("RGBA",(640,104),(0,0,0,0)); ImageDraw.Draw(rb).rounded_rectangle([0,0,639,103],22,fill=(235,70,60)); ImageDraw.Draw(rb).text((320,50),"तुर्की · $2.5 अरब",font=F("Mukta-ExtraBold.ttf",66),fill="white",anchor="mm")
+img.alpha_composite(rb,((W-640)//2,180))
+text((W/2,400),"S-400 कहाँ गया?",F("Mukta-ExtraBold.ttf",150),(255,255,255),stroke=4)
+text((W/2,570),"पाकिस्तान का नाम क्यों?",F("Mukta-ExtraBold.ttf",96),(255,210,70),stroke=3)
+st=Image.new("RGBA",(700,130),(0,0,0,0)); sd=ImageDraw.Draw(st); sd.rounded_rectangle([0,0,699,129],30,fill=(255,153,51))
+sd.text((350,62),"भारत से कनेक्शन!",font=F("Mukta-ExtraBold.ttf",78),fill=(20,10,0),anchor="mm"); st=st.rotate(-5,expand=True,resample=Image.BICUBIC)
+img.alpha_composite(st,((W-st.width)//2,1500))
+box=Image.new("RGBA",(300,170),(0,0,0,0)); bd=ImageDraw.Draw(box); bd.rounded_rectangle([0,0,299,169],26,fill=(20,10,10,235),outline=(235,70,60),width=6); bd.text((150,85),"???",font=F("Anton-Regular.ttf",110),fill=(235,70,60),anchor="mm")
+img.alpha_composite(box,(W-360,1240))
+logo=Image.open(A+"logo_uu.png").convert("RGBA"); logo.thumbnail((120,120)); img.alpha_composite(logo,(W-logo.width-50,50))
+ImageDraw.Draw(img).text((W/2,1890),"Photo: Vitaly V. Kuzmin · CC BY-SA 4.0 · Wikimedia Commons (file photo)",font=F("Anton-Regular.ttf",22),fill=(200,200,200),anchor="mm")
+img.convert("RGB").save("pub/thumbnail.jpg",quality=88)
